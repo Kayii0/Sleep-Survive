@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contrôle à distance — La Nuit de l'Info</title>
+  <link rel="stylesheet" href="controle.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">L</div>
+        <div class="brand-text">
+          <h1>La Nuit de l'Info</h1>
+          <p>Contrôle à distance des robots</p>
+        </div>
+      </div>
+      <a class="circle-btn" href="index.html" aria-label="Retour à l'accueil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11l9-8 9 8M6 10v10h12V10"/>
+        </svg>
+      </a>
+    </header>
+
+    <main class="view">
+        <div class="hero-card">
+          <div>
+            <p class="hero-title">Robots actifs</p>
+            <p class="hero-state" id="total" role="status">0 sur 3</p>
+          </div>
+          <div class="hero-icon-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 8h14v11H5zM12 8V4M9 16h6M2 12v4M22 12v4"/>
+              <circle cx="12" cy="3" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/>
+            </svg>
+          </div>
+        </div>
+
+        <h2>Mes robots</h2>
+
+        <ul class="liste">
+        <li class="robot">
+          <span class="robot-rond" aria-hidden="true">R1</span>
+          <div class="robot-texte">
+            <p class="robot-nom">Robot 1</p>
+            <p class="robot-info">Batterie 82 % · <span class="etat">Désactivé</span></p>
+          </div>
+          <button type="button" class="bouton" aria-label="Activer Robot ménage">Activer</button>
+        </li>
+        <li class="robot">
+          <span class="robot-rond" aria-hidden="true">R2</span>
+          <div class="robot-texte">
+            <p class="robot-nom">Robot 2</p>
+            <p class="robot-info">Batterie 64 % · <span class="etat">Désactivé</span></p>
+          </div>
+          <button type="button" class="bouton" aria-label="Activer Robot veilleur">Activer</button>
+        </li>
+        <li class="robot">
+          <span class="robot-rond" aria-hidden="true">R3</span>
+          <div class="robot-texte">
+            <p class="robot-nom">Robot 3</p>
+            <p class="robot-info">Batterie 37 % · <span class="etat">Désactivé</span></p>
+          </div>
+          <button type="button" class="bouton" aria-label="Activer Robot jardin">Activer</button>
+        </li>
+        </ul>
+    </main>
+  </div>
+
+  <script>
+    // Un bouton activer / désactiver par robot (simulation)
+    const robots = document.querySelectorAll('.robot');
+    const total = document.getElementById('total');
+
+    robots.forEach(robot => {
+      const bouton = robot.querySelector('.bouton');
+      const nom = robot.querySelector('.robot-nom').textContent;
+
+      bouton.addEventListener('click', () => {
+        const actif = robot.classList.toggle('actif');
+        const action = actif ? 'Désactiver' : 'Activer';
+        robot.querySelector('.etat').textContent = actif ? 'Activé' : 'Désactivé';
+        bouton.textContent = action;
+        bouton.setAttribute('aria-label', `${action} ${nom}`);
+        total.textContent = `${document.querySelectorAll('.robot.actif').length} sur ${robots.length}`;
+      });
+    });
+  </script>
+</body>
+</html>
