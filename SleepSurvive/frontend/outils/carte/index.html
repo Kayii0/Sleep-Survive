@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d9c29a">
+  <title>Carte GPS — Sleep &amp; Survive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js" defer></script>
+  <script src="../../date.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <div class="app">
+    <header class="entete">
+      <p class="marque">La Nuit de l’Info <span>2026</span></p>
+      <time class="date" aria-label="Date du jour"></time>
+    </header>
+    <nav aria-label="Fil d’Ariane"><a class="retour" href="../index.html">Retour aux outils</a></nav>
+    <h1 class="titre">Carte GPS</h1>
+    <main id="contenu" tabindex="-1">
+      <p>Retrouvez votre position et les chemins autour de vous.</p>
+      <div id="carte" role="region" aria-label="Carte interactive OpenStreetMap"></div>
+      <p id="etat-carte" role="status">Chargement de la carte…</p>
+      <button id="localiser" class="bouton" type="button">Me localiser</button>
+      <p id="etat-gps" role="status">Appuyez sur « Me localiser » pour autoriser l’accès à votre position.</p>
+      <dl class="coordonnees">
+        <div><dt>Latitude</dt><dd id="latitude">—</dd></div>
+        <div><dt>Longitude</dt><dd id="longitude">—</dd></div>
+        <div><dt>Précision</dt><dd id="precision">—</dd></div>
+      </dl>
+      <p class="aide">Le point noir indique votre dernière position. Relancez « Me localiser » pour l’actualiser. Le GPS nécessite HTTPS ou localhost ; le fond de carte nécessite Internet.</p>
+      <noscript><p>Activez JavaScript pour afficher la carte et votre position.</p></noscript>
+    </main>
+    <footer class="pied">Organisé par <span class="marque">La Nuit de l’Info <span>2026</span></span></footer>
+  </div>
+</body>
+</html>
