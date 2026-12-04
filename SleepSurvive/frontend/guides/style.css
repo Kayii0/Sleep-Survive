@@ -1,12 +1,12 @@
 :root {
-  --bg: #d5b988;
+  --bg: #d9c29a;
   --ink: #000000;
   --surface-soft: rgba(0, 0, 0, 0.06);
   --surface-card: rgba(0, 0, 0, 0.04);
   --border-subtle: rgba(0, 0, 0, 0.16);
   --border-strong: rgba(0, 0, 0, 0.85);
   --ink-muted: rgba(0, 0, 0, 0.68);
-  --bg-muted: rgba(213, 185, 136, 0.78);
+  --bg-muted: rgba(217, 194, 154, 0.78);
 }
 
 *,
@@ -244,7 +244,7 @@ body {
   height: 82px;
   border-radius: 50%;
   border: 2px solid var(--bg);
-  background-color: rgba(213, 185, 136, 0.14);
+  background-color: rgba(217, 194, 154, 0.14);
   color: var(--bg);
   display: grid;
   place-items: center;
@@ -753,7 +753,7 @@ body {
   padding: 8px 14px;
   border: 1.5px solid #000;
   border-radius: 999px;
-  background: #d5b988;
+  background: var(--bg);
   color: #000;
   font: 700 0.8rem sans-serif;
   text-decoration: none;
@@ -761,7 +761,7 @@ body {
 
 .retour-accueil:hover {
   background: #000;
-  color: #d5b988;
+  color: var(--bg);
 }
 
 /* ===== Ajouts pour la page Guide de survie ===== */
