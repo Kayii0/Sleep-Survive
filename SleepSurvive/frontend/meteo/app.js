@@ -3,8 +3,8 @@
 // Peut aussi être surchargée via ?api=https://votre-backend/api/weather
 const DEFAULT_BACKEND_URL =
   window.location.protocol === "file:"
-    ? "http://localhost:3000/api/weather"
-    : "/api/weather";
+    ? "http://localhost:3000/api/meteo"
+    : "/api/meteo";
 
 const BACKEND_API_URL =
   new URLSearchParams(window.location.search).get("api") || DEFAULT_BACKEND_URL;
