@@ -1,0 +1,16 @@
+
+
+    Répertoire : C:\installSIO
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        18/08/2026     11:20             38 finalisation_install.log                                             
+-a----        18/08/2026     10:52         109448 winget_install.log                                                   
+La source 'msstore' nécessite que vous consultiez les contrats suivants avant de l’utiliser.
+Terms of Transaction: https://aka.ms/microsoft-store-terms-of-transaction
+La source nécessite que la région géographique à 2 lettres de l’ordinateur actuel soit envoyée au service principal pour fonctionner correctement (par exemple, « ÉTATS-UNIS »).
+
+Acceptez-vous toutes les conditions des contrats sources ?
+[Y] Oui  [N] Non: Une erreur inattendue s'est produite lors de l'exécution de la commande : 
+0x8a150042 : Erreur lors de la lecture de l’entrée dans l’invite
