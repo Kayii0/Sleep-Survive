@@ -3,9 +3,7 @@
 const DEFAULT_BACKEND_URL =
   window.location.protocol === "file:"
     ? "http://localhost:3010/api/meteo"
-    : window.location.port === "3010"
-      ? "/api/meteo"
-      : `${window.location.protocol}//${window.location.hostname}:3010/api/meteo`;
+    : "/api/meteo";
 
 const BACKEND_API_URL =
   new URLSearchParams(window.location.search).get("api") || DEFAULT_BACKEND_URL;
@@ -40,8 +38,8 @@ const WMO_LABELS = {
 // ===== Géolocalisation =====
 function getPosition() {
   return new Promise((resolve) => {
-    if (!("geolocation" in navigator)) {
-      resolve({ ...FALLBACK_POSITION, reason: "Géolocalisation non supportée" });
+    if (!("geolocation" in navigator) || !window.isSecureContext) {
+      resolve({ ...FALLBACK_POSITION, reason: "Paris par défaut (HTTP)" });
       return;
     }
 

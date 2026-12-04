@@ -1,9 +1,7 @@
 const DEFAULT_STOCK_API =
   window.location.protocol === "file:"
     ? "http://localhost:3010/api/stock"
-    : window.location.port === "3010"
-      ? "/api/stock"
-      : `${window.location.protocol}//${window.location.hostname}:3010/api/stock`;
+    : "/api/stock";
 
 const STOCK_API_URL =
   new URLSearchParams(window.location.search).get("api") || DEFAULT_STOCK_API;
