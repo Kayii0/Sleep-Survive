@@ -23,10 +23,13 @@ function render(data) {
   $('hero-meta').textContent = 'Vos notes sont enregistrées.';
   $('section-title').textContent = `${category ? CATEGORIES[category] : 'Toutes les notes'} (${notes.length})`;
   $('notes-list').innerHTML = notes.length ? notes.map(note => `<li class="forecast-item note-item${note.important ? ' low-alert' : ''}">
-    <div class="note-heading"><button type="button" class="item-title-btn" data-edit="${note.id}">${escapeHtml(note.titre)}</button>
-    <button type="button" class="star-btn" data-important="${note.id}" aria-pressed="${!!note.important}" aria-label="${note.important ? 'Retirer des notes importantes' : 'Marquer comme importante'} : ${escapeHtml(note.titre)}">${note.important ? '★' : '☆'}</button></div>
-    <p class="note-preview">${escapeHtml(note.contenu || 'Aucun contenu.')}</p>
-    <div class="note-meta"><span class="note-category">${escapeHtml(CATEGORIES[note.categorie] || note.categorie)}</span><time datetime="${escapeHtml(note.date_modification)}">${formatDate(note.date_modification)}</time></div>
+    <button type="button" class="note-open" data-edit="${note.id}" aria-label="Ouvrir la note : ${escapeHtml(note.titre)}">
+      <span class="note-title">${escapeHtml(note.titre)}</span>
+      <span class="note-preview">${escapeHtml(note.contenu || 'Aucun contenu.')}</span>
+      <span class="note-meta"><span class="note-category">${escapeHtml(CATEGORIES[note.categorie] || note.categorie)}</span><time datetime="${escapeHtml(note.date_modification)}">${formatDate(note.date_modification)}</time></span>
+      <span class="note-open-label">Ouvrir la note</span>
+    </button>
+    <button type="button" class="star-btn" data-important="${note.id}" aria-pressed="${!!note.important}" aria-label="${note.important ? 'Retirer des notes importantes' : 'Marquer comme importante'} : ${escapeHtml(note.titre)}">${note.important ? '★' : '☆'}</button>
   </li>`).join('') : `<li class="empty-state">${$('search-input').value || category || $('important-filter').checked ? 'Aucune note ne correspond à ces filtres.' : 'Votre carnet est vide. Ajoutez votre première note.'}</li>`;
 }
 async function loadNotes() {
@@ -66,6 +69,7 @@ async function mutate(method, id, payload) {
 function openModal(note) {
   previousFocus = document.activeElement;
   $('note-form').reset();
+  $('form-title').setCustomValidity('');
   $('form-id').value = note?.id ?? '';
   $('form-title').value = note?.titre ?? '';
   $('form-content').value = note?.contenu ?? '';

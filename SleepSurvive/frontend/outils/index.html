@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outils</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="../date.js" defer></script>
+</head>
+
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <div class="app">
+    <header class="entete">
+      <p class="marque">La Nuit de l’Info <span>2026</span></p>
+      <time class="date" aria-label="Date du jour"></time>
+    </header>
+
+    <h1 class="titre"><span>Outils</span></h1>
+
+    <main id="contenu" tabindex="-1">
+      <nav aria-label="Rubriques">
+        <ul class="grille">
+          <li>
+            <a class="tuile" href="boussole/index.html">
+              <span class="tuile-haut">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m16 8-2 6-6 2 2-6zM12 2v2M12 20v2M2 12h2M20 12h2" />
+                </svg>
+                <span class="numero" aria-hidden="true">01</span>
+              </span>
+              <span class="nom">Boussole</span>
+            </a>
+          </li>
+          <li>
+            <a class="tuile" href="carte/index.html">
+              <span class="tuile-haut">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15M16 6v15" />
+                  <circle cx="12" cy="11" r="2" />
+                </svg>
+                <span class="numero" aria-hidden="true">02</span>
+              </span>
+              <span class="nom">Carte GPS</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </main>
+
+    <footer class="pied">
+      Organisé par <span class="marque">La Nuit de l’Info <span>2026</span></span>
+    </footer>
+  </div>
+
+  <script>
+    // Test : sélection d'une tuile
+    const tuiles = document.querySelectorAll('.tuile');
+    tuiles.forEach(t => t.addEventListener('click', e => {
+      //e.preventDefault();
+      tuiles.forEach(x => x.removeAttribute('aria-current'));
+      t.setAttribute('aria-current', 'page');
+    }));
+  </script>
+</body>
+
+</html>

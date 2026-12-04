@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d9c29a">
+  <title>Boussole — Sleep &amp; Survive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../date.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <div class="app">
+    <header class="entete">
+      <p class="marque">La Nuit de l’Info <span>2026</span></p>
+      <time class="date" aria-label="Date du jour"></time>
+    </header>
+    <nav aria-label="Fil d’Ariane"><a class="retour" href="../index.html">Retour aux outils</a></nav>
+    <h1 class="titre">Boussole</h1>
+    <main id="contenu" tabindex="-1">
+      <p class="introduction">Gardez le cap. Le haut de votre écran indique votre direction.</p>
+      <section class="instrument" aria-label="Direction du téléphone">
+        <div class="repere" aria-hidden="true"></div>
+        <div class="cadran" aria-hidden="true">
+          <div class="rose" id="rose">
+            <span class="cardinal nord">N</span><span class="cardinal est">E</span>
+            <span class="cardinal sud">S</span><span class="cardinal ouest">O</span>
+            <div class="aiguille"></div>
+          </div>
+          <div class="centre"></div>
+        </div>
+        <div class="lecture">
+          <p class="cap" id="cap">—°</p>
+          <p class="direction" id="direction">En attente</p>
+        </div>
+      </section>
+      <p class="statut" id="statut" role="status">Activez la boussole pour lire la direction de votre téléphone.</p>
+      <button class="activer" id="activer" type="button">Activer la boussole</button>
+      <aside class="conseils" aria-labelledby="conseils-titre">
+        <h2 id="conseils-titre">Pour une bonne lecture</h2>
+        <p>Tenez le téléphone à plat, loin des aimants et des objets métalliques. Si la direction semble incorrecte, dessinez un huit dans l’air avec votre téléphone.</p>
+        <p>La boussole nécessite un téléphone équipé de capteurs et une connexion HTTPS (ou localhost).</p>
+      </aside>
+      <noscript><p>Activez JavaScript dans votre navigateur pour utiliser la boussole.</p></noscript>
+    </main>
+    <footer class="pied">Organisé par <span class="marque">La Nuit de l’Info <span>2026</span></span></footer>
+  </div>
+</body>
+</html>

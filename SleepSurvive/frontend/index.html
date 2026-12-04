@@ -11,6 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="date.js" defer></script>
 </head>
 
 <body>
@@ -18,7 +19,7 @@
   <div class="app">
     <header class="entete">
       <p class="marque">La Nuit de l’Info <span>2026</span></p>
-      <time class="date" datetime="2026-12-03">3 déc.</time>
+      <time class="date" aria-label="Date du jour"></time>
       <search class="recherche">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"
           aria-hidden="true" focusable="false">
@@ -72,7 +73,7 @@
             </a>
           </li>
           <li>
-            <a class="tuile" href="guides/index.html" aria-current="page">
+            <a class="tuile" href="guides/index.html">
               <span class="tuile-haut">
                 <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path
@@ -95,7 +96,7 @@
             </a>
           </li>
           <li>
-            <a class="tuile" href="#">
+            <a class="tuile" href="outils/index.html">
               <span class="tuile-haut">
                 <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path d="M3 9h18v11H3zM8 9V5h8v4M3 14h18M8 12v4M16 12v4" />
