@@ -8,10 +8,12 @@
     "dev": "node --watch server.js"
   },
   "dependencies": {
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.4.0",
     "cors": "^2.8.5",
-    "express": "^4.19.2"
+    "express": "^4.19.2",
+    "zod": "4.6.7"
   },
-  "devDependencies": {},
   "author": "",
   "license": "ISC",
   "description": ""
