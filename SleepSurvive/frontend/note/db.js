@@ -33,9 +33,8 @@ db.exec(`
       END;
 `);
 
-//const INITIAL_ITEMS = [
-
-//];
+const INITIAL_ITEMS = [
+];
 
 const countRow = db.prepare('SELECT COUNT(*) AS count FROM stock').get();
 if (countRow.count === 0) {

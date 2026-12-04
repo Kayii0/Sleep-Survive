@@ -1,7 +1,7 @@
 const DEFAULT_STOCK_API =
   window.location.protocol === "file:"
-    ? "http://localhost:3010/api/stock"
-    : "/api/stock";
+    ? "http://localhost:3010/api/note"
+    : "/api/note";
 
 const STOCK_API_URL =
   new URLSearchParams(window.location.search).get("api") || DEFAULT_STOCK_API;
@@ -55,10 +55,6 @@ function renderHeroAndDetails(data) {
   };
 
   document.getElementById("hero-total-units").textContent = summary.totalUnits;
-  document.getElementById("hero-value").textContent =
-    `${summary.totalProducts} produits · Durée totale : ${formatDuration(summary.totalDuration)} h`;
-  document.getElementById("hero-meta").textContent =
-    `Stock faible (<= 3) : ${summary.lowStockCount} · sleep-survive.db`;
 
   const barsEl = document.getElementById("stock-bars");
   const items = data.items || [];
@@ -67,9 +63,9 @@ function renderHeroAndDetails(data) {
   barsEl.innerHTML = items.length === 0
     ? `<p class="forecast-sub">Aucun article à afficher.</p>`
     : items
-        .map((item) => {
-          const pct = Math.max((item.quantite / maxQty) * 100, item.quantite > 0 ? 6 : 0);
-          return `
+      .map((item) => {
+        const pct = Math.max((item.quantite / maxQty) * 100, item.quantite > 0 ? 6 : 0);
+        return `
             <div class="bar-row">
               <span class="bar-day">${escapeHtml(item.name)}</span>
               <div class="bar-track" aria-hidden="true">
@@ -78,8 +74,8 @@ function renderHeroAndDetails(data) {
               <span class="bar-values">${item.quantite} u.</span>
             </div>
           `;
-        })
-        .join("");
+      })
+      .join("");
 
   const detailsGrid = document.getElementById("details-grid");
   const detailItems = [
