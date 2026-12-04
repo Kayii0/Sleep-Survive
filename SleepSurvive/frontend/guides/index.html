@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide de survie</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="retour-accueil" href="../index.html">← Accueil</a>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">G</div>
+        <div class="brand-text">
+          <h1>Guide de survie</h1>
+          <p>Conditions extrêmes · fonctionne hors ligne</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="status-pill">
+      <span class="status-dot" aria-hidden="true"></span>
+      <input id="search-input" class="pill-search-input" type="search" placeholder="Rechercher : eau, froid, feu..." aria-label="Rechercher une fiche" />
+    </div>
+
+    <main class="view">
+      <section class="hero-card" aria-label="Urgence">
+        <div class="hero-content">
+          <div class="hero-left">
+            <div class="hero-temp">112<span class="unit">urgences</span></div>
+            <p class="hero-condition">Numéro d'urgence européen</p>
+            <p class="hero-meta">Règle des 3 : air 3 min · abri 3 h · eau 3 jours · nourriture 3 semaines</p>
+            <button id="open-stop-btn" class="hero-pill-btn" type="button">Je suis perdu(e)</button>
+          </div>
+          <div class="hero-icon-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m15.5 8.5-2 5-5 2 2-5z" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <div class="cat-pills" id="filter-pills" aria-label="Filtrer par thème"></div>
+
+      <div class="section-header">
+        <h2>Fiches pratiques</h2>
+        <span class="section-badge" id="guide-count">--</span>
+      </div>
+
+      <div class="guide-list" id="guide-list" aria-live="polite"></div>
+
+      <p class="guide-note">Méfiance !</p>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
