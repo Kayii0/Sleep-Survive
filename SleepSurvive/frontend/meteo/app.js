@@ -1,6 +1,9 @@
 // ===== Configuration =====
 // URL du backend (surchargeable via ?api=https://votre-backend/api/meteo)
-const DEFAULT_BACKEND_URL = "http://localhost:3010/api/meteo";
+const DEFAULT_BACKEND_URL =
+  window.location.protocol === "file:"
+    ? "http://localhost:3010/api/meteo"
+    : "/api/meteo";
 
 const BACKEND_API_URL =
   new URLSearchParams(window.location.search).get("api") || DEFAULT_BACKEND_URL;
