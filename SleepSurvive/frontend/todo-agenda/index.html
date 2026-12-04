@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tâches et agenda</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barre supérieure -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">T</div>
+        <div class="brand-text">
+          <h1>Mes tâches</h1>
+          <p>To-do &amp; agenda · SQLite</p>
+        </div>
+      </div>
+      <button id="refresh-btn" class="circle-btn" type="button" title="Actualiser" aria-label="Actualiser">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <polyline points="21 3 21 9 15 9" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Pilule de recherche -->
+    <div class="status-pill">
+      <span class="status-dot" aria-hidden="true"></span>
+      <input
+        id="search-input"
+        class="pill-search-input"
+        type="search"
+        placeholder="Rechercher une tâche..."
+        aria-label="Rechercher une tâche"
+      />
+    </div>
+
+    <!-- Vue 1 : liste des tâches -->
+    <main id="view-todo" class="view active">
+      <section class="hero-card" aria-label="Résumé des tâches">
+        <div class="hero-content">
+          <div class="hero-left">
+            <div class="hero-temp">
+              <span id="hero-remaining">--</span><span class="unit">à faire</span>
+            </div>
+            <p class="hero-condition" id="hero-value">Chargement…</p>
+            <p class="hero-meta" id="hero-meta">Connexion à /api/tasks</p>
+            <button id="open-add-modal-btn" class="hero-pill-btn" type="button">
+              + Ajouter une tâche
+            </button>
+          </div>
+          <div class="hero-icon-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+              <path d="m9 16 2 2 4-4" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filtres -->
+      <div class="cat-pills" id="filter-pills" aria-label="Filtrer les tâches">
+        <button class="cat-pill active" type="button" data-filter="all">Toutes</button>
+        <button class="cat-pill" type="button" data-filter="todo">À faire</button>
+        <button class="cat-pill" type="button" data-filter="today">Aujourd'hui</button>
+        <button class="cat-pill" type="button" data-filter="overdue">En retard</button>
+        <button class="cat-pill" type="button" data-filter="done">Terminées</button>
+      </div>
+
+      <div class="section-header">
+        <h2>Liste des tâches</h2>
+        <button id="reset-filters-btn" class="section-badge badge-btn" type="button">Tout voir</button>
+      </div>
+
+      <ul class="forecast-list" id="task-list" aria-live="polite" aria-label="Liste des tâches"></ul>
+    </main>
+
+    <!-- Vue 2 : agenda (tâches à venir, regroupées par jour) -->
+    <section id="view-agenda" class="view" aria-label="Agenda" hidden>
+      <div class="section-header">
+        <h2>Agenda</h2>
+        <span class="section-badge">À venir</span>
+      </div>
+      <div class="agenda-list" id="agenda-list"></div>
+    </section>
+
+    <!-- Vue 3 : résumé -->
+    <section id="view-summary" class="view" aria-label="Résumé" hidden>
+      <div class="section-header">
+        <h2>Résumé</h2>
+        <span class="section-badge">SQLite</span>
+      </div>
+      <div class="panel-card" id="progress-panel"></div>
+      <div class="details-grid" id="details-grid"></div>
+    </section>
+
+    <!-- Vue 4 : JSON brut -->
+    <section id="view-json" class="view" aria-label="Réponse JSON de l'API" hidden>
+      <div class="section-header">
+        <h2>Réponse JSON</h2>
+        <span class="section-badge">/api/tasks</span>
+      </div>
+      <pre class="json-box" id="json-output"></pre>
+    </section>
+
+    <!-- Navigation inférieure -->
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button class="nav-item active" data-target="view-todo" type="button" title="Tâches">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <span class="nav-label">Tâches</span>
+      </button>
+      <button class="nav-item" data-target="view-agenda" type="button" title="Agenda">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <span class="nav-label">Agenda</span>
+      </button>
+      <button class="nav-item" data-target="view-summary" type="button" title="Résumé">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <span class="nav-label">Résumé</span>
+      </button>
+      <button class="nav-item" data-target="view-json" type="button" title="JSON">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <span class="nav-label">JSON</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Fenêtre d'ajout / modification -->
+  <div id="task-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Nouvelle tâche</h3>
+        <button id="close-modal-btn" class="modal-close" type="button" aria-label="Fermer">&times;</button>
+      </div>
+
+      <form id="task-form" class="modal-form">
+        <input type="hidden" id="form-task-id" />
+
+        <label class="field">
+          <span>Titre</span>
+          <input id="form-title" type="text" required maxlength="120" placeholder="Ex : Appeler le dentiste" />
+        </label>
+
+        <div class="field-row two">
+          <label class="field">
+            <span>Jour</span>
+            <input id="form-date" type="date" />
+          </label>
+
+          <label class="field">
+            <span>Heure</span>
+            <input id="form-time" type="time" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Priorité</span>
+          <select id="form-priority">
+            <option value="1">Basse</option>
+            <option value="2" selected>Normale</option>
+            <option value="3">Haute</option>
+          </select>
+        </label>
+
+        <div class="modal-actions">
+          <button id="delete-task-btn" class="btn-outline" type="button" hidden>Supprimer</button>
+          <button class="btn-solid" type="submit">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

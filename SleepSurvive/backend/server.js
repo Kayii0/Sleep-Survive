@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import path from 'node:path';
+import todoRoutes from './todo-routes.js';
 import { fileURLToPath } from 'node:url';
 import {
   listStocks,
@@ -17,6 +18,7 @@ app.use(cors());
 
 app.use(express.json());
 
+  app.get('/.well-known/appspecific/com.chrome.devtools.json', (req, res) => res.sendStatus(204));
 app.get('/api/meteo', async (req, res) => {
   const { lat, lon } = req.query;
 
@@ -112,6 +114,8 @@ app.delete('/api/stock/:id', handleDeleteStock);
 app.use('/stock', express.static(path.join(__dirname, '..', 'frontend', 'stock')));
 app.use('/frontend/stock', express.static(path.join(__dirname, '..', 'frontend', 'stock')));
 app.use('/meteo', express.static(path.join(__dirname, '..', 'frontend', 'meteo')));
+app.use('/api/tasks', todoRoutes);
+app.use('/todo-agenda', express.static(path.join(__dirname, '..', 'frontend', 'todo-agenda')));
 // ----------------------------------------------
 
 app.listen(PORT, () => console.log(`API sur http://localhost:${PORT}`));
