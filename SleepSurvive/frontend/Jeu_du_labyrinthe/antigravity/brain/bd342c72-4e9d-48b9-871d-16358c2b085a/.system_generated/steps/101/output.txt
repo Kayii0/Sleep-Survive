@@ -1,0 +1,13 @@
+Created At: 2026-12-04T03:33:12+01:00
+Completed At: 2026-12-04T03:33:23+01:00
+Command exited with code 0.
+
+Command output:
+
+Name       Source                                                        
+----       ------                                                        
+python.exe C:\Users\t.bosc\AppData\Local\Microsoft\WindowsApps\python.exe
+True
+True
+
+

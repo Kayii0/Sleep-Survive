@@ -1,0 +1,32 @@
+Created At: 2026-12-03T22:09:57+01:00
+Completed At: 2026-12-03T22:10:28+01:00
+Command exited with code 0.
+
+Command output:
+
+
+    Répertoire : C:\Users\t.bosc\AppData\Local\Programs
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        03/12/2026     21:40                antigravity                                                          
+C:/Users/t.bosc/.gemini/antigravity/bin
+C:\Users\t.bosc\AppData\Roaming\Antigravity\bin
+C:\Program Files (x86)\Common Files\Oracle\Java\java8path
+C:\Program Files (x86)\Common Files\Oracle\Java\javapath
+C:\windows\system32
+C:\windows
+C:\windows\System32\Wbem
+C:\windows\System32\WindowsPowerShell\v1.0\
+C:\windows\System32\OpenSSH\
+C:\Program Files\Git\cmd
+C:\Program Files\Docker\Docker\resources\bin
+C:\Program Files\PuTTY\
+C:\Program Files\GitHub CLI\
+C:\Program Files\WSL\
+C:\Program Files\Gpg4win\..\GnuPG\bin
+C:\Users\t.bosc\AppData\Local\Microsoft\WindowsApps
+
+
+

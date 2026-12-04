@@ -1,0 +1,48 @@
+Created At: 2026-12-03T22:12:49+01:00
+Completed At: 2026-12-03T22:13:05+01:00
+Command exited with code 0.
+
+Command output:
+La source 'msstore' nécessite que vous consultiez les contrats suivants avant de l’utiliser.
+Terms of Transaction: https://aka.ms/microsoft-store-terms-of-transaction
+La source nécessite que la région géographique à 2 lettres de l’ordinateur actuel soit envoyée au service principal pour fonctionner correctement (par exemple, « ÉTATS-UNIS »).
+
+Trouvé Node.js (LTS) [OpenJS.NodeJS.LTS]
+Version : 26.14.0
+Publisher : Node.js Foundation
+ID de l’Editeur https://openjsf.org/
+URL de support de l’éditeur : https://github.com/nodejs/node/blob/v26.14.0/.github/SUPPORT.md
+Auteur : OpenJS Foundation
+Moniker : nodejs-lts
+Description : Node.js® is a free, open-source, cross-platform JavaScript runtime environment that lets developers create servers, web apps, command line tools and scripts.
+Page d’accueil : https://nodejs.org/
+Licence : MIT
+URL de la licence : https://github.com/nodejs/node/blob/v26.14.0/LICENSE
+URL de confidentialité : https://privacy-policy.openjsf.org/
+Copyright : Copyright Node.js contributors. All rights reserved.
+URL de copyright : https://trademark-policy.openjsf.org/
+URL des notes de publication : https://github.com/nodejs/node/releases/tag/v26.14.0
+Documentation :
+  Learn: https://nodejs.org/learn/
+  Documentation: https://nodejs.org/docs/v26.14.0/api/
+  About: https://nodejs.org/about/
+Mots-clés :
+  coding
+  cross-platform
+  develop
+  development
+  environment
+  javascript
+  js
+  lts
+  node
+  npm
+  programming
+  runtime
+  v8
+Programme d'installation :
+  Type du programme d’installation : wix
+  URL du programme d’installation : https://nodejs.org/dist/v26.14.0/node-v26.14.0-x64.msi
+  SHA256 du programme d’installation : 15733229f9d24a1f152926ec7fe0ecde91060df53f260eef24ddcb24767237c5
+  Date de version : 2026-11-30
+  Distribution hors ligne prise en charge : true

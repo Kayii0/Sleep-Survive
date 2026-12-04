@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>Desktop &amp; Mobile Viewport Test</title></head>
+<body style="margin:0; padding:0;">
+<iframe id="f" src="file:///C:/Users/t.bosc/.gemini/antigravity/scratch/dedale-emagresal/public/index.html" style="border:0; display:block;"></iframe>
+<pre id="out">WAITING...</pre>
+<script>
+const params = new URLSearchParams(location.search);
+const mode = params.get('vp') || 'desktop';
+const iframe = document.getElementById('f');
+iframe.width = mode === 'mobile' ? 375 : 1280;
+iframe.height = mode === 'mobile' ? 667 : 900;
+
+iframe.addEventListener('load', () => {
+  const win = iframe.contentWindow;
+  const doc = iframe.contentDocument;
+  const log = [];
+  let fails = 0;
+  function check(cond, msg) {
+    if (!cond) fails++;
+    log.push((cond ? 'PASS: ' : 'FAIL: ') + msg);
+  }
+
+  setTimeout(() => {
+    try {
+      const h1 = doc.querySelector('h1.titre');
+      const h1Rect = h1.getBoundingClientRect();
+      const range = doc.createRange();
+      range.selectNodeContents(h1);
+      const lineRects = range.getClientRects();
+      check(lineRects.length === 1, '[' + mode + '] Title "LE LABYRINTHE" on 1 line (rects=' + lineRects.length + ', w=' + Math.round(h1Rect.width) + ')');
+      check(h1.scrollWidth <= h1.clientWidth + 2, '[' + mode + '] Title does not overflow container');
+      check(doc.documentElement.scrollWidth <= win.innerWidth + 1, '[' + mode + '] Zero horizontal overflow (scrollW=' + doc.documentElement.scrollWidth + ', innerW=' + win.innerWidth + ')');
+
+      const canvas = doc.getElementById('gameCanvas');
+      const touchControls = doc.getElementById('touchControls');
+      const touchStyle = win.getComputedStyle(touchControls);
+
+      if (mode === 'mobile') {
+        check(canvas.width === 480 && canvas.height === 360, '[mobile] Canvas zoomed to 480x360 (' + canvas.width + 'x' + canvas.height + ')');
+        check(touchStyle.display === 'flex', '[mobile] Touch controls automatically visible (display=' + touchStyle.display + ')');
+
+        // Launch game
+        doc.getElementById('launchGameBtn').click();
+
+        // Simulate Joystick pointer drag down-right
+        const joy = doc.getElementById('touchJoystick');
+        const base = joy.querySelector('.joystick-base');
+        const br = base.getBoundingClientRect();
+        const cx = br.left + br.width / 2;
+        const cy = br.top + br.height / 2;
+
+        joy.dispatchEvent(new win.PointerEvent('pointerdown', { pointerId: 1, clientX: cx, clientY: cy, bubbles: true }));
+        joy.dispatchEvent(new win.PointerEvent('pointermove', { pointerId: 1, clientX: cx + 28, clientY: cy + 16, bubbles: true }));
+        const thumbTransform = doc.getElementById('joystickThumb').style.transform;
+        check(thumbTransform && thumbTransform !== 'translate(0px, 0px)', '[mobile] Joystick thumb moved visually (' + thumbTransform + ')');
+
+        // Simulate Fire button tap
+        const fireBtn = doc.getElementById('touchFireBtn');
+        fireBtn.dispatchEvent(new win.PointerEvent('pointerdown', { pointerId: 2, bubbles: true }));
+        fireBtn.dispatchEvent(new win.PointerEvent('pointerup', { pointerId: 2, bubbles: true }));
+        joy.dispatchEvent(new win.PointerEvent('pointerup', { pointerId: 1, clientX: cx + 28, clientY: cy + 16, bubbles: true }));
+
+        // Test Focus Mobile Mode toggle
+        doc.getElementById('toggleFocusBtn').click();
+        check(doc.body.classList.contains('arena-focus'), '[mobile] Arena Focus Mode activates');
+        doc.getElementById('toggleFocusBtn').click();
+        check(!doc.body.classList.contains('arena-focus'), '[mobile] Arena Focus Mode deactivates cleanly');
+
+        setTimeout(() => {
+          const clicks = Number(doc.getElementById('hudClicks').textContent);
+          check(clicks >= 1, '[mobile] Touch fire button incremented #hudClicks (' + clicks + ')');
+          document.getElementById('out').textContent = 'FAILURES=' + fails + '\n' + log.join('\n');
+        }, 250);
+      } else {
+        check(canvas.width === 840 && canvas.height === 540, '[desktop] Canvas at 840x540 (' + canvas.width + 'x' + canvas.height + ')');
+        check(touchStyle.display === 'none', '[desktop] Touch controls hidden by default on desktop');
+        doc.getElementById('toggleTouchBtn').click();
+        check(win.getComputedStyle(touchControls).display === 'flex', '[desktop] Tactile toggle can force touch controls On');
+        doc.getElementById('toggleTouchBtn').click();
+        doc.getElementById('toggleTouchBtn').click();
+
+        doc.getElementById('launchGameBtn').click();
+        win.dispatchEvent(new win.KeyboardEvent('keydown', { code: 'Space', bubbles: true }));
+        win.dispatchEvent(new win.KeyboardEvent('keyup', { code: 'Space', bubbles: true }));
+        setTimeout(() => {
+          const clicks = Number(doc.getElementById('hudClicks').textContent);
+          check(clicks >= 1, '[desktop] Space key incremented #hudClicks (' + clicks + ')');
+          document.getElementById('out').textContent = 'FAILURES=' + fails + '\n' + log.join('\n');
+        }, 250);
+      }
+    } catch (e) {
+      document.getElementById('out').textContent = 'ERROR: ' + e.message;
+    }
+  }, 350);
+});
+</script>
+</body>
+</html>
