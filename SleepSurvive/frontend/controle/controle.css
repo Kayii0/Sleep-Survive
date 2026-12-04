@@ -1,0 +1,147 @@
+:root {
+  --bg: #d9c29a;   /* sable */
+  --ink: #000000;  /* noir */
+  --surface: rgba(0, 0, 0, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 14px 32px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.4;
+}
+
+button { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.app-shell {
+  width: 100%;
+  max-width: 420px;
+  min-height: calc(100vh - 52px);
+  border: 2px solid var(--ink);
+  border-radius: 34px;
+  padding: 20px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.top-bar, .brand, .status-pill { display: flex; align-items: center; gap: 12px; }
+.top-bar { justify-content: space-between; }
+.brand { min-width: 0; }
+.brand-badge {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 800;
+}
+h1 { font-size: 1.05rem; }
+.brand-text p { font-size: 0.8rem; }
+
+.circle-btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  color: var(--ink);
+}
+.circle-btn svg { width: 20px; height: 20px; }
+
+.status-pill {
+  padding: 10px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.status-dot { width: 9px; height: 9px; flex-shrink: 0; border-radius: 50%; background: var(--ink); }
+
+.view { display: flex; flex-direction: column; gap: 14px; }
+
+.hero-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--ink);
+  color: var(--bg);
+}
+.hero-title { font-size: 0.85rem; font-weight: 600; }
+.hero-state { font-size: 1.8rem; font-weight: 800; line-height: 1.2; }
+.hero-icon-circle {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+}
+.hero-icon-circle svg { width: 48px; height: 48px; }
+
+
+h2 { font-size: 0.95rem; font-weight: 800; }
+
+/* Liste des robots (même style que les prévisions météo) */
+.liste { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.robot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(0, 0, 0, 0.16);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.robot.actif { border-color: var(--ink); }
+.robot-rond {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.robot.actif .robot-rond { background: var(--ink); color: var(--bg); }
+.robot-texte { flex: 1; min-width: 0; }
+.robot-nom { font-size: 0.9rem; font-weight: 700; }
+.robot-info { font-size: 0.76rem; }
+.bouton {
+  min-width: 100px;
+  min-height: 44px;
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.robot.actif .bouton { background: transparent; color: var(--ink); }
+
+@media (max-width: 460px) {
+  body { padding: 0; }
+  .app-shell { max-width: 100%; min-height: 100vh; border: 0; border-radius: 0; }
+}
