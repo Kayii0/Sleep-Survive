@@ -3,7 +3,9 @@
 const DEFAULT_BACKEND_URL =
   window.location.protocol === "file:"
     ? "http://localhost:3010/api/meteo"
-    : "/api/meteo";
+    : window.location.port === "3010"
+      ? "/api/meteo"
+      : `${window.location.protocol}//${window.location.hostname}:3010/api/meteo`;
 
 const BACKEND_API_URL =
   new URLSearchParams(window.location.search).get("api") || DEFAULT_BACKEND_URL;
