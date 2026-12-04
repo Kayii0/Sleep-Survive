@@ -1,0 +1,28 @@
+/* La palette et les polices sont héritées de la rubrique Outils. */
+.retour { color: var(--encre); font-family: var(--mono); text-underline-offset: .25em; }
+.retour:focus-visible, .activer:focus-visible { outline: 3px solid var(--encre); outline-offset: 4px; }
+main { gap: var(--ecart); }
+.introduction { font-size: 1.125rem; max-width: 38ch; }
+.instrument { padding: 1.5rem 1rem; border: 2px solid var(--encre); position: relative; }
+.cadran { position: relative; width: min(100%, 340px); aspect-ratio: 1; margin: .75rem auto 1.5rem; border: 2px solid var(--encre); border-radius: 50%; padding: 8px; }
+.cadran::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: repeating-conic-gradient(var(--encre) 0deg 1deg, transparent 1deg 10deg); mask: radial-gradient(transparent 65%, #000 65%); }
+.rose { position: absolute; inset: 0; transform: rotate(var(--rotation, 0deg)); }
+.cardinal { position: absolute; font: 500 1.25rem var(--mono); line-height: 1; }
+.nord { top: 10%; left: 50%; transform: translateX(-50%); font-weight: 700; }
+.est { right: 10%; top: 50%; transform: translateY(-50%); }
+.sud { bottom: 10%; left: 50%; transform: translateX(-50%); }
+.ouest { left: 10%; top: 50%; transform: translateY(-50%); }
+.aiguille { position: absolute; inset: 24% 43%; background: linear-gradient(to bottom, var(--encre) 50%, var(--fond) 50%); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.aiguille::after { content: ""; position: absolute; inset: 50% 0 0; background: var(--encre); clip-path: polygon(0 0, 50% 100%, 100% 0, 90% 0, 50% 80%, 10% 0); }
+.centre { position: absolute; width: 14px; height: 14px; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--fond); border: 3px solid var(--encre); border-radius: 50%; }
+.repere { position: absolute; top: 1rem; left: 50%; transform: translateX(-50%); width: 16px; height: 12px; background: var(--encre); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.lecture { text-align: center; }
+.cap { font: 500 clamp(2.5rem, 12vw, 4rem) var(--mono); line-height: 1.1; }
+.direction { font: 500 1rem var(--mono); margin-top: .5rem; }
+.statut { min-height: 3em; font-size: 1rem; }
+.activer { width: 100%; padding: 1rem; border: 2px solid var(--encre); background: var(--encre); color: var(--fond); font: 500 1rem var(--mono); cursor: pointer; }
+.activer:hover:not(:disabled) { background: var(--fond); color: var(--encre); }
+.activer:disabled { cursor: default; opacity: .65; }
+.conseils { border-top: 2px solid var(--encre); padding-top: 1rem; margin-bottom: 1rem; }
+.conseils h2 { font: 500 1rem var(--mono); margin-bottom: .75rem; }
+.conseils p + p { margin-top: .75rem; }
