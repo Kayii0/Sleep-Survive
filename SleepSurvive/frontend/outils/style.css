@@ -260,3 +260,22 @@ main nav {
     border: 6px double;
   }
 }
+
+.retour-accueil {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 8px 14px;
+  border: 1.5px solid #000;
+  border-radius: 999px;
+  background: #d5b988;
+  color: #000;
+  font: 700 0.8rem sans-serif;
+  text-decoration: none;
+}
+
+.retour-accueil:hover {
+  background: #000;
+  color: #d5b988;
+}
