@@ -1,3 +1,4 @@
+import { registerNoteRoutes } from './note-routes.js';
 import express from 'express';
 import cors from 'cors';
 import path from 'node:path';
@@ -233,6 +234,7 @@ try {
 app.use(cors());
 
 app.use(express.json());
+registerNoteRoutes(app);
 
 // Appel à Open-Meteo, partagé par la route /api/meteo et le serveur MCP.
 async function recupererMeteo(lat, lon) {
