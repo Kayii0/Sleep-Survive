@@ -1,0 +1,3219 @@
+{
+  "name": "antigravity-plugins-partners",
+  "description": "Antigravity partner plugins marketplace catalog.",
+  "plugins": [
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "harvey",
+      "displayName": "Harvey",
+      "version": "1.1.1",
+      "description": "Connect Harvey's legal AI to Antigravity for general legal Q&A, Vault project document analysis, and specialized knowledge source research.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/harvey/assets/logo.svg?v=e87f1c23f723",
+      "suggestedPrompts": [
+        "What Vault projects do I have access to in Harvey, and what documents are in them?",
+        "Analyze the contracts in my Vault project and summarize key indemnification and termination clauses.",
+        "List the knowledge sources available in my Harvey workspace and tell me what each one covers."
+      ],
+      "author": {
+        "name": "Harvey",
+        "url": "https://www.harvey.ai"
+      },
+      "homepage": "https://developers.harvey.ai/guides/harvey_mcp",
+      "license": "MIT",
+      "keywords": [
+        "harvey",
+        "legal",
+        "vault",
+        "legal-research",
+        "contract-analysis",
+        "compliance",
+        "mcp"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/harvey/harvey.zip?v=7cd9e52184b5",
+        "sha256": "7cd9e52184b5165d1a99ad534ff4f650f6be1c1702cd6b8482f0ef20424b4662"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "n8n-skills",
+      "displayName": "n8n",
+      "version": "1.3.0",
+      "description": "Build, test, and manage n8n workflows and Agents through your instance MCP server. Use official skills for node setup, credentials, and debugging.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/n8n-skills/assets/n8n-logo.svg?v=268862f08118",
+      "author": {
+        "name": "n8n",
+        "url": "https://n8n.io"
+      },
+      "homepage": "https://github.com/n8n-io/skills",
+      "repository": "https://github.com/n8n-io/skills",
+      "license": "Apache-2.0",
+      "keywords": [
+        "n8n",
+        "workflow",
+        "automation",
+        "mcp"
+      ],
+      "suggestedPrompts": [
+        "Find workflows on my n8n instance.",
+        "Help me build and test an n8n workflow.",
+        "Review an n8n workflow for errors."
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/n8n-skills/n8n-skills.zip?v=ab274b3239a2",
+        "sha256": "ab274b3239a2479d101266f9b9aa0e8de7316a493c925f8d992a4ce97ec1aa3a"
+      }
+    },
+    {
+      "name": "stripe",
+      "displayName": "Stripe",
+      "version": "0.0.2",
+      "description": "Accept payments and grow your business. Stripe's official MCP server enables AI agents to manage customers, products, prices, payment links, invoices, subscriptions, and refunds, as well as search Stripe documentation.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/stripe/assets/logo.svg?v=e0002d0b4bd9",
+      "suggestedPrompts": [
+        "List our active Stripe products and their recurring subscription prices",
+        "Create a Stripe payment link for a $49/month Pro plan",
+        "Search Stripe documentation for how to verify webhook signatures"
+      ],
+      "author": {
+        "name": "Stripe",
+        "url": "https://stripe.com"
+      },
+      "homepage": "https://docs.stripe.com/mcp",
+      "repository": "https://github.com/stripe/ai",
+      "license": "MIT",
+      "keywords": [
+        "stripe",
+        "payments",
+        "webhooks",
+        "api",
+        "security",
+        "billing",
+        "mcp"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/stripe/stripe.zip?v=41152adff4b5",
+        "sha256": "41152adff4b56ea225f3f08c025c612e65a1bea2ae1f7fcdd0399aa1dbdf0fbd"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "adspirer-analytics",
+      "displayName": "Adspirer Marketing Analytics",
+      "version": "1.0.0",
+      "description": "Read-only marketing analytics: report spend, conversions, CPA and ROAS across ad platforms, GA4 and Search Console. It never changes your accounts.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/adspirer-analytics/assets/logo.svg?v=db8e20564fec",
+      "suggestedPrompts": [
+        "Show spend, conversions, CPA and ROAS by channel for the last 30 days, with a blended total",
+        "Audit my conversion tracking across my ad platforms, GA4 and Tag Manager",
+        "Find ad spend that is not converting and suggest what to cut"
+      ],
+      "author": {
+        "name": "Adspirer",
+        "email": "support@adspirer.com",
+        "url": "https://www.adspirer.com"
+      },
+      "homepage": "https://www.adspirer.com",
+      "repository": "https://github.com/Adspirer/adspirer-analytics-antigravity-plugin",
+      "license": "MIT",
+      "keywords": [
+        "adspirer",
+        "marketing analytics",
+        "advertising analytics",
+        "cross-channel reporting",
+        "attribution",
+        "roas",
+        "cpa",
+        "google ads",
+        "meta ads",
+        "tiktok ads",
+        "linkedin ads",
+        "amazon ads",
+        "microsoft ads",
+        "google analytics",
+        "ga4",
+        "search console",
+        "tag manager",
+        "conversion tracking",
+        "wasted spend",
+        "read-only"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/adspirer-analytics/adspirer-analytics.zip?v=4d00688dc7aa",
+        "sha256": "4d00688dc7aa2a076c8f312ec576db2a951c95f4e3c0f77884cab1bf80583b22"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "anydo",
+      "displayName": "Any.do",
+      "version": "0.1.0",
+      "description": "Manage Any.do personal tasks, workspace boards and sections, subtasks, reminders, and connected calendar events from your agent.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/anydo/assets/anydo-logo.png?v=fc4a4ce873c7",
+      "suggestedPrompts": [
+        "Show my Any.do lists.",
+        "Find my tasks due this week.",
+        "Show my calendar events for tomorrow."
+      ],
+      "author": {
+        "name": "Any.do",
+        "url": "https://www.any.do/"
+      },
+      "homepage": "https://www.any.do/",
+      "license": "Apache-2.0",
+      "keywords": [
+        "anydo",
+        "tasks",
+        "productivity",
+        "calendar",
+        "reminders"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/anydo/anydo.zip?v=86400e1edbe1",
+        "sha256": "86400e1edbe1f44e7293d5b8944b8c18d94dd4e1623825bd34e283df8675ce08"
+      }
+    },
+    {
+      "name": "arize-skills",
+      "displayName": "Arize AX",
+      "version": "1.4.0-agy.90909f35",
+      "description": "Query Arize AX projects, traces, datasets, and experiments from Antigravity, with skills for tracing, evals, and prompt optimization.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/arize-skills/assets/logo.svg?v=940580891fd2",
+      "suggestedPrompts": [
+        "List my Arize projects and show recent traces with errors",
+        "Add Arize tracing to this application",
+        "Show the prompt version labeled production in my Arize Prompt Hub"
+      ],
+      "category": "Developer Tools",
+      "keywords": [
+        "arize",
+        "observability",
+        "tracing",
+        "opentelemetry",
+        "llm",
+        "evals",
+        "datasets",
+        "experiments",
+        "prompts",
+        "mcp"
+      ],
+      "author": {
+        "name": "Arize AI",
+        "email": "support@arize.com",
+        "url": "https://arize.com"
+      },
+      "homepage": "https://arize.com/docs/api-clients/mcp/overview",
+      "repository": "https://github.com/Arize-ai/arize-skills",
+      "license": "MIT",
+      "skills": [
+        "./skills"
+      ],
+      "mcpServers": "./mcp_config.json",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/arize-skills/arize-skills.zip?v=47490005b432",
+        "sha256": "47490005b4328e82295f2edcf0076098e0c99112ca3569e1ce3cd281b91d14b1"
+      }
+    },
+    {
+      "name": "atlassian-twg-cli",
+      "displayName": "Atlassian Teamwork Graph CLI",
+      "version": "1.0.14",
+      "description": "Teamwork Graph CLI is Atlassian's agent-first interface to your entire work context: Jira issues, Confluence pages, Bitbucket PRs, along with your connected third-party data sources. Purpose-built for coding agents like Antigravity (terminal or desktop), and powered by Atlassian's context graph. Try: \"draft a Jira issue from this PR and link it to the epic.\" Run /twg-setup after install to connect Atlassian Teamwork Graph CLI to Antigravity.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/atlassian-twg-cli/assets/twg-logo.png?v=9fb7883c2f5e",
+      "suggestedPrompts": [
+        "Help me implement [JIRA-123]. Retrieve the requirements, acceptance criteria, and linked design decisions. Inspect this repository and propose an implementation plan before changing code.",
+        "Investigate [JIRA-123] in this repository. Find related bugs, previous fixes, and relevant technical decisions. Recommend a fix and the tests needed to verify it.",
+        "Review my current changes against [JIRA-123] and its linked specification. Flag missed requirements, conflicting decisions, and missing tests."
+      ],
+      "keywords": [
+        "atlassian",
+        "twg",
+        "teamwork graph",
+        "teamwork graph cli",
+        "jira",
+        "confluence",
+        "bitbucket",
+        "jsm",
+        "jira service management",
+        "assets",
+        "teams",
+        "goals",
+        "projects",
+        "loom",
+        "trello",
+        "rovo",
+        "cli",
+        "atlassian context"
+      ],
+      "author": {
+        "name": "Atlassian",
+        "url": "https://www.atlassian.com"
+      },
+      "homepage": "https://developer.atlassian.com/cloud/twg-cli/",
+      "repository": "https://github.com/atlassian-labs/twg-plugins",
+      "license": "Apache-2.0",
+      "skills": [
+        "./antigravity/skills"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/atlassian-twg-cli/atlassian-twg-cli.zip?v=5ab9bf1ee769",
+        "sha256": "5ab9bf1ee7699d4516d93871765e30308abdc2e5b0ccdafe07e07843add093a9"
+      }
+    },
+    {
+      "name": "auth0",
+      "displayName": "Auth0",
+      "version": "2.8.0-agy.76e18c6c",
+      "description": "Add Auth0 authentication to any app: login, MFA, SSO, Organizations, RBAC, custom domains, and branding. Debug auth errors and migrate from other providers.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/auth0/assets/antigravity-logo.png?v=669b13a3355c",
+      "suggestedPrompts": [
+        "Add Auth0 login to my app",
+        "Debug why my Auth0 login is failing",
+        "Audit my Auth0 tenant's health and security"
+      ],
+      "category": "Developer Tools",
+      "keywords": [
+        "auth0",
+        "authentication",
+        "authorization",
+        "oauth",
+        "oidc",
+        "mfa",
+        "sso",
+        "rbac",
+        "jwt",
+        "sdk",
+        "migration",
+        "security",
+        "universal-login",
+        "custom-domains",
+        "acul",
+        "quickstart"
+      ],
+      "author": {
+        "name": "Auth0",
+        "email": "support@auth0.com",
+        "url": "https://auth0.com"
+      },
+      "homepage": "https://auth0.com/docs/quickstart/agent-skills",
+      "repository": "https://github.com/auth0/agent-skills",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/auth0/auth0.zip?v=a1d5051887f1",
+        "sha256": "a1d5051887f175f8d6e763835e58a1f03c69db17f35a4996a91548064be91a64"
+      }
+    },
+    {
+      "name": "base44",
+      "displayName": "Base44",
+      "version": "1.0.0-beta.1-agy.45142d70",
+      "description": "Build and deploy Base44 full-stack apps: CLI project management, JavaScript/TypeScript SDK development, and production troubleshooting skills.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/base44/assets/logo.svg?v=30add2c05bdb",
+      "suggestedPrompts": [
+        "Create a new Base44 app with a Task entity and deploy it",
+        "Add a backend function to my Base44 app that sends a welcome email",
+        "Check my Base44 function logs and find why requests are failing"
+      ],
+      "category": "Developer Tools",
+      "keywords": [
+        "base44",
+        "full-stack",
+        "sdk",
+        "cli",
+        "deployment",
+        "entities",
+        "backend-functions",
+        "javascript",
+        "typescript"
+      ],
+      "author": {
+        "name": "base44",
+        "url": "https://base44.com"
+      },
+      "homepage": "https://docs.base44.com",
+      "repository": "https://github.com/base44/skills",
+      "license": "MIT",
+      "skills": [
+        "./skills"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/base44/base44.zip?v=7f89dad2670d",
+        "sha256": "7f89dad2670d55e9771ad6e033df7211bcabfb30492dfa12514bc5d3472f1601"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "betterstack",
+      "displayName": "Better Stack",
+      "description": "Investigate incidents, check who's on call, and query logs, metrics, traces, errors and RUM in Better Stack. Build dashboards and manage uptime monitors.",
+      "version": "1.3.16",
+      "author": {
+        "name": "Better Stack, Inc.",
+        "url": "https://betterstack.com"
+      },
+      "homepage": "https://betterstack.com/docs/getting-started/integrations/mcp/",
+      "repository": "https://github.com/BetterStackHQ/antigravity-plugin",
+      "license": "MIT",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/betterstack/assets/logo.svg?v=e464ace977e5",
+      "suggestedPrompts": [
+        "Show me all monitors that are currently down.",
+        "Who's on call right now?",
+        "Create a dashboard showing error rates for my API service."
+      ],
+      "keywords": [
+        "observability",
+        "monitoring",
+        "incident-response",
+        "on-call",
+        "incidents",
+        "uptime",
+        "logs",
+        "metrics",
+        "traces",
+        "errors",
+        "dashboards",
+        "telemetry",
+        "better-stack",
+        "mcp"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/betterstack/betterstack.zip?v=7b89c89c85b4",
+        "sha256": "7b89c89c85b44fa96b9b95d59645d067c872421992724cac304840c5cf6a3b8c"
+      }
+    },
+    {
+      "name": "browse",
+      "displayName": "Browserbase",
+      "version": "0.3.0-agy.cf6ff9a7",
+      "description": "Give your agent a real browser: navigate, click, type, screenshot, and extract data from any site, locally or on Browserbase cloud browsers.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/browse/assets/logo-antigravity.svg?v=f327617cc584",
+      "suggestedPrompts": [
+        "Go to Hacker News and get the top 5 stories",
+        "Open browserbase.com and take a screenshot of the pricing page",
+        "Find the latest release notes for Stagehand and summarize them"
+      ],
+      "category": "Developer Tools",
+      "keywords": [
+        "browser",
+        "automation",
+        "browserbase",
+        "stagehand",
+        "web",
+        "scraping"
+      ],
+      "author": {
+        "name": "Browserbase",
+        "email": "support@browserbase.com",
+        "url": "https://browserbase.com"
+      },
+      "homepage": "https://docs.browserbase.com",
+      "repository": "https://github.com/browserbase/browse-plugin",
+      "license": "MIT",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/browse/browse.zip?v=40a2d8418a8e",
+        "sha256": "40a2d8418a8e259bd4959a4121e26ce85d18b9166885126ad899a828679e2dcd"
+      }
+    },
+    {
+      "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+      "name": "canva",
+      "displayName": "Canva",
+      "version": "1.0.0-agy.b0e08437",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/canva/assets/logo-canva.svg?v=73bec43682b8",
+      "description": "Create, edit, review, resize, and brand-check Canva designs with the Canva MCP server.",
+      "suggestedPrompts": [
+        "Resize this Canva design for Instagram and LinkedIn",
+        "Review this Canva design and suggest improvements",
+        "Check this Canva design against my brand kit"
+      ],
+      "author": {
+        "name": "Canva"
+      },
+      "keywords": [
+        "canva",
+        "design",
+        "presentation",
+        "social media",
+        "brand kit",
+        "ai generation",
+        "flyer",
+        "poster",
+        "graphic design",
+        "marketing"
+      ],
+      "skills": [
+        "./skills/resize-for-social-media",
+        "./skills/bulk-create",
+        "./skills/implement-feedback",
+        "./skills/edit-design",
+        "./skills/get-design-feedback",
+        "./skills/brand-check",
+        "./skills/cli"
+      ],
+      "homepage": "https://www.canva.com/developers/",
+      "repository": "https://github.com/canva-sdks/canva-skills",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/canva/canva.zip?v=d5184bd0c780",
+        "sha256": "d5184bd0c78078e3de3130ab9563ab9a2798f5aef9bed38b096b1fd451f159c2"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "clerk",
+      "displayName": "Clerk",
+      "version": "1.0.0",
+      "description": "Add authentication and user management with Clerk. Skills for setup, frameworks, organizations, billing, webhooks, and testing, plus the Clerk MCP server.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/clerk/assets/antigravity-logo.svg?v=14d08b87e17b",
+      "suggestedPrompts": [
+        "Add Clerk auth to my Next.js app",
+        "Set up organizations for my B2B app",
+        "Sync users to Postgres via Clerk webhooks"
+      ],
+      "author": {
+        "name": "Clerk",
+        "email": "ai@clerk.dev",
+        "url": "https://clerk.com"
+      },
+      "homepage": "https://clerk.com/docs",
+      "repository": "https://github.com/clerk/skills",
+      "license": "MIT",
+      "keywords": [
+        "android",
+        "astro",
+        "auth",
+        "authentication",
+        "billing",
+        "chrome-extension",
+        "clerk",
+        "expo",
+        "ios",
+        "kotlin",
+        "mcp",
+        "nextjs",
+        "nuxt",
+        "organizations",
+        "react",
+        "react-native",
+        "react-router",
+        "swift",
+        "tanstack-start",
+        "user-management",
+        "vue",
+        "webhooks"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/clerk/clerk.zip?v=2d781f2d7d49",
+        "sha256": "2d781f2d7d493856a8a552b7015a1bcad1f52e7223ea87c017112cdfebee4e8e"
+      }
+    },
+    {
+      "name": "clickup",
+      "displayName": "ClickUp",
+      "version": "1.1.0",
+      "description": "Connect Antigravity to your ClickUp workspace \u2014 manage tasks, track time, and collaborate with your team without switching context.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/clickup/assets/logo.svg?v=a8b08e70df4a",
+      "suggestedPrompts": [
+        "Run my daily standup from my open ClickUp tasks",
+        "Break this initiative down into ordered subtasks in ClickUp",
+        "Set up last quarter's project again for a new client"
+      ],
+      "category": "Productivity",
+      "keywords": [
+        "clickup",
+        "tasks",
+        "project-management",
+        "productivity",
+        "time-tracking",
+        "workspace",
+        "mcp"
+      ],
+      "author": {
+        "name": "ClickUp",
+        "email": "support@clickup.com",
+        "url": "https://clickup.com"
+      },
+      "homepage": "https://clickup.com",
+      "repository": "https://github.com/clickup/clickup-plugin",
+      "license": "MIT",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/clickup/clickup.zip?v=b5a91504e398",
+        "sha256": "b5a91504e398769b78c9f482dee8270942128fd271c719561afa535160e4b960"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "cloudflare",
+      "displayName": "Cloudflare",
+      "version": "1.0.4-agy.b60dbb07",
+      "description": "Build, deploy and manage apps on Cloudflare Workers, storage and AI, with platform skills and the Cloudflare API through one MCP server.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/cloudflare/icon.png?v=eb43399c9b12",
+      "suggestedPrompts": [
+        "Deploy this project to Cloudflare Workers",
+        "Which Cloudflare storage fits this app: D1, KV, R2 or Durable Objects?",
+        "List my Cloudflare zones and Workers and flag anything that needs attention"
+      ],
+      "category": [
+        "Cloud",
+        "Developer Tools"
+      ],
+      "author": {
+        "name": "Cloudflare",
+        "email": "support@cloudflare.com",
+        "url": "https://www.cloudflare.com"
+      },
+      "homepage": "https://developers.cloudflare.com/",
+      "repository": "https://github.com/cloudflare/skills",
+      "license": "Apache-2.0",
+      "keywords": [
+        "cloudflare",
+        "workers",
+        "durable-objects",
+        "d1",
+        "r2",
+        "kv",
+        "agents",
+        "mcp",
+        "wrangler",
+        "serverless"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/cloudflare/cloudflare.zip?v=0e7d54a1a1de",
+        "sha256": "0e7d54a1a1ded6ec16d8f5b3df24de84ec7de2664eb83d3dfdf739f369b988c0"
+      }
+    },
+    {
+      "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+      "name": "cobrief",
+      "version": "1.0.0",
+      "description": "Search European procurement data and manage your tender pipeline.",
+      "author": {
+        "name": "Cobrief AS",
+        "url": "https://cobrief.com"
+      },
+      "homepage": "https://cobrief.com/en/",
+      "repository": "https://github.com/cobrief/ai-plugin",
+      "license": "MIT",
+      "keywords": [
+        "procurement",
+        "tenders",
+        "public-sector",
+        "bids"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/cobrief/cobrief.zip?v=0834e1e71fa8",
+        "sha256": "0834e1e71fa8b679f9f547a8bbaae9b4903dd40de18e041ff4156cdce04e5b55"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "coderabbit",
+      "displayName": "CodeRabbit",
+      "description": "CodeRabbit is the governance and control layer for agentic software development helping developers trust AI written code.",
+      "version": "1.3.4-agy.ee8575e8",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/coderabbit/assets/logo.png?v=d985c3164883",
+      "suggestedPrompts": [
+        "Check my CodeRabbit connection and selected organization.",
+        "Review my uncommitted changes. Review only; do not edit.",
+        "Which findings from my latest Deep Scan should I fix first?"
+      ],
+      "author": {
+        "name": "CodeRabbit",
+        "email": "support@coderabbit.ai",
+        "url": "https://coderabbit.ai"
+      },
+      "homepage": "https://docs.coderabbit.ai/cli/antigravity",
+      "repository": "https://github.com/coderabbitai/skills",
+      "license": "MIT",
+      "keywords": [
+        "code-review",
+        "autofix",
+        "ai",
+        "coderabbit",
+        "mcp",
+        "pull-requests"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/coderabbit/coderabbit.zip?v=8a7f91a9ec70",
+        "sha256": "8a7f91a9ec706e9a238e73b49e0674f3b6ec9bc1fe34babca904f42bf2aa1723"
+      }
+    },
+    {
+      "name": "context7",
+      "displayName": "Context7",
+      "version": "1.0.1",
+      "description": "Up-to-date documentation lookup. Pull version-specific documentation and code examples directly from source repositories into your coding agent's context.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/context7/assets/logo.svg?v=f7ed04485a3c",
+      "suggestedPrompts": [
+        "How do I set up a proxy in the latest Next.js?",
+        "Show me how to define relations in Prisma",
+        "What are the Supabase auth methods?"
+      ],
+      "category": "Developer Tools",
+      "keywords": [
+        "documentation",
+        "context",
+        "mcp",
+        "library-docs"
+      ],
+      "author": {
+        "name": "Upstash",
+        "email": "context7@upstash.com",
+        "url": "https://upstash.com"
+      },
+      "homepage": "https://context7.com",
+      "repository": "https://github.com/upstash/context7",
+      "license": "MIT",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/context7/context7.zip?v=ca91052ba0ea",
+        "sha256": "ca91052ba0ea940f7bd66d5184adefc3a4314f751e0f7186a1d64cfc98814a2d"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "courtlistener",
+      "displayName": "CourtListener",
+      "description": "Search U.S. case law, federal dockets and filings, judges and oral arguments from CourtListener, and verify legal citations. Includes skills for legal research, citation checking, docket research and judge research.",
+      "version": "1.1.0",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/courtlistener/assets/logo.svg?v=8819bbe895aa",
+      "author": {
+        "name": "Free Law Project",
+        "url": "https://free.law"
+      },
+      "homepage": "https://wiki.free.law/c/courtlistener/help/api/mcp",
+      "repository": "https://github.com/freelawproject/courtlistener-mcp",
+      "license": "BSD-2-Clause",
+      "keywords": [
+        "legal",
+        "case-law",
+        "courts",
+        "citations",
+        "dockets",
+        "pacer",
+        "recap"
+      ],
+      "suggestedPrompts": [
+        "Find recent federal appellate opinions on qualified immunity for excessive force",
+        "Check whether the citations in this brief are real",
+        "Show me the docket and latest filings in a federal case"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/courtlistener/courtlistener.zip?v=7921f88f20dd",
+        "sha256": "7921f88f20dddc0b280b5783df6c0d1d14a4cb45bbca53171ff6235c235eda89"
+      }
+    },
+    {
+      "name": "courtroom5",
+      "displayName": "Courtroom5",
+      "version": "0.1.1",
+      "description": "Civil legal guidance for people handling a U.S. court case without a lawyer: assess a case, find procedural deadlines, and get next steps.",
+      "author": {
+        "name": "Courtroom5",
+        "url": "https://courtroom5.com"
+      },
+      "homepage": "https://courtroom5.com",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/courtroom5/assets/logo.png?v=ee67dfe24c82",
+      "category": "Legal",
+      "keywords": [
+        "legal",
+        "civil litigation",
+        "pro se",
+        "self-represented",
+        "court deadlines"
+      ],
+      "suggestedPrompts": [
+        "My landlord in North Carolina kept my whole security deposit after I moved out. Do I have a case?",
+        "I was served with a debt collection lawsuit in North Carolina on November 10. How long do I have to respond?",
+        "I filed my answer in a small claims case in Florida. What should I do next?"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/courtroom5/courtroom5.zip?v=c0a0ab801e8a",
+        "sha256": "c0a0ab801e8add6f060eb30e833a25f1de4fa6272cf5250efeab42c6a47bb18a"
+      }
+    },
+    {
+      "name": "crowdstrike",
+      "displayName": "CrowdStrike Falcon",
+      "version": "1.1.0",
+      "description": "Use the official CrowdStrike-hosted MCP server to work across Falcon: detections, cases, threat intel, SIEM, hosts, vulnerabilities, cloud, and more.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/crowdstrike/assets/falcon.svg?v=c547e06f8071",
+      "suggestedPrompts": [
+        "Show me new high severity detections from the last 7 days",
+        "Find threat actors targeting financial services",
+        "Which MCP servers have AI agents connected to across the fleet?"
+      ],
+      "category": "Security",
+      "keywords": [
+        "crowdstrike",
+        "falcon",
+        "security",
+        "edr",
+        "xdr",
+        "siem",
+        "threat-intelligence",
+        "cloud-security",
+        "identity",
+        "soc"
+      ],
+      "author": {
+        "name": "CrowdStrike",
+        "email": "cloud-integrations-alliances@crowdstrike.com",
+        "url": "https://www.crowdstrike.com"
+      },
+      "homepage": "https://developer.crowdstrike.com/falcon-mcp/overview/",
+      "license": "MIT",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/crowdstrike/crowdstrike.zip?v=3c7d633a1815",
+        "sha256": "3c7d633a1815de3e2d5703ce82f66c752bb4670de921cca3c9f1c91f32c5997a"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "databricks",
+      "displayName": "Databricks",
+      "description": "Databricks skills for the CLI, Apps, Lakebase, Model Serving, Lakeflow Jobs, Spark Declarative Pipelines, Declarative Automation Bundles (DABs), and classic-to-serverless migration. On CLI v1.27.0+, the skills tag CLI requests with loaded skill names in the User-Agent, sent to your Databricks workspace or account and, for some auth types, the token provider. Opt out with DATABRICKS_CLI_DISABLE_TELEMETRY=1.",
+      "version": "0.2.57-agy.d7a77b3a",
+      "author": {
+        "name": "Databricks",
+        "url": "https://databricks.com"
+      },
+      "homepage": "https://github.com/databricks/databricks-agent-skills",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "license": "LicenseRef-Databricks",
+      "keywords": [
+        "databricks",
+        "cli",
+        "data-discovery",
+        "apps",
+        "app-design",
+        "lakebase",
+        "model-serving",
+        "jobs",
+        "pipelines",
+        "dabs",
+        "serverless-compute",
+        "serverless",
+        "compute-migrations",
+        "vector-search",
+        "ai-functions",
+        "ai-runtime",
+        "aibi-dashboards",
+        "apps-python",
+        "dbsql",
+        "docs",
+        "execution-compute",
+        "genie-agents",
+        "iceberg",
+        "lakeflow-connect",
+        "lakeflow-connect-saas",
+        "metric-views",
+        "ml-training",
+        "mlflow-evaluation",
+        "mlflow-tracing",
+        "python-sdk",
+        "sandbox",
+        "setup-local",
+        "structured-streaming",
+        "synthetic-data",
+        "unity-catalog",
+        "unity-gateway",
+        "pdf-generation",
+        "zerobus",
+        "data-engineering"
+      ],
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/databricks/assets/databricks.png?v=06873c31ebda",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/databricks/databricks.zip?v=d8726ab64cdd",
+        "sha256": "d8726ab64cdd83279df75dc4c291ea42d4e758c46ea909256892e7243e751d9b"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "datadog",
+      "displayName": "Datadog",
+      "version": "1.0.0",
+      "description": "Use Datadog directly in Antigravity through a preconfigured Datadog MCP server. Query logs, metrics, traces, dashboards, and more through natural conversation.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/datadog/assets/logo.png?v=7bf6bcac5c85",
+      "author": {
+        "name": "Datadog",
+        "url": "https://www.datadoghq.com"
+      },
+      "homepage": "https://github.com/datadog-labs/antigravity-plugin",
+      "repository": "https://github.com/datadog-labs/antigravity-plugin.git",
+      "license": "Apache-2.0",
+      "keywords": [
+        "datadog",
+        "infrastructure",
+        "mcp",
+        "observability",
+        "productivity"
+      ],
+      "suggestedPrompts": [
+        "Show me error logs for the \"checkout\" service from the last hour",
+        "What monitors are currently alerting?",
+        "Find traces for service \"api-gateway\" with latency > 500ms"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/datadog/datadog.zip?v=abcc2aa1beb3",
+        "sha256": "abcc2aa1beb3a41331fb33c1e9755a6ea2b7bd4ac142438a7ab39af215e03521"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "descrybe-legal-engine",
+      "displayName": "Descrybe Legal Engine",
+      "description": "Research U.S. case law, statutes, regulations, and court rules. Find authorities, check quotations against opinions, and see how later courts cite a case.",
+      "version": "1.0.1",
+      "author": {
+        "name": "Descrybe",
+        "url": "https://descrybe.com"
+      },
+      "homepage": "https://descrybe.com/user-guide/open-connector",
+      "license": "Apache-2.0",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/descrybe-legal-engine/assets/descrybe.png?v=c6cfce250f9c",
+      "suggestedPrompts": [
+        "Use Descrybe to look up 347 U.S. 483. Give me the case name, court, and year, with a link to the opinion.",
+        "Use Descrybe to check whether Brown v. Board of Education, 347 U.S. 483, contains the sentence \u201cSeparate educational facilities are inherently unequal.\u201d Show the matching passage.",
+        "Use Descrybe to find the California statute on returning a residential security deposit. Cite the section and link to the source."
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/descrybe-legal-engine/descrybe-legal-engine.zip?v=b731709c8b40",
+        "sha256": "b731709c8b406269dbe6564d35c188ad7ab1bb9f3f0b22f5e9cbd7a78e346cd1"
+      }
+    },
+    {
+      "name": "docusign",
+      "displayName": "Docusign",
+      "version": "0.2.1",
+      "description": "Build, test, and debug Docusign integrations with developer skills for authentication, template-based signing, envelope status, and troubleshooting.",
+      "keywords": [
+        "docusign",
+        "esignature",
+        "integrations",
+        "developer-tools"
+      ],
+      "suggestedPrompts": [
+        "Help me build an NDA signing feature in this project.",
+        "Test my Docusign integration in a developer account.",
+        "Help me diagnose this Docusign integration error."
+      ],
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "author": {
+        "name": "Docusign",
+        "url": "https://developers.docusign.com"
+      },
+      "homepage": "https://developers.docusign.com",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/docusign/assets/logo.svg?v=8ab680c5e6f7",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/docusign/docusign.zip?v=a62207949383",
+        "sha256": "a62207949383c401df4538b7092f3e7caf1d396167737d51c16d55cf5b235475"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "dropbox",
+      "version": "1.0.0",
+      "displayName": "Dropbox",
+      "description": "Connect Antigravity to Dropbox to search, inspect, summarize, share, collect uploads, organize folders, and clean up files with confirmation for write actions.",
+      "author": {
+        "name": "Dropbox"
+      },
+      "license": "Apache-2.0",
+      "homepage": "https://www.dropbox.com",
+      "category": "Productivity",
+      "keywords": [
+        "dropbox",
+        "files",
+        "sharing",
+        "folders"
+      ],
+      "suggestedPrompts": [
+        "Find and summarize the Q4 planning deck in Dropbox",
+        "Create a shared link for the Launch folder",
+        "Review duplicate exports in this folder and ask before deleting anything"
+      ],
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/dropbox/assets/logo.png?v=a1d079dbccc3",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/dropbox/dropbox.zip?v=affb3c5ac14a",
+        "sha256": "affb3c5ac14a89ff571586c582011862505ba9f6ca53a3c33f96350104f4f803"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "dynatrace",
+      "displayName": "Dynatrace",
+      "version": "10.0.0-agy.98ce5be2",
+      "description": "Investigate production issues with real Dynatrace data: problems and root causes, logs, metrics, traces, and vulnerabilities, via skills and the MCP server.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/dynatrace/Dynatrace_Logo_color_positive.png?v=5294459904f0",
+      "suggestedPrompts": [
+        "What are the active problems in my Dynatrace environment and their root causes?",
+        "Show me the top error logs from the last hour and the services producing them",
+        "Write a DQL query for the p95 response time of my slowest services"
+      ],
+      "category": "Observability",
+      "author": {
+        "name": "Dynatrace",
+        "url": "https://www.dynatrace.com"
+      },
+      "homepage": "https://www.dynatrace.com",
+      "repository": "https://github.com/Dynatrace/dynatrace-for-ai",
+      "license": "Apache-2.0",
+      "keywords": [
+        "dynatrace",
+        "observability",
+        "monitoring",
+        "dql",
+        "apm",
+        "logs",
+        "tracing"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/dynatrace/dynatrace.zip?v=2abbd81d20a1",
+        "sha256": "2abbd81d20a119f486f5f34740ec4dde1bdb77a6533798040e01adf551c2f888"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "author": {
+        "email": "support@endor.ai",
+        "name": "Endor Labs",
+        "url": "https://www.endorlabs.com/"
+      },
+      "category": "Security",
+      "description": "Packaged workflows for SCA remediation, AI SAST triage, CI/CD posture, malware response, findings review, Endor Labs setup, and more.",
+      "displayName": "Endor Labs Agent Kit",
+      "homepage": "https://github.com/endorlabs/ai-plugins",
+      "keywords": [
+        "endor-labs",
+        "security",
+        "dependencies",
+        "endorctl",
+        "sca",
+        "sast",
+        "agentic remediation",
+        "appsec"
+      ],
+      "license": "MIT",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/endor-labs-agent-kit/assets/logo.png?v=3bc1cce0aa35",
+      "name": "endor-labs-agent-kit",
+      "repository": "https://github.com/endorlabs/ai-plugins",
+      "suggestedPrompts": [
+        "Use the SCA remediation agent to fix the P0 findings in this repo for my tenant",
+        "Triage the top AI SAST findings for my repo and propose a PR to fix them",
+        "Plan a safe dependency remediation using Endor Labs evidence"
+      ],
+      "version": "2.2.4-agy.93b1310c",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/endor-labs-agent-kit/endor-labs-agent-kit.zip?v=afadd826a3b7",
+        "sha256": "afadd826a3b74b211711f082d1791d69805718ff1753c1fe45631eaf2a988033"
+      }
+    },
+    {
+      "name": "figma",
+      "displayName": "Figma",
+      "version": "2.2.239-agy.82ddeba0",
+      "description": "Turn Figma designs into production code, map components with Code Connect, and create or edit Figma files in Antigravity.",
+      "author": {
+        "name": "Figma",
+        "url": "https://www.figma.com"
+      },
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/figma/Figma_Icon_Full-color_.svg?v=de6902d8745a",
+      "homepage": "https://github.com/figma/mcp-server-guide",
+      "repository": "https://github.com/figma/mcp-server-guide",
+      "keywords": [
+        "figma",
+        "design",
+        "mcp",
+        "ui",
+        "code-connect"
+      ],
+      "category": "Design",
+      "mcpServers": "./.antigravity-plugin/mcp_config.json",
+      "suggestedPrompts": [
+        "Implement this Figma frame as a React component: <link>",
+        "Connect my Button component to its Figma component with Code Connect",
+        "Create a Figma design for a login screen that matches my design system"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/figma/figma.zip?v=eda3e0faf011",
+        "sha256": "eda3e0faf011f25a29a992a42863a08f6ae5133ef4a4d3dc1f7062bd55a91a40"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "forge-agent-lens",
+      "displayName": "CoreWeave Forge Agent Lens",
+      "version": "0.2.0",
+      "description": "Export Google Antigravity agent, model, tool, and sub-agent spans through the CoreWeave Forge SDK.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/forge-agent-lens/assets/logo.svg?v=c31942b7fa77",
+      "suggestedPrompts": [
+        "Verify my CoreWeave Agent Lens setup and prerequisites",
+        "Configure CoreWeave Agent Lens privacy mode to exclude prompt and tool content",
+        "Troubleshoot why my traces are not appearing in CoreWeave Agent Lens"
+      ],
+      "author": {
+        "name": "CoreWeave",
+        "url": "https://www.coreweave.com"
+      },
+      "homepage": "https://docs.coreweave.com/products/agent-lens/what-is-agent-lens",
+      "repository": "https://github.com/coreweave/forge-agent-lens-for-google-antigravity",
+      "license": "Apache-2.0",
+      "keywords": [
+        "coreweave",
+        "forge",
+        "agent-lens",
+        "wandb",
+        "weave",
+        "tracing",
+        "observability"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/forge-agent-lens/forge-agent-lens.zip?v=a2318c0ba89f",
+        "sha256": "a2318c0ba89fe3990057691143e0eb666549a12c6a388255f6792069d7ccb31a"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "grafana-cloud-mcp",
+      "displayName": "Grafana Cloud",
+      "version": "0.3.1",
+      "description": "Query Grafana Cloud metrics, logs, traces and profiles, manage dashboards, alerts and incidents, and ask Grafana Assistant through the hosted MCP server.",
+      "author": {
+        "name": "Grafana Labs",
+        "email": "grafana-assistant@grafana.com"
+      },
+      "homepage": "https://github.com/grafana/ai-marketplace/tree/main/plugins/grafana-cloud-mcp",
+      "repository": "https://github.com/grafana/ai-marketplace",
+      "license": "Apache-2.0",
+      "keywords": [
+        "grafana",
+        "mcp",
+        "cloud",
+        "observability",
+        "dashboards",
+        "prometheus",
+        "loki"
+      ],
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/grafana-cloud-mcp/assets/logo.svg?v=537f64369381",
+      "suggestedPrompts": [
+        "Ask Grafana Assistant why checkout latency is spiking right now",
+        "Investigate errors from the latest deployment",
+        "Summarize active incidents and related alerts"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/grafana-cloud-mcp/grafana-cloud-mcp.zip?v=0af4b92da0a7",
+        "sha256": "0af4b92da0a7b1e94ea9376dfde8f1ea0b8a98823e4163a940648f998229304e"
+      }
+    },
+    {
+      "name": "granola",
+      "displayName": "Granola",
+      "version": "1.0.0",
+      "description": "The AI notepad for meetings. Connect to your meeting history and use your conversation context to get things done.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/granola/assets/logo.svg?v=5f380af08fc6",
+      "suggestedPrompts": [
+        "What did we decide in my meetings this week?",
+        "What action items came out of my last meeting?",
+        "Summarize what my team discussed about this project"
+      ],
+      "category": "Productivity",
+      "keywords": [
+        "meetings",
+        "notes",
+        "decisions",
+        "context",
+        "granola"
+      ],
+      "author": {
+        "name": "Granola",
+        "email": "hey@granola.so",
+        "url": "https://granola.ai"
+      },
+      "homepage": "https://granola.ai",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/granola-inc/granola-plugin",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/granola/granola.zip?v=5029bb473c28",
+        "sha256": "5029bb473c2834c9cdeecd708711a3e8fcecd906284eb842ca66007c5e06357a"
+      }
+    },
+    {
+      "name": "harness-antigravity",
+      "displayName": "Harness",
+      "version": "1.0.0-agy.0d601175",
+      "description": "Build and debug pipelines, manage deployments, investigate security findings, and operate Harness with connected tools and reusable workflow skills.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/harness-antigravity/assets/logo.png?v=75396a6aec74",
+      "suggestedPrompts": [
+        "List recent failed pipelines in my Harness project and explain the failures.",
+        "Create a CI pipeline for this repository and show me the YAML before saving.",
+        "Review deployment readiness for my Harness service."
+      ],
+      "category": "Developer Tools",
+      "keywords": [
+        "harness",
+        "ci-cd",
+        "pipelines",
+        "deployments",
+        "security",
+        "feature-flags"
+      ],
+      "author": {
+        "name": "Harness",
+        "url": "https://www.harness.io"
+      },
+      "homepage": "https://developer.harness.io",
+      "license": "Apache-2.0",
+      "skills": [
+        "./skills/pipelines",
+        "./skills/infrastructure",
+        "./skills/access-control",
+        "./skills/fme",
+        "./skills/database",
+        "./skills/platform",
+        "./skills/security",
+        "./skills/observability-governance",
+        "./skills/agents"
+      ],
+      "mcpServers": "./mcp_config.json",
+      "repository": "https://github.com/harness/harness-antigravity",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/harness-antigravity/harness-antigravity.zip?v=54a72f02656e",
+        "sha256": "54a72f02656e742881a38780cff7608828353598714a2d8f9a5e8327a213c06f"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "incident-io",
+      "displayName": "incident.io",
+      "description": "Respond to and investigate incidents, manage on-call schedules and escalations, and write runbooks and skills. Bundles the official incident.io MCP server.",
+      "version": "1.20261120.1016",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/incident-io/assets/logo.png?v=1ecec40ec7a7",
+      "suggestedPrompts": [
+        "Run the extensions skill",
+        "What incidents are open right now?",
+        "Who's on call this week?"
+      ],
+      "author": {
+        "name": "incident.io",
+        "url": "https://incident.io"
+      },
+      "homepage": "https://incident.io",
+      "repository": "https://github.com/incident-io/skills",
+      "license": "MIT",
+      "keywords": [
+        "incident-response",
+        "on-call",
+        "investigations",
+        "runbooks",
+        "sre",
+        "devops"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/incident-io/incident-io.zip?v=f40e643a3e43",
+        "sha256": "f40e643a3e43b23fe86606a71277db3e6f6ea9c3bee5fb59fd970fafe76b0974"
+      }
+    },
+    {
+      "name": "intercom",
+      "displayName": "Intercom",
+      "version": "0.2.1",
+      "description": "Search Intercom conversations, contacts, and companies, spot support trends, and install the Intercom Messenger with secure identity verification.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/intercom/assets/logo.svg?v=bc88e41520ef",
+      "suggestedPrompts": [
+        "Show me the most common topics in open Intercom conversations this week",
+        "Summarize every Intercom conversation from jane@example.com",
+        "Install the Intercom Messenger in this app with identity verification"
+      ],
+      "keywords": [
+        "intercom",
+        "fin",
+        "customer-support",
+        "helpdesk",
+        "conversations",
+        "contacts",
+        "messenger",
+        "crm"
+      ],
+      "author": {
+        "name": "Fin",
+        "url": "https://fin.ai"
+      },
+      "homepage": "https://developers.intercom.com",
+      "repository": "https://github.com/intercom/intercom-plugin",
+      "license": "MIT",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/intercom/intercom.zip?v=77840658831c",
+        "sha256": "77840658831c0ad3e68403bbf5c40b1be30f434ec367a5f692a5cdc3846d59df"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "invideo",
+      "displayName": "invideo",
+      "version": "0.1.5",
+      "description": "Connect your agent to invideo's AI-native video editor. It trims, grades and mixes on a real timeline while you watch every change land.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/invideo/assets/logo-antigravity.png?v=72e20b47c800",
+      "author": {
+        "name": "invideo",
+        "email": "support@invideo.io",
+        "url": "https://invideo.io"
+      },
+      "homepage": "https://docs.invideo.io/start/antigravity",
+      "repository": "https://github.com/invideoio/skills",
+      "license": "Apache-2.0",
+      "keywords": [
+        "invideo",
+        "video",
+        "video-editing",
+        "generation",
+        "timeline",
+        "export"
+      ],
+      "suggestedPrompts": [
+        "List my invideo projects",
+        "Edit the clips in this folder into a 30-second vertical ad in invideo with captions and music",
+        "Edit this video in invideo: trim the pauses, grade it golden hour, duck the music"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/invideo/invideo.zip?v=d6f82b467436",
+        "sha256": "d6f82b467436a6356384d86495cc0765e643c682d79cd70b17c38b6565b32599"
+      }
+    },
+    {
+      "name": "keenable",
+      "displayName": "Keenable",
+      "version": "1.1.0",
+      "description": "Search the web and read any page as clean markdown with Keenable, a search engine built for AI agents. Keyless: no signup or API key needed.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/keenable/assets/logo.png?v=29943d758cfc",
+      "suggestedPrompts": [
+        "Find the release notes for the libraries in this project since our pinned versions and list the breaking changes",
+        "Search github.com for reports of this error from the last 30 days and tell me if there is a known fix",
+        "Research the leading agent observability tools and compare them in a table with a source for every claim"
+      ],
+      "category": "Developer Tools",
+      "keywords": [
+        "web-search",
+        "search",
+        "web",
+        "research",
+        "content-extraction",
+        "mcp",
+        "keyless"
+      ],
+      "author": {
+        "name": "Keenable",
+        "email": "support@keenable.ai",
+        "url": "https://keenable.ai"
+      },
+      "homepage": "https://keenable.ai",
+      "repository": "https://github.com/keenableai/keenable-antigravity",
+      "license": "MIT",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/keenable/keenable.zip?v=2af3767170eb",
+        "sha256": "2af3767170ebcc8539adb70dd202e6a216d43288e937791a9abfe48473a82a08"
+      }
+    },
+    {
+      "name": "keenable-select",
+      "displayName": "Keenable SELECT",
+      "version": "1.0.0",
+      "description": "Ask a question of the live web and get a table back. Keenable SELECT runs many searches, reads the pages and extracts the fields you need in one call. Sign in with a Keenable account.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/keenable-select/assets/logo.png?v=29943d758cfc",
+      "suggestedPrompts": [
+        "Which open-source vector databases come up most in 2026 comparisons? Give me a table with license, latest version and a source for each",
+        "List AI agent startups that announced a seed round in the last 30 days, with amount, lead investor and source",
+        "Compare the pricing of the main LLM observability tools in one table: free tier, paid entry price, what is metered"
+      ],
+      "keywords": [
+        "web-search",
+        "research",
+        "structured-data",
+        "extraction",
+        "sql",
+        "mcp"
+      ],
+      "author": {
+        "name": "Keenable",
+        "email": "support@keenable.ai",
+        "url": "https://keenable.ai"
+      },
+      "homepage": "https://docs.keenable.ai/select",
+      "repository": "https://github.com/keenableai/keenable-select-antigravity",
+      "license": "MIT",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/keenable-select/keenable-select.zip?v=ba4f0fea50ed",
+        "sha256": "ba4f0fea50ed75b61c96e65b3e20c9e1cdc53b62fd698ec1bd5cd9a7af00d630"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "kling-ai",
+      "displayName": "Kling AI",
+      "version": "1.4.0",
+      "description": "Create and edit images with Kling Image 4.0, generate Kling 4.0 and Flash videos with supported HDR settings, reuse Elements, and track tasks.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/kling-ai/assets/kling-logo.png?v=6cb6f7857be8",
+      "suggestedPrompts": [
+        "Show my Kling AI models and credit balance.",
+        "Prepare a Kling Image 4.0 product photo of a ceramic mug in soft morning light. Show me the settings before generating.",
+        "Prepare a 5-second 1080p HDR video with Kling 4.0 of neon reflecting on a rain-soaked street. Show me the settings and wait for approval."
+      ],
+      "author": {
+        "name": "Kling AI",
+        "url": "https://kling.ai"
+      },
+      "homepage": "https://kling.ai",
+      "repository": "https://github.com/klingai-dev/antigravity-plugin",
+      "license": "MIT",
+      "keywords": [
+        "kling-ai",
+        "video-generation",
+        "image-generation",
+        "multimodal",
+        "ai-video"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/kling-ai/kling-ai.zip?v=893a08a0234f",
+        "sha256": "893a08a0234ff5532973e22f0d0a73d468888d683665999b9869c1210d14eea5"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "lawve",
+      "displayName": "Lawve",
+      "version": "1.0.1",
+      "description": "Use legal methods and guidance shared by practitioners directly in Antigravity. Discover legal agent skills and apply their authors' methodologies.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/lawve/assets/logo.svg?v=59452bcf9b9a",
+      "suggestedPrompts": [
+        "Find a skill on Lawve to review this legal argument from opposing counsel\u2019s perspective, then identify weaknesses I should address.",
+        "Find and apply a skill on Lawve to help classify our recruitment AI tool under the EU AI Act and identify the obligations that follow.",
+        "Use a relevant skill on Lawve to make this legal letter clearer and more persuasive, while preserving the facts and my position."
+      ],
+      "author": {
+        "name": "Lawve AI",
+        "url": "https://lawve.ai"
+      },
+      "homepage": "https://lawve.ai/mcp",
+      "repository": "https://github.com/lawve-ai/antigravity-plugin",
+      "license": "Apache-2.0",
+      "keywords": [
+        "legal",
+        "law",
+        "skills",
+        "document-review"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/lawve/lawve.zip?v=53245568ff5b",
+        "sha256": "53245568ff5b85c3fdbe32b99c40d1b0e072b3131dd6e3ef03372a991ba7fb3f"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "leapwork-play",
+      "displayName": "Leapwork Play",
+      "version": "1.0.0",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/leapwork-play/logo.png?v=e786db72e014",
+      "description": "Create, run and debug Leapwork Play tests and runlists, build agents, and hand work to Play's AI workflows, right from Antigravity.",
+      "author": {
+        "name": "Leapwork",
+        "url": "https://leapwork.ai/"
+      },
+      "homepage": "https://leapwork.ai/",
+      "repository": "https://github.com/leapwork/play-antigravity-plugin",
+      "keywords": [
+        "leapwork",
+        "testing",
+        "playwright",
+        "test-automation",
+        "qa",
+        "mcp"
+      ],
+      "suggestedPrompts": [
+        "Create a test case for this bug in Leapwork",
+        "Run my Leapwork runlist and show me what failed",
+        "Find out why my last Leapwork run failed and fix the failing step"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/leapwork-play/leapwork-play.zip?v=02683de7d4b7",
+        "sha256": "02683de7d4b72cc0e8b0f593d7eda8417f34df84587a4d83c071529740bb9fc7"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "legal-data-hunter",
+      "displayName": "Legal Data Hunter",
+      "version": "1.1.2",
+      "description": "Search and resolve primary legal sources across 230+ jurisdictions: legislation, case law, and citations, via the Legal Data Hunter MCP.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/legal-data-hunter/assets/logo.svg?v=d3d0a2a0c49d",
+      "suggestedPrompts": [
+        "Analyze EU-to-third-country data transfers under GDPR Article 46 SCCs, with verified citations",
+        "Find Article 1240 of the French Code civil and give me the official source link",
+        "Compare how France, Germany, and the EU handle the GDPR one-stop-shop mechanism"
+      ],
+      "author": {
+        "name": "Legal Data Hunter",
+        "url": "https://legaldatahunter.com"
+      },
+      "homepage": "https://legaldatahunter.com",
+      "repository": "https://github.com/legaldatahunter/antigravity-plugin",
+      "license": "MIT",
+      "keywords": [
+        "legal",
+        "law",
+        "case-law",
+        "legislation",
+        "citation",
+        "ecli",
+        "mcp",
+        "search",
+        "research",
+        "memo"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/legal-data-hunter/legal-data-hunter.zip?v=4a0079358743",
+        "sha256": "4a0079358743baf7ced99f60230f33179faaa3e725e3611a839b5b05996d0888"
+      }
+    },
+    {
+      "name": "legalquants",
+      "displayName": "LegalQuants",
+      "description": "Search what LegalQuants members know about legal AI: community discussions, curated notes and your member profile. Sign in with your LegalQuants account.",
+      "version": "1.0.1",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/legalquants/assets/logo.svg?v=c83f929141d7",
+      "author": {
+        "name": "LegalQuants",
+        "url": "https://www.legalquants.com"
+      },
+      "homepage": "https://www.legalquants.com",
+      "repository": "https://github.com/LegalQuants/antigravity-plugin",
+      "license": "MIT",
+      "keywords": [
+        "legal",
+        "legal-ai",
+        "legal-engineering",
+        "law",
+        "community",
+        "knowledge"
+      ],
+      "suggestedPrompts": [
+        "What have LegalQuants members learned about using AI for contract review?",
+        "Find LegalQuants community discussions on evaluating legal AI tools, with citations.",
+        "Show my LegalQuants profile and what is missing before I can publish it."
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/legalquants/legalquants.zip?v=e3ebf91280ef",
+        "sha256": "e3ebf91280efe48723c41eb552bc57e79f15ba73af8cb6d6491488dbbf3edacf"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "levels-fyi",
+      "displayName": "Levels.fyi",
+      "version": "1.0.0",
+      "description": "Salaries, jobs & career advice. Levels.fyi is your career companion to ensure you get paid fairly and find jobs you'll love.",
+      "author": {
+        "name": "Levels.fyi",
+        "email": "team@levels.fyi",
+        "url": "https://www.levels.fyi"
+      },
+      "homepage": "https://www.levels.fyi/?from=antigravity_plugin",
+      "repository": "https://github.com/Levels-fyi/levels-fyi-plugin",
+      "license": "MIT",
+      "keywords": [
+        "levels-fyi",
+        "salary",
+        "compensation",
+        "pay",
+        "job-offers",
+        "offer-negotiation",
+        "levels",
+        "jobs",
+        "career",
+        "tech-salaries",
+        "raise",
+        "promotion",
+        "counteroffer",
+        "rsu",
+        "vesting",
+        "comp-statement"
+      ],
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/levels-fyi/assets/logo.png?v=51132b52fca2",
+      "suggestedPrompts": [
+        "I'm a Google L5 in Seattle making $190k base and $120k stock a year. Am I underpaid?",
+        "I have a Stripe offer: $210k base, $400k RSUs over 4 years. Is it good?",
+        "Find remote product manager jobs that pay at least $200k base."
+      ],
+      "skills": [
+        "./skills"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/levels-fyi/levels-fyi.zip?v=e6815098ef1f",
+        "sha256": "e6815098ef1f219c790b11ee1547d59deb3179fb1d3c0b2b08e28dd02dd81c2b"
+      }
+    },
+    {
+      "name": "linear",
+      "displayName": "Linear",
+      "version": "1.0.0-agy.4dbbe23f",
+      "description": "The product development system for teams and agents. Manage issues, projects, and documents across your Linear workspace from Antigravity.",
+      "author": {
+        "name": "Linear",
+        "email": "support@linear.app",
+        "url": "https://linear.app"
+      },
+      "homepage": "https://linear.app/docs/mcp",
+      "repository": "https://github.com/linear/antigravity-plugin",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/linear/assets/logo.svg?v=c39ac980c40c",
+      "category": "Productivity",
+      "keywords": [
+        "linear",
+        "issues",
+        "projects",
+        "productivity"
+      ],
+      "mcpServers": "./mcp_config.json",
+      "suggestedPrompts": [
+        "Show my assigned Linear issues, grouped by priority.",
+        "Summarize recent updates to my Linear projects.",
+        "Find Linear issues related to the code I am working on."
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/linear/linear.zip?v=bf9894077b66",
+        "sha256": "bf9894077b662fd2f1fa674064c481a6368cce7451ce7fbcf8190bf0b3becc71"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "meshy",
+      "displayName": "Meshy",
+      "version": "0.1.0",
+      "description": "Generate 3D models from text or images with Meshy, then texture them and download game-ready GLB, FBX, OBJ and USDZ files, using your Meshy credits.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/meshy/assets/logo.svg?v=17e0eaa9f8ae",
+      "suggestedPrompts": [
+        "Turn this reference image into a textured 3D model and download it as GLB.",
+        "Generate a low-poly treasure chest for my game and export it as FBX.",
+        "Make a concept image of a sci-fi helmet, then turn it into a 3D model."
+      ],
+      "author": {
+        "name": "Meshy",
+        "url": "https://www.meshy.ai"
+      },
+      "homepage": "https://docs.meshy.ai/en/api/ai",
+      "repository": "https://github.com/meshy-dev/meshy-antigravity-plugin",
+      "license": "MIT",
+      "keywords": [
+        "meshy",
+        "3d",
+        "text-to-3d",
+        "image-to-3d",
+        "texturing",
+        "glb",
+        "fbx",
+        "game-assets"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/meshy/meshy.zip?v=aca37aae5d50",
+        "sha256": "aca37aae5d5039ea2b226a7ff15a8d09694b74f4fa4911eb77ff2cfba9b163b2"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "midpage",
+      "displayName": "Midpage Legal Research",
+      "description": "Research US case law, statutes, and regulations, plus live dockets from federal and state courts. A Midpage account is required.",
+      "version": "1.0.0",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/midpage/assets/logo.svg?v=8674aa30042d",
+      "suggestedPrompts": [
+        "Find recent federal cases on trade secret misappropriation.",
+        "Can a California tenant recover damages under a late delivery provision in a commercial lease?"
+      ],
+      "author": {
+        "name": "Midpage",
+        "url": "https://www.midpage.ai"
+      },
+      "homepage": "https://www.midpage.ai",
+      "repository": "https://github.com/midpage-ai/antigravity-plugin",
+      "license": "MIT",
+      "keywords": [
+        "legal",
+        "legal-research",
+        "case-law",
+        "statutes",
+        "regulations",
+        "dockets",
+        "litigation"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/midpage/midpage.zip?v=b844b5daf9f0",
+        "sha256": "b844b5daf9f0166be1dfcd51f89d8f705371b32907c171166003a34561b23e12"
+      }
+    },
+    {
+      "name": "mobbin",
+      "displayName": "Mobbin",
+      "version": "1.5.0",
+      "description": "Give your AI agent 600,000+ real app screens, and the skills to use them. Includes the Mobbin MCP and a skill that redesigns your screen from patterns real apps ship, in your own design system, with the references behind every change.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/mobbin/assets/logo.svg?v=35b5220352a5",
+      "suggestedPrompts": [
+        "Find home screen examples from banking apps and save them to a collection",
+        "Compare how AI tools design their pricing sections",
+        "Review my paywall screen against the ones I saved in collections"
+      ],
+      "author": {
+        "name": "Mobbin",
+        "email": "support@mobbin.com",
+        "url": "https://mobbin.com"
+      },
+      "homepage": "https://mobbin.com/mcp",
+      "repository": "https://github.com/mobbin/skills",
+      "license": "MIT",
+      "keywords": [
+        "mobbin",
+        "design",
+        "ui",
+        "ux",
+        "inspiration",
+        "design-inspiration",
+        "ui-design",
+        "ux-design",
+        "product-design",
+        "design-reference",
+        "app-screens",
+        "screenshots",
+        "user-flows",
+        "ui-patterns",
+        "mobile",
+        "ios",
+        "web-design",
+        "websites",
+        "redesign",
+        "design-system",
+        "frontend",
+        "ux-research",
+        "competitive-analysis",
+        "mcp"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/mobbin/mobbin.zip?v=1fa61fa14167",
+        "sha256": "1fa61fa14167716c3c0296253531758748f6a96aef7164dc5b53ca0800b5a1b4"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "monday",
+      "displayName": "monday.com",
+      "version": "1.3.2",
+      "description": "Plan and track work in monday.com from Antigravity: create, update and assign items, write docs, and build forms that turn requests into items.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/monday/assets/logo.svg?v=03b7984f0645",
+      "suggestedPrompts": [
+        "Onboard me to monday.com",
+        "Create a monday.com item for each TODO in this file and assign them to me",
+        "Create a monday.com bug report form with summary, steps to reproduce and severity questions"
+      ],
+      "keywords": [
+        "monday",
+        "project-management",
+        "work-management",
+        "tasks",
+        "boards",
+        "crm"
+      ],
+      "author": {
+        "name": "monday.com",
+        "email": "support@monday.com",
+        "url": "https://monday.com"
+      },
+      "homepage": "https://monday.com/w/mcp",
+      "repository": "https://github.com/mondaycom/antigravity-plugin",
+      "license": "MIT",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/monday/monday.zip?v=c9dab041b545",
+        "sha256": "c9dab041b5453a2c7a18aa30b7493a1258a0242af917f3a086edc468873809dd"
+      }
+    },
+    {
+      "name": "mongodb-atlas",
+      "displayName": "MongoDB Atlas (Managed MCP)",
+      "version": "1.2.1-agy.b1fce9ca",
+      "description": "Official Antigravity plugin for MongoDB Atlas (hosted MCP Server + Skills). Connect to the MongoDB-hosted Atlas MCP server, explore data, manage collections, optimize queries, generate reliable code, implement best practices, develop advanced features, and more.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/mongodb-atlas/assets/logo.png?v=e70217b2e33d",
+      "suggestedPrompts": [
+        "List my Atlas clusters and the databases on each one",
+        "Review the schema of my orders collection and suggest improvements",
+        "Find slow queries on my Atlas cluster and recommend indexes"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/mongodb-atlas/mongodb-atlas.zip?v=66b8b8dde475",
+        "sha256": "66b8b8dde47527d0dbbe1519ac72490ae2681ab6d6e44d8dc74c5082d9fbfa2d"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "mumo",
+      "displayName": "mumo",
+      "version": "0.9.1",
+      "description": "Bring Claude, GPT, Muse, Kimi & more into Antigravity. Run a multi-model panel with cross-model reactions, or ask one model for a second opinion.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/mumo/assets/logo.png?v=5255defca194",
+      "suggestedPrompts": [
+        "Ask mumo to list available models",
+        "Ask mumo to review this design and tell me where the models disagree",
+        "Ask mumo what GPT thinks of this plan"
+      ],
+      "author": {
+        "name": "mumo",
+        "email": "support@mumo.chat",
+        "url": "https://mumo.chat"
+      },
+      "homepage": "https://mumo.chat/install/antigravity",
+      "repository": "https://github.com/mumo-chat/mumo-antigravity",
+      "license": "MIT",
+      "keywords": [
+        "mcp",
+        "deliberation",
+        "multi-model",
+        "claude",
+        "gpt",
+        "gemini",
+        "panel",
+        "architecture",
+        "design-review",
+        "code-review"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/mumo/mumo.zip?v=f4e2e0450f75",
+        "sha256": "f4e2e0450f7504445258748c80984cd10a92044168ff119994ac3186dbcfcdb4"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "neo4j",
+      "displayName": "Neo4j",
+      "version": "1.0.1-agy.f892939b",
+      "description": "Agent skills for Neo4j graph database \u2014 write Cypher queries, design graph models, use drivers, run imports, build GraphRAG pipelines, run GDS algorithms, and manage Aura instances.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/neo4j/assets/logo.png?v=30153730f8a1",
+      "author": {
+        "name": "Neo4j",
+        "url": "https://neo4j.com"
+      },
+      "homepage": "https://neo4j.com",
+      "repository": "https://github.com/neo4j/agent-skills",
+      "license": "MIT",
+      "keywords": [
+        "neo4j",
+        "cypher",
+        "graph-database",
+        "graphrag",
+        "gds",
+        "vector-search",
+        "aura"
+      ],
+      "suggestedPrompts": [
+        "Design a graph data model for my application's domain",
+        "Write and optimize a Cypher query to find related nodes",
+        "Build a GraphRAG pipeline with Neo4j vector indexes"
+      ],
+      "skills": [
+        "."
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/neo4j/neo4j.zip?v=fc3c2be1f5b5",
+        "sha256": "fc3c2be1f5b515c5a1b3b156146184982292ddb93fc953da4376f3025c99a690"
+      }
+    },
+    {
+      "name": "netlify",
+      "displayName": "Netlify",
+      "version": "1.9.1",
+      "description": "Build and deploy on Netlify: functions, edge functions, blobs, database, identity, forms, image CDN, caching, and AI Gateway, plus the Netlify MCP server.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/netlify/assets/logo.svg?v=648078f838c6",
+      "suggestedPrompts": [
+        "Deploy this project to Netlify",
+        "Add a Netlify Function that serves a JSON API endpoint",
+        "Store and query this app's data with Netlify Database"
+      ],
+      "keywords": [
+        "netlify",
+        "deploy",
+        "serverless",
+        "functions",
+        "edge-functions",
+        "blobs",
+        "database",
+        "image-cdn",
+        "forms",
+        "mcp"
+      ],
+      "author": {
+        "name": "Netlify",
+        "url": "https://www.netlify.com"
+      },
+      "homepage": "https://docs.netlify.com",
+      "repository": "https://github.com/netlify/context-and-tools",
+      "license": "MIT",
+      "skills": [
+        "./skills"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/netlify/netlify.zip?v=9f32127c4e46",
+        "sha256": "9f32127c4e4652f822effc01ee2df091d047ccbdf6ef07cb2e86c7012d9dc377"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "notion",
+      "displayName": "Notion",
+      "description": "Connect Antigravity to your Notion workspace with the Notion MCP server, plus skills for research, documentation, meeting prep, specs, trackers, and project updates.",
+      "version": "0.1.0-agy.287cc5f2",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/notion/logo.svg?v=76d090749b28",
+      "suggestedPrompts": [
+        "Set up Notion so you can use my workspace as context",
+        "Turn this spec in Notion into an implementation plan with tasks",
+        "Write a weekly update for my project from what changed in Notion"
+      ],
+      "author": {
+        "name": "Notion Labs",
+        "url": "https://www.notion.com"
+      },
+      "homepage": "https://developers.notion.com/docs/notion-mcp",
+      "repository": "https://github.com/makenotion/notion-cookbook/tree/main/plugins/antigravity",
+      "license": "MIT",
+      "keywords": [
+        "notion",
+        "mcp",
+        "productivity",
+        "documentation",
+        "knowledge"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/notion/notion.zip?v=02ec706931c6",
+        "sha256": "02ec706931c6d8d55457e7d69a8b7c2c1ce307bf842bdf427db26947d0def274"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "orca-security",
+      "displayName": "Orca Security",
+      "version": "1.0.0",
+      "description": "Investigate cloud risk from your IDE: query Orca alerts, assets, attack paths, CVEs and compliance posture, and triage findings with Orca's MCP server.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/orca-security/assets/logo.png?v=bf6398df1781",
+      "author": {
+        "name": "Orca Security",
+        "email": "mcp@orca.security",
+        "url": "https://orca.security"
+      },
+      "homepage": "https://orca.security/mcp-server/",
+      "repository": "https://github.com/orcasecurity/antigravity-plugin",
+      "license": "MIT",
+      "keywords": [
+        "orca",
+        "orca security",
+        "orca-security",
+        "cloud security",
+        "cspm",
+        "cnapp",
+        "attack path",
+        "security alerts"
+      ],
+      "suggestedPrompts": [
+        "Show my top critical alerts in Orca",
+        "Which attack paths lead to my most sensitive assets?",
+        "What is my compliance status for CIS AWS Foundations?"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/orca-security/orca-security.zip?v=99519f090b51",
+        "sha256": "99519f090b515bbf30c45ec4d8093431644a77b7398f04afe9baf43a8fb034c0"
+      }
+    },
+    {
+      "name": "pandadoc",
+      "version": "1.0.4-agy.51552cac",
+      "description": "Create and send proposals, quotes, and contracts for e-signature. Track signing progress and identify documents that need follow-up.",
+      "author": {
+        "name": "PandaDoc",
+        "url": "https://www.pandadoc.com"
+      },
+      "keywords": [
+        "pandadoc",
+        "documents",
+        "proposals",
+        "quotes",
+        "contracts",
+        "e-signature",
+        "sales",
+        "legal",
+        "workflow"
+      ],
+      "license": "MIT",
+      "homepage": "https://developers.pandadoc.com/docs/how-to-use-the-pandadoc-mcp-server",
+      "repository": "https://github.com/PandaDoc/mcp-server-guide",
+      "displayName": "PandaDoc",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/pandadoc/assets/logo.svg?v=dbf6f50f50be",
+      "suggestedPrompts": [
+        "List my 5 most recently modified PandaDoc documents with their status.",
+        "Show my signing pipeline and identify documents that are stuck.",
+        "Find unsigned documents and draft follow-up messages without sending them."
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/pandadoc/pandadoc.zip?v=76fa97c0310f",
+        "sha256": "76fa97c0310f61274e01bb7c96faa9204fe106dce1fcfdec1a8c858c3dfdb9e6"
+      }
+    },
+    {
+      "name": "parallel",
+      "displayName": "Parallel",
+      "version": "0.10.2",
+      "description": "Search the live web and fetch page content with Parallel's hosted MCP server. Free access with no Parallel account, API key, or Parallel CLI required.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/parallel/assets/antigravity.svg?v=64c6dbe6aae7",
+      "suggestedPrompts": [
+        "Use Parallel to find the upgrade guide for this project's main framework and tell me what we'd need to change.",
+        "Use Parallel to find official docs and examples for the feature we're building. Match the versions in this project.",
+        "Use Parallel to look up this error in official docs and GitHub issues, then suggest a fix with sources."
+      ],
+      "author": {
+        "name": "Parallel Web Systems",
+        "email": "support@parallel.ai",
+        "url": "https://parallel.ai"
+      },
+      "homepage": "https://docs.parallel.ai/integrations/mcp/quickstart",
+      "repository": "https://github.com/parallel-web/parallel-antigravity-plugin",
+      "license": "MIT",
+      "keywords": [
+        "parallel",
+        "web-search",
+        "page-extraction",
+        "mcp"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/parallel/parallel.zip?v=434329d99c3a",
+        "sha256": "434329d99c3afb4fc8999994d92dce73a08c7d49c9ef7f97114bb65821132d49"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "passim",
+      "displayName": "Passim AI",
+      "description": "U.S. immigration law research: published and unpublished BIA/AAO and federal cases, INA/CFR, USCIS policy, citator validity checks, and visa bulletins.",
+      "version": "1.0.0",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/passim/assets/logo.svg?v=4495f917c342",
+      "suggestedPrompts": [
+        "Check whether Matter of A-R-C-G- is still good law and summarize its treatment history",
+        "Search unpublished BIA and AAO decisions on extreme hardship waivers",
+        "Look up the current INA, CFR, and USCIS Policy Manual rules for unlawful presence waivers"
+      ],
+      "author": {
+        "name": "Passim AI",
+        "url": "https://passimai.com"
+      },
+      "homepage": "https://passimai.com",
+      "repository": "https://github.com/passim-ai/passim-antigravity-plugin",
+      "license": "MIT",
+      "keywords": [
+        "immigration",
+        "immigration-law",
+        "legal",
+        "legal-research",
+        "case-law",
+        "bia",
+        "aao",
+        "uscis",
+        "ina",
+        "cfr",
+        "eoir",
+        "immcite",
+        "crimmigration",
+        "visa-bulletin",
+        "mcp"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/passim/passim.zip?v=1da9e56887e1",
+        "sha256": "1da9e56887e1efd71bfd3f4cbd10aacda0b613e6e9b48fd2010d7a502e24c0bc"
+      }
+    },
+    {
+      "name": "ping-identity-pingone",
+      "description": "Agent plugin for PingOne multi-tenant. Includes skills and a remote MCP server that lets AI agents configure and monitor your PingOne environments.",
+      "skills": [
+        "./skills"
+      ],
+      "displayName": "PingOne",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/ping-identity-pingone/assets/ping-logo-square.svg?v=58756965692b",
+      "suggestedPrompts": [
+        "Register a new OIDC application and connect it to a login flow in my PingOne environment.",
+        "Enable MFA for this user \u2014 complete common user security and access tasks.",
+        "Investigate audit logs for suspicious activity, jamie@example.com had trouble signing on this afternoon. What happened?"
+      ],
+      "category": [
+        "Identity and Access Management",
+        "Security",
+        "Developer Tools"
+      ],
+      "version": "1.0.0",
+      "author": {
+        "name": "Ping Identity",
+        "email": "devex@pingidentity.com",
+        "url": "https://www.pingidentity.com"
+      },
+      "homepage": "https://developer.pingidentity.com",
+      "repository": "https://github.com/pingidentity/agent-plugins",
+      "license": "MIT",
+      "keywords": [
+        "ping",
+        "pingone",
+        "multi-tenant",
+        "davinci",
+        "sso",
+        "authentication",
+        "mfa",
+        "identity",
+        "ciam"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/ping-identity-pingone/ping-identity-pingone.zip?v=d31c46b1e7ef",
+        "sha256": "d31c46b1e7efd0541e8c934cae0b885a49279257184b3b9595b3a13d30822c2a"
+      }
+    },
+    {
+      "name": "postman",
+      "displayName": "Postman",
+      "version": "0.2.0",
+      "description": "Equip Antigravity with specialized Postman skills for the complete API lifecycle. Discover, design, test, document, mock, monitor, and improve APIs through agent-friendly, filesystem-first workflows.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/postman/assets/logo.svg?v=35c6b05db064",
+      "suggestedPrompts": [
+        "Create a collection for the API in this repo, add tests, and run them.",
+        "I'm changing the credit card service. What APIs in my company use it?",
+        "What depends on the billing-api collection, and what would changing its response schema break?"
+      ],
+      "category": "Developer Tools",
+      "author": {
+        "name": "Postman",
+        "email": "postman-plugins@postman.com",
+        "url": "https://github.com/postmanlabs"
+      },
+      "homepage": "https://github.com/postmanlabs/postman-plugin",
+      "repository": "https://github.com/postmanlabs/postman-plugin",
+      "license": "Apache-2.0",
+      "keywords": [
+        "postman",
+        "api",
+        "mocking",
+        "monitoring",
+        "ci",
+        "documentation",
+        "ai-readiness",
+        "flows"
+      ],
+      "skills": [
+        "./skills"
+      ],
+      "mcpServers": "./mcp_config.json",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/postman/postman.zip?v=04e227c3d551",
+        "sha256": "04e227c3d551f773eae739e54d0926eea0e01bb56097596fd00d1fe23a454b9c"
+      }
+    },
+    {
+      "name": "qodo",
+      "displayName": "Qodo",
+      "version": "2.4.2",
+      "description": "Set up Qodo, explore code and repository history, review local changes, and resolve pull-request findings directly from Antigravity.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/qodo/assets/qodo.png?v=808b1d92b783",
+      "suggestedPrompts": [
+        "Connect my Qodo account and verify this coding agent is ready.",
+        "Explain how this code works, including its history and cross-repository impact.",
+        "Review my local changes with Qodo before I push them."
+      ],
+      "category": "Developer Tools",
+      "keywords": [
+        "qodo",
+        "code-review",
+        "code-intelligence",
+        "standards",
+        "coding-agents"
+      ],
+      "author": {
+        "name": "Qodo",
+        "email": "support@qodo.ai",
+        "url": "https://www.qodo.ai"
+      },
+      "homepage": "https://www.qodo.ai",
+      "repository": "https://github.com/qodo-ai/qodo-skills",
+      "license": "MIT",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/qodo/qodo.zip?v=add4d6d42120",
+        "sha256": "add4d6d421203b6c12acc71785f5389cfddda5891b7836ce2f77557adcd6ee93"
+      }
+    },
+    {
+      "name": "railway",
+      "displayName": "Railway",
+      "version": "1.7.0",
+      "description": "Deploy, configure, monitor, and troubleshoot apps, databases, and infrastructure on Railway from Antigravity with Railway's agent skill and hosted MCP server.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/railway/assets/logo.svg?v=b02d5fa9e12d",
+      "suggestedPrompts": [
+        "Deploy this app to Railway",
+        "Check the Railway status for this project",
+        "Debug my latest failed Railway deployment"
+      ],
+      "category": "Cloud",
+      "keywords": [
+        "railway",
+        "deployment",
+        "hosting",
+        "infrastructure",
+        "databases",
+        "mcp",
+        "agent-skills"
+      ],
+      "author": {
+        "name": "Railway",
+        "email": "contact@railway.com",
+        "url": "https://railway.com"
+      },
+      "homepage": "https://docs.railway.com/agents",
+      "repository": "https://github.com/railwayapp/railway-skills",
+      "license": "MIT",
+      "skills": [
+        "./skills"
+      ],
+      "mcpServers": "./mcp_config.json",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/railway/railway.zip?v=6ba9a946a432",
+        "sha256": "6ba9a946a4321cc83ae884ccfac735ff84e832881439d50d08e814b774440b35"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "scandit-sdk",
+      "displayName": "Scandit SDK",
+      "description": "Skills for integrating the Scandit Data Capture SDK: product selection, docs and implementation guides for barcode scanning, ID capture and smart label capture.",
+      "version": "1.1.8",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/scandit-sdk/assets/logo.svg?v=acc71752b412",
+      "suggestedPrompts": [
+        "Help me choose the right Scandit product for my scanning use case.",
+        "Add SparkScan barcode scanning to my app.",
+        "Migrate my app from the Scandit SDK v6 API to v8."
+      ],
+      "author": {
+        "name": "Scandit",
+        "email": "support@scandit.com",
+        "url": "https://www.scandit.com/"
+      },
+      "homepage": "https://docs.scandit.com",
+      "repository": "https://github.com/scandit/skills",
+      "license": "Apache-2.0",
+      "keywords": [
+        "scandit",
+        "barcode",
+        "scanning",
+        "barcode-scanning",
+        "barcode-capture",
+        "sparkscan",
+        "matrixscan",
+        "matrixscan-ar",
+        "matrixscan-count",
+        "matrixscan-batch",
+        "label-capture",
+        "smart-label-capture",
+        "data-capture",
+        "ios",
+        "web",
+        "react-native",
+        "flutter",
+        "capacitor",
+        "cordova",
+        "dotnet",
+        "net",
+        "net-android",
+        "net-ios",
+        "maui",
+        "xamarin",
+        "sdk",
+        "smart-data-capture",
+        "linux",
+        "c-api",
+        "python"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/scandit-sdk/scandit-sdk.zip?v=e3f470eb1613",
+        "sha256": "e3f470eb1613815ec27f2d3a4490996a08e76ad3087160a9d311679f2204b572"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "scriptivox",
+      "displayName": "Scriptivox",
+      "version": "1.2.2",
+      "description": "Transcribe meetings, interviews, podcasts and videos in 119 languages, then write minutes, show notes and subtitles from the transcripts.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/scriptivox/icon.png?v=d0ddb69df74b",
+      "suggestedPrompts": [
+        "Transcribe this recording and write meeting minutes with action items",
+        "Turn my latest podcast episode into show notes with chapters",
+        "Create SRT subtitles from my most recent transcript"
+      ],
+      "author": {
+        "name": "Scriptivox",
+        "url": "https://www.scriptivox.com"
+      },
+      "homepage": "https://www.scriptivox.com/docs/mcp",
+      "repository": "https://github.com/SparkleOfficial/scriptivox-plugin",
+      "license": "MIT",
+      "keywords": [
+        "transcription",
+        "meetings",
+        "podcast",
+        "subtitles",
+        "speech-to-text"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/scriptivox/scriptivox.zip?v=bef8bcb39bdd",
+        "sha256": "bef8bcb39bdd80f535825cc553dd44d61e8919cfa854ee3307fa3831a4f04f49"
+      }
+    },
+    {
+      "name": "semrush",
+      "displayName": "Semrush",
+      "version": "1.0.0",
+      "description": "SEO workflows on live Semrush data: keyword research, site audits, backlinks, competitor, traffic and market analytics, PPC, and AI brand visibility.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/semrush/assets/logo.png?v=01c749c81950",
+      "suggestedPrompts": [
+        "Run a technical SEO audit on example.com",
+        "Find keyword ideas for project management software",
+        "Who are the real search competitors of example.com?"
+      ],
+      "category": [
+        "Marketing",
+        "Productivity"
+      ],
+      "keywords": [
+        "semrush",
+        "seo",
+        "keyword-research",
+        "backlinks",
+        "site-audit",
+        "serp",
+        "competitor-analysis",
+        "ai-visibility",
+        "ai-search",
+        "traffic-analytics",
+        "ppc",
+        "marketing"
+      ],
+      "author": {
+        "name": "Semrush Inc.",
+        "url": "https://www.semrush.com"
+      },
+      "homepage": "https://developer.semrush.com/api/v4/introduction/semrush-mcp/",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/semrush/semrush-antigravity-plugin"
+      },
+      "license": "Apache-2.0",
+      "skills": [
+        "./skills"
+      ],
+      "mcpServers": "./mcp_config.json",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/semrush/semrush.zip?v=9cbd544d1b55",
+        "sha256": "9cbd544d1b55b8ca981295772896f421866ad523c8e6262c489896b256923af8"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "sentinelone-purple-mcp",
+      "displayName": "SentinelOne Purple AI",
+      "version": "0.7.0",
+      "description": "Query your SentinelOne Singularity Console from Antigravity through a self-hosted, read-only Purple AI MCP server. Requires an active console deployment, your console URL, and an API token.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/sentinelone-purple-mcp/assets/logo.svg?v=d7caad716b33",
+      "author": {
+        "name": "SentinelOne",
+        "url": "https://www.sentinelone.com"
+      },
+      "homepage": "https://github.com/Sentinel-One/purple-mcp",
+      "repository": "https://github.com/Sentinel-One/purple-mcp",
+      "license": "MIT",
+      "keywords": [
+        "sentinelone",
+        "purple-ai",
+        "security",
+        "edr",
+        "threat-hunting",
+        "soc",
+        "mcp"
+      ],
+      "suggestedPrompts": [
+        "Summarize the highest-severity open alerts in my SentinelOne console",
+        "Ask Purple AI which endpoints showed suspicious PowerShell activity this week",
+        "Show me the vulnerable applications in my SentinelOne inventory"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/sentinelone-purple-mcp/sentinelone-purple-mcp.zip?v=d1e84232cc55",
+        "sha256": "d1e84232cc5533c224ed98373fc332924efff2dabcd05f0efc3c83681b77d74c"
+      }
+    },
+    {
+      "name": "sentry",
+      "displayName": "Sentry",
+      "version": "1.4.6",
+      "description": "Set up Sentry monitoring, investigate production errors, and configure alerts and releases with expert skills and live context from your Sentry projects.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/sentry/assets/logo.svg?v=a9d3c64a39a4",
+      "suggestedPrompts": [
+        "Set up Sentry in this project",
+        "Investigate my most frequent production errors",
+        "Configure alerts for my Sentry project"
+      ],
+      "keywords": [
+        "sentry",
+        "debugging",
+        "monitoring",
+        "error-tracking"
+      ],
+      "author": {
+        "name": "Sentry",
+        "url": "https://sentry.io"
+      },
+      "homepage": "https://sentry.io",
+      "repository": "https://github.com/getsentry/plugin-antigravity",
+      "license": "MIT",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/sentry/sentry.zip?v=e52b8aa0e92d",
+        "sha256": "e52b8aa0e92dd473dc6be53aee3edae61db358b8406c306da0d17b3ae92be8cf"
+      }
+    },
+    {
+      "name": "soc",
+      "displayName": "Exabeam Agentic SOC",
+      "version": "1.1.0",
+      "description": "Triage Exabeam New-Scale alerts and cases end to end: gather the evidence, map MITRE, reach a verdict, and record it behind an approval step.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/soc/assets/icon.png?v=3e9ef6cea816",
+      "suggestedPrompts": [
+        "Triage my open Exabeam cases and tell me what to look at first",
+        "Investigate the highest-risk Exabeam alert from the last 24 hours and give me a verdict",
+        "Find the noisiest Exabeam detection rules and propose tuning"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/soc/soc.zip?v=96d6a0123f26",
+        "sha256": "96d6a0123f262f749ebb6acdcb8bc44f3329567064e3ea953b0351be31cab681"
+      }
+    },
+    {
+      "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+      "name": "sonarqube",
+      "version": "2.7.0",
+      "description": "SonarQube is the AI code quality and security verification platform used by millions of developers to catch bugs, vulnerabilities, and leaked secrets. This plugin enforces those standards in the agent coding loop: 7,500+ distinct issue types, secrets scanning, agentic analysis, and quality gates across 40+ languages.",
+      "author": {
+        "name": "Sonar",
+        "url": "https://www.sonarsource.com/"
+      },
+      "keywords": [
+        "sonarqube",
+        "code-quality",
+        "static-analysis",
+        "security",
+        "secrets"
+      ],
+      "license": "SSAL-1.0",
+      "repository": "https://github.com/SonarSource/sonarqube-agent-plugins",
+      "homepage": "https://www.sonarsource.com",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/sonarqube/sonarqube.zip?v=2b343118b22e",
+        "sha256": "2b343118b22eba4a4f78c305edcd77705bab53f9bf4d82fbc609c420635d9449"
+      }
+    },
+    {
+      "name": "spacefast",
+      "version": "0.10.0",
+      "description": "Turn an idea into a website, dashboard, report, or small web tool you can share. Build it in chat or bring your own work, and publish it with Spacefast.",
+      "author": {
+        "name": "Automattic Inc.",
+        "url": "https://spacefast.com"
+      },
+      "repository": "https://github.com/spacefast/plugins",
+      "license": "MIT",
+      "keywords": [
+        "spacefast",
+        "publish-to-spacefast",
+        "artifact-sharing",
+        "publishing"
+      ],
+      "displayName": "Spacefast",
+      "homepage": "https://spacefast.com",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/spacefast/assets/logo-padded.svg?v=2de664184901",
+      "suggestedPrompts": [
+        "Build a website for my project and publish it on Spacefast.",
+        "Publish this dashboard and give me a link to share.",
+        "Update the content and design of my existing Spacefast site."
+      ],
+      "category": "Developer Tools",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/spacefast/spacefast.zip?v=80fc5996402d",
+        "sha256": "80fc5996402de105cf7d1b2621e17b3ccc958fc7c7a3770ad4d097a553636aa5"
+      }
+    },
+    {
+      "name": "supabase",
+      "displayName": "Supabase",
+      "version": "0.1.17-agy.a224d9f1",
+      "description": "Official Supabase plugin for Antigravity with Supabase skills and MCP access for project management, database work, auth, storage, and Postgres best practices.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/supabase/assets/logo.svg?v=068e1b957fef",
+      "suggestedPrompts": [
+        "Set up Supabase Auth and protected routes for my app",
+        "Review my Supabase schema and RLS policies for security issues",
+        "Optimize my Postgres queries and indexes using Supabase best practices"
+      ],
+      "category": "Databases",
+      "keywords": [
+        "supabase",
+        "postgres",
+        "database",
+        "backend",
+        "mcp",
+        "auth",
+        "storage",
+        "realtime",
+        "edge-functions",
+        "migrations",
+        "rls"
+      ],
+      "author": {
+        "name": "Supabase",
+        "email": "support@supabase.io",
+        "url": "https://supabase.com"
+      },
+      "homepage": "https://supabase.com",
+      "repository": "https://github.com/supabase-community/supabase-plugin",
+      "license": "MIT",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/supabase/supabase.zip?v=2cdc4ff956fe",
+        "sha256": "2cdc4ff956fe34680e1fb100a63481da94040b29b71eea8bbe31939a2edd6246"
+      }
+    },
+    {
+      "name": "superpowers",
+      "displayName": "Superpowers",
+      "version": "7.0.2-agy.a9b6a98c",
+      "description": "Make your coding agent a better engineer",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/superpowers/assets/antigravity-logo.png?v=d9eb1f1893e6",
+      "suggestedPrompts": [
+        "I've got an idea for something I'd like to build",
+        "Let's figure out why this broke"
+      ],
+      "category": "Developer Tools",
+      "keywords": [
+        "skills",
+        "tdd",
+        "debugging",
+        "collaboration",
+        "best-practices",
+        "workflows"
+      ],
+      "author": {
+        "name": "Jesse Vincent",
+        "email": "jesse@fsck.com"
+      },
+      "homepage": "https://github.com/obra/superpowers",
+      "repository": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/superpowers/superpowers.zip?v=a5a0ed0b2488",
+        "sha256": "a5a0ed0b24886e7d93458e5ad36062c406ba19bc4dd59eab4ae662c75c472789"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "tavily",
+      "displayName": "Tavily",
+      "version": "2.4.2-agy.263ff8c8",
+      "description": "Web search, content extraction, website crawling, URL discovery, and deep research for Antigravity via Tavily's hosted MCP server and skills.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/tavily/assets/tavily-logo.svg?v=59f7fcb8f581",
+      "suggestedPrompts": [
+        "Find key decision-makers at [company] and summarize their professional backgrounds.",
+        "Research [company], including its products, competitors, and latest news.",
+        "Find the latest documentation and code examples for integrating [API or library] into my project."
+      ],
+      "author": {
+        "name": "Tavily",
+        "email": "tavily-integrations@nebius.com",
+        "url": "https://www.tavily.com/"
+      },
+      "homepage": "https://docs.tavily.com",
+      "repository": "https://github.com/tavily-ai/skills",
+      "license": "MIT",
+      "keywords": [
+        "tavily",
+        "web-search",
+        "content-extraction",
+        "crawling",
+        "research",
+        "mcp"
+      ],
+      "skills": [
+        "./skills/core",
+        "./skills/tasks",
+        "./skills/developers"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/tavily/tavily.zip?v=954fea060c03",
+        "sha256": "954fea060c03c03d2b8131a721ffbdb35523a19c2304f87ed26a1678269900f3"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "testmu-ai",
+      "displayName": "TestMu AI",
+      "version": "1.2.1",
+      "description": "Run, debug and triage tests on the TestMu AI cloud, plus Kane CLI for browser and mobile test automation and Rook CLI for testing AI agents.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/testmu-ai/assets/logo.svg?v=fd7ca334fa98",
+      "suggestedPrompts": [
+        "Generate a HyperExecute YAML for my Playwright TypeScript tests and run it.",
+        "Use Kane CLI to open my app's login page, sign in and confirm the dashboard loads.",
+        "Use Rook to test the refund agent in this repository against its refund policy."
+      ],
+      "author": {
+        "name": "TestMu AI",
+        "url": "https://www.testmuai.com"
+      },
+      "homepage": "https://www.testmuai.com/mcp/",
+      "repository": "https://github.com/LambdaTest/mcp-server-guide",
+      "license": "MIT",
+      "keywords": [
+        "testmu-ai",
+        "lambdatest",
+        "test-automation",
+        "hyperexecute",
+        "smartui",
+        "accessibility-testing",
+        "test-failures",
+        "test-triage",
+        "kane-cli",
+        "rook-cli",
+        "agent-testing",
+        "mcp"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/testmu-ai/testmu-ai.zip?v=d7e54031dba2",
+        "sha256": "d7e54031dba2c183332f0c47dc71423dda6639e5b797342d3196f8735c8ef556"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "trellis-law",
+      "displayName": "Trellis Law",
+      "version": "1.0.1",
+      "description": "Direct access to the US state trial court system, enabling legal research and insights on cases, verdicts, judges, attorneys, motions, litigation trends, and more - all grounded and sourced from trial court data and documents.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/trellis-law/assets/logo.png?v=677b7b3b5efe",
+      "suggestedPrompts": [
+        "Summarize the status and recent motion practice in People of the State of New York v. Valve Corporation, NY No. 450952/2026",
+        "Give me a profile of lawsuits filed against Tesla in the past 3 years.",
+        "How does Judge Timothy B. Taylor in California handle discovery disputes?"
+      ],
+      "author": {
+        "name": "Trellis Research",
+        "url": "https://trellis.law"
+      },
+      "homepage": "https://trellis.law",
+      "repository": "https://github.com/trellisresearch/trellis-antigravity-plugin",
+      "license": "Apache-2.0",
+      "keywords": [
+        "legal",
+        "legal research",
+        "litigation",
+        "state trial",
+        "verdicts",
+        "judges",
+        "attorneys",
+        "motions",
+        "litigation trends",
+        "trial court data",
+        "courts"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/trellis-law/trellis-law.zip?v=3f278383d633",
+        "sha256": "3f278383d6333eca83d5610371922d959a027a2b9462195c3c4ceb303f5a7781"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "trello",
+      "displayName": "Trello",
+      "description": "Official Trello plugin with the Trello MCP server and a skill for boards, lists, cards, checklists, Inbox, and Planner.",
+      "version": "0.1.0-agy.72a6e8e5",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/trello/images/Trello_logo_light.svg?v=7ac8c5a007c8",
+      "suggestedPrompts": [
+        "Summarize the cards that are due this week across my Trello boards.",
+        "Create a Trello card on my board for each TODO in this file.",
+        "Show what is in my Trello Inbox and suggest a board and list for each card."
+      ],
+      "author": {
+        "name": "Atlassian",
+        "url": "https://atlassian.com"
+      },
+      "homepage": "https://trello.com/mcp",
+      "repository": "https://github.com/atlassian/trello-mcp-server",
+      "license": "Apache-2.0",
+      "keywords": [
+        "trello",
+        "atlassian",
+        "mcp",
+        "boards",
+        "cards",
+        "kanban",
+        "project management"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/trello/trello.zip?v=44ce00aa753d",
+        "sha256": "44ce00aa753d586c2b55b3cea9f827729c20c80361580b292c258495db8f5f36"
+      }
+    },
+    {
+      "name": "unity",
+      "displayName": "Unity",
+      "version": "0.1.10-beta",
+      "description": "Unity's official plugin for Antigravity, with curated skills for game development, monetization, and performance optimization.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/unity/assets/unity-tile.svg?v=14985d87adef",
+      "suggestedPrompts": [
+        "Set up a tilemap level with rule tiles for my 2D Unity game.",
+        "Help me implement in-app purchases and set up ad mediation with LevelPlay.",
+        "Set up multiplayer lobbies and networking for my Unity game."
+      ],
+      "author": {
+        "name": "Unity Technologies",
+        "url": "https://unity.com"
+      },
+      "homepage": "https://unity.com",
+      "repository": "https://github.com/Unity-Technologies/unity-agent-plugin",
+      "license": "LicenseRef-Unity-Companion-License",
+      "keywords": [
+        "unity",
+        "gamedev",
+        "game-development",
+        "ui-toolkit",
+        "ugui",
+        "2d",
+        "tilemap",
+        "in-app-purchases",
+        "monetization",
+        "localization",
+        "multiplayer",
+        "shader-graph"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/unity/unity.zip?v=75fc8e52aec6",
+        "sha256": "75fc8e52aec60659bf19adf2244315d47a94fc291189170a1801deb323443e09"
+      }
+    },
+    {
+      "name": "vercel-plugin",
+      "displayName": "Vercel",
+      "version": "0.57.0-agy.1246ba50",
+      "description": "Build and deploy web apps and AI agents on Vercel with skills for Next.js, AI SDK, and cloud services, plus the official Vercel MCP server.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/vercel-plugin/assets/vercel-antigravity.svg?v=a40df553ad73",
+      "suggestedPrompts": [
+        "Help me deploy this app to Vercel",
+        "Investigate my latest failed Vercel deployment",
+        "Build an AI agent with the Vercel AI SDK"
+      ],
+      "keywords": [
+        "vercel",
+        "nextjs",
+        "ai-sdk",
+        "deployment",
+        "serverless",
+        "mcp"
+      ],
+      "author": {
+        "name": "Vercel",
+        "url": "https://vercel.com"
+      },
+      "homepage": "https://github.com/vercel/vercel-plugin#readme",
+      "repository": "https://github.com/vercel/vercel-plugin",
+      "license": "Apache-2.0",
+      "skills": [
+        "./skills"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/vercel-plugin/vercel-plugin.zip?v=513240f70bd4",
+        "sha256": "513240f70bd4bdf2412cdfb7c015a3bcbf5e45754e80d3b5f9a96b4184131bb5"
+      }
+    },
+    {
+      "name": "virustotal",
+      "displayName": "VirusTotal",
+      "version": "0.1.1",
+      "description": "Investigate files, URLs, domains and IP addresses with VirusTotal threat intelligence, analysis and submission recovery.",
+      "author": {
+        "name": "VirusTotal",
+        "url": "https://www.virustotal.com"
+      },
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/virustotal/assets/virustotal-icon-512.png?v=5e6d78839291",
+      "suggestedPrompts": [
+        "Check a file I downloaded before I run it. Ask me for its local path, compute SHA-256 without executing it, and look up its existing VirusTotal report. Do not upload it.",
+        "Help me assess a suspicious link. Explain what a URL lookup shares before asking for it, then retrieve its existing VirusTotal report. Do not open the link or submit it for analysis.",
+        "Investigate an IP address from my logs. Ask for the IP and a brief description of the activity, retrieve its existing VirusTotal report, and explain the evidence and its limits. Do not request a new analysis."
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/virustotal/virustotal.zip?v=76f5bcaab9ba",
+        "sha256": "76f5bcaab9ba6a21a2f165c8396f07ce529ed6ada737c7dc1d1f5867cea54fda"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "whywontai",
+      "displayName": "Why Won't AI",
+      "version": "1.0.0",
+      "description": "See what GPTBot, ClaudeBot, PerplexityBot and other AI crawlers get from a website. Skills and a remote MCP server for robots.txt checks, AI visibility scans and agent directory listings.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/whywontai/brand/logo-512.png?v=4b48737acb68",
+      "suggestedPrompts": [
+        "Which AI crawlers can read example.com?",
+        "Run a Why Won't AI scan of my site and list the top issues",
+        "Can my product be listed in AI agent directories?"
+      ],
+      "author": {
+        "name": "MVR Capital Holdings LLC",
+        "url": "https://whywontai.com"
+      },
+      "homepage": "https://whywontai.com/mcp-server",
+      "repository": "https://github.com/mitchkj25/why-wont-ai",
+      "license": "MIT",
+      "keywords": [
+        "seo",
+        "aeo",
+        "geo",
+        "ai-seo",
+        "ai-visibility",
+        "ai-crawlers",
+        "robots-txt",
+        "mcp",
+        "skills"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/whywontai/whywontai.zip?v=af70fdbc9901",
+        "sha256": "af70fdbc99016c22a4fc5da12d49274ebd3a920c19e46d1776b98f37a5ebfca6"
+      }
+    },
+    {
+      "name": "wispr-flow",
+      "displayName": "Wispr Flow",
+      "description": "Search and read your Wispr Flow meeting notes, transcripts, scratchpad notes, and calendar events. Read-only access to your own account.",
+      "version": "1.0.0",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/wispr-flow/assets/logo-antigravity.png?v=090e6282e187",
+      "suggestedPrompts": [
+        "What did we decide in yesterday's pricing meeting?",
+        "Summarize my calls with Acme this month and list open action items.",
+        "Prep me for my next meeting."
+      ],
+      "category": "Productivity",
+      "author": {
+        "name": "Wispr Flow",
+        "email": "support@wisprflow.ai",
+        "url": "https://wisprflow.ai"
+      },
+      "homepage": "https://wisprflow.ai",
+      "repository": "https://github.com/Wispr-AI/wispr-flow-plugin",
+      "keywords": [
+        "meetings",
+        "notes",
+        "transcripts",
+        "calendar",
+        "dictation",
+        "productivity",
+        "mcp"
+      ],
+      "mcpServers": "./mcp_config.json",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/wispr-flow/wispr-flow.zip?v=adfed78a363e",
+        "sha256": "adfed78a363e55318bda7d5d59c82c4498d8f9f9986ad18006a6e55611f4661b"
+      }
+    },
+    {
+      "name": "wix",
+      "displayName": "Wix",
+      "version": "1.41.10-agy.e64c31cb",
+      "description": "Build Wix apps and headless sites, and manage Wix stores, bookings, CMS and more, with Wix CLI skills and the official Wix MCP server.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/wix/assets/logo.svg?v=e5af414d6701",
+      "suggestedPrompts": [
+        "Build a headless online store on Wix and release it to Wix hosting",
+        "Add a dashboard page with Wix Design System UI to my Wix app",
+        "List my Wix sites and add three products to my store"
+      ],
+      "category": "Developer Tools",
+      "keywords": [
+        "wix",
+        "wix-cli",
+        "wix-mcp",
+        "wix-headless",
+        "headless",
+        "ecommerce",
+        "cms",
+        "wix-apps"
+      ],
+      "author": {
+        "name": "Wix",
+        "url": "https://dev.wix.com"
+      },
+      "homepage": "https://dev.wix.com/docs/api-reference/articles/ai-tools/about-wix-skills",
+      "repository": "https://github.com/wix/skills",
+      "license": "MIT",
+      "skills": [
+        "./skills"
+      ],
+      "mcpServers": "./mcp_config.json",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/wix/wix.zip?v=bbe8d0eca879",
+        "sha256": "bbe8d0eca87979fd8696f6864204ae849dba3518e33a614c9842698d245635f3"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "wordpress",
+      "displayName": "WordPress",
+      "version": "1.0.0",
+      "description": "Build, publish, and manage WordPress.com and Jetpack-connected sites. Draft posts, edit blocks, check traffic stats, moderate comments, and manage plugins.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/wordpress/assets/logo.png?v=8dc149b4f1ad",
+      "skills": [
+        "./skills"
+      ],
+      "suggestedPrompts": [
+        "Review my site\u2019s traffic and suggest what I should publish next.",
+        "Update the \u201cLearn more\u201d button on my page to \u201cBook a consultation\u201d and link it to my Contact page.",
+        "Draft a blog post announcing 20% off all products this weekend."
+      ],
+      "keywords": [
+        "wordpress",
+        "wordpress.com",
+        "jetpack",
+        "website-builder",
+        "publishing",
+        "cms",
+        "blog",
+        "mcp"
+      ],
+      "author": {
+        "name": "Automattic Inc.",
+        "url": "https://wordpress.com"
+      },
+      "homepage": "https://wordpress.com",
+      "repository": "https://github.com/Automattic/wordpress-antigravity-plugin",
+      "license": "GPL-2.0-or-later",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/wordpress/wordpress.zip?v=77d7e88a0103",
+        "sha256": "77d7e88a010394295d6c87f9691ea926569adf9baec1962683fe5b4f6fcdb490"
+      }
+    },
+    {
+      "name": "zapier",
+      "displayName": "Zapier",
+      "version": "1.2.0-agy.8889deaf",
+      "description": "Automate workflows across 10,000+ apps. Run one-off actions or build automations for YouTube, Instagram, Gmail, Facebook Pages, LinkedIn, Slack, Pinterest.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/zapier/assets/logo.svg?v=27609bad28e2",
+      "suggestedPrompts": [
+        "Upload this video to YouTube with a title and description.",
+        "Post this image to our Instagram business account.",
+        "Find unread Gmail messages from clients and draft replies."
+      ],
+      "category": "Productivity",
+      "keywords": [
+        "zapier",
+        "mcp",
+        "model-context-protocol",
+        "automation",
+        "integrations",
+        "workflow",
+        "ai-actions",
+        "api",
+        "no-code",
+        "ai-tools",
+        "productivity",
+        "youtube",
+        "instagram",
+        "gmail",
+        "facebook-pages",
+        "linkedin",
+        "slack",
+        "pinterest"
+      ],
+      "author": {
+        "name": "Zapier",
+        "email": "support@zapier.com",
+        "url": "https://zapier.com"
+      },
+      "homepage": "https://docs.zapier.com/mcp/home",
+      "repository": "https://github.com/zapier/zapier-mcp",
+      "license": "MIT",
+      "skills": [
+        "./skills"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/zapier/zapier.zip?v=e757eade9300",
+        "sha256": "e757eade9300f8b86f2e6c2b977ab0a00d69056e426625e0f587b9bf3327da09"
+      }
+    },
+    {
+      "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+      "name": "zoho-bigin",
+      "displayName": "Bigin",
+      "version": "1.0.0-agy.04426f5e",
+      "description": "Manage your Bigin CRM from Antigravity: review pipelines, find contacts and deals, log calls, plan follow-ups, and email customers.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/zoho-bigin/assets/logo.svg?v=4ef513b6b0e0",
+      "suggestedPrompts": [
+        "Show my open deals in Bigin",
+        "List my Bigin tasks due this week",
+        "Add a new contact to Bigin"
+      ],
+      "keywords": [
+        "zoho",
+        "bigin",
+        "crm",
+        "sales",
+        "pipelines",
+        "deals",
+        "contacts",
+        "companies",
+        "tasks"
+      ],
+      "author": {
+        "name": "Zoho Corporation",
+        "email": "support@bigin.com",
+        "url": "https://www.bigin.com"
+      },
+      "homepage": "https://www.bigin.com/developer/docs/apis/v2/",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/zoho-bigin/zoho-bigin.zip?v=3a4d8d797893",
+        "sha256": "3a4d8d7978931872d8d817995c6a117ff3f57a4d84db93c4c9bf3880f75bc1ae"
+      }
+    },
+    {
+      "name": "zoho-crm-plugin",
+      "displayName": "Zoho CRM",
+      "version": "1.0.0-agy.c45869e1",
+      "description": "Build on Zoho CRM v8: REST API, Deluge functions, ClientScript, widgets, COQL and connections, with live CRM data through your Zoho MCP server.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/zoho-crm-plugin/assets/logo.png?v=77831049d21d",
+      "suggestedPrompts": [
+        "Write a Deluge function that updates a Deal's stage when its related Task is closed",
+        "Write a COQL query for all open Leads created this month, with their owner names",
+        "Create a ClientScript that hides the Fax field on Contacts when Lead Source is Web"
+      ],
+      "keywords": [
+        "zoho",
+        "zoho-crm",
+        "crm",
+        "deluge",
+        "coql",
+        "clientscript",
+        "widgets",
+        "mcp"
+      ],
+      "author": {
+        "name": "Zoho Corporation",
+        "url": "https://www.zoho.com"
+      },
+      "homepage": "https://github.com/zoho/crm-skills",
+      "repository": "https://github.com/zoho/crm-skills",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/zoho-crm-plugin/zoho-crm-plugin.zip?v=bb747435dc97",
+        "sha256": "bb747435dc9743fb5307cfa61e088d6a089c4261847b3724f27fcdbc2d5712d0"
+      }
+    },
+    {
+      "name": "zoho-desk-antigravity",
+      "displayName": "Zoho Desk",
+      "version": "1.0.0-agy.e1bd7c6c",
+      "description": "Zoho Desk plugin for Antigravity. Review, prioritize, and update Zoho Desk tickets directly from Antigravity through Zoho Desk MCP and includes a Ticket Prioritization Agent for triage and priority updates.",
+      "suggestedPrompts": [
+        "Prioritize Zoho Desk ticket 12345 and explain the evidence.",
+        "Review this ticket and recommend High, Medium, or Low priority.",
+        "Triage a ticket and recommend the right support team."
+      ],
+      "category": "Productivity",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/zoho-desk-antigravity/assets/logo.svg?v=d8c481db6a7e",
+      "keywords": [
+        "zoho-desk",
+        "zoho-desk-mcp",
+        "ticket",
+        "requests",
+        "ticket-prioritization",
+        "zoho-agents",
+        "zoho-desk-assistant",
+        "portal",
+        "support",
+        "customer-support",
+        "customer-service",
+        "customer-ticket"
+      ],
+      "author": {
+        "name": "Zoho Desk",
+        "email": "zohosupport@zohocorp.com",
+        "url": "https://www.zoho.com/desk/"
+      },
+      "homepage": "https://www.zoho.com/desk/",
+      "repository": "https://github.com/zoho/zohodesk-antigravity-plugin",
+      "license": "Proprietary",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/zoho-desk-antigravity/zoho-desk-antigravity.zip?v=0e64a1cbfca8",
+        "sha256": "0e64a1cbfca8ad081b183c5f8b15daa83fe6cae12fedb9c724a3c5887d941dba"
+      }
+    },
+    {
+      "name": "zoho-projects",
+      "displayName": "Zoho Projects",
+      "version": "0.1.0-agy.f500c340",
+      "description": "Connect Zoho Projects to Antigravity to turn tasks and issues into working code. Access project context, investigate bugs, and update work items as you develop.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/zoho-projects/assets/logo.svg?v=ce6e38523f37",
+      "suggestedPrompts": [
+        "Show my open tasks and issues in Zoho Projects.",
+        "Help me implement a Zoho Projects task or fix an issue in this repository.",
+        "Update my task with the changes made and tests performed and log 2 hours today for it."
+      ],
+      "keywords": [
+        "zoho",
+        "zoho-projects",
+        "project-management",
+        "portfolio-management",
+        "tasks",
+        "issues",
+        "timesheets",
+        "time-tracking",
+        "custom-modules"
+      ],
+      "author": {
+        "name": "Zoho Projects",
+        "email": "support@zohoprojects.com",
+        "url": "https://www.zoho.com/projects/"
+      },
+      "homepage": "https://www.zoho.com/projects/",
+      "repository": "https://github.com/zoho/zohoprojects-agentskills",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/zoho-projects/zoho-projects.zip?v=36e2ac540126",
+        "sha256": "36e2ac54012684b1d7e0bfec212701ac4d5502d1fa7f74b55e5d0f2c9e682b87"
+      }
+    },
+    {
+      "name": "zohobooks-antigravity",
+      "displayName": "Zoho Books",
+      "version": "1.0.0-agy.1ea267ed",
+      "description": "Run Zoho Books from Antigravity: invoicing, bills, banking, journals, projects, items, taxes, customization and automation.",
+      "logo": "https://www.gstatic.com/antigravity/plugins-partners/zohobooks-antigravity/assets/logo.svg?v=279047cb2f71",
+      "suggestedPrompts": [
+        "List my overdue Zoho Books invoices and summarize what each customer owes",
+        "Show uncategorized bank transactions and suggest matches",
+        "Create an invoice for customer Acme Corp with 10 hours of consulting at 150 per hour"
+      ],
+      "keywords": [
+        "zoho",
+        "zoho-books",
+        "accounting",
+        "invoices",
+        "bills",
+        "expenses",
+        "banking",
+        "journals",
+        "projects",
+        "bookkeeping",
+        "finance"
+      ],
+      "author": {
+        "name": "Zoho Corporation",
+        "email": "support@zohobooks.com",
+        "url": "https://www.zoho.com/books/"
+      },
+      "homepage": "https://www.zoho.com/books/",
+      "repository": "https://github.com/zoho/zohobooks-antigravity-plugin",
+      "license": "Proprietary",
+      "skills": [
+        "./skills"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins-partners/zohobooks-antigravity/zohobooks-antigravity.zip?v=3344471996e4",
+        "sha256": "3344471996e43a0fbc9de0c73f36e2adf0dde3da0dce41d27b973b2b9592ad43"
+      }
+    }
+  ]
+}

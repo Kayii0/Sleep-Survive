@@ -1,0 +1,20 @@
+Created At: 2026-12-03T22:10:43+01:00
+Completed At: 2026-12-03T22:10:57+01:00
+Command exited with code 0.
+
+Command output:
+
+Name               
+----               
+inetpub            
+installSIO         
+Intel              
+PerfLogs           
+Program Files      
+Program Files (x86)
+TP_BATCH           
+Users              
+Windows            
+xampp              
+
+

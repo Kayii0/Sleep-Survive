@@ -1,0 +1,4 @@
+=== sidecar "swarm/swarm_board" started at 2026-12-03T21:45:59+01:00 ===
+=== sidecar "swarm/swarm_board" runs unsandboxed ===
+[swarm_board] app data dirs: C:\Users\t.bosc\.gemini\antigravity
+[sidecar] listening on 127.0.0.1:64883

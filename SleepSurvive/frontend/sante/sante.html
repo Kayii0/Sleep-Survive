@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santé — La Nuit de l'Info</title>
+  <link rel="stylesheet" href="sante.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">L</div>
+        <div class="brand-text">
+          <h1>La Nuit de l'Info</h1>
+          <p>Suivi santé</p>
+        </div>
+      </div>
+      <a class="circle-btn" href="index.html" aria-label="Retour à l'accueil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11l9-8 9 8M6 10v10h12V10"/>
+        </svg>
+      </a>
+    </header>
+
+
+    <main class="view">
+      <div class="corps">
+        <svg viewBox="0 0 200 400" role="img" aria-label="Silhouette d'un corps humain avec le cœur">
+          <g class="silhouette">
+            <ellipse cx="100" cy="33" rx="18" ry="25"/>
+            <path d="M111 52C111 58 111 62 111 66C112 72 120 74 132 77C143 80 148 88 148 100C150 118 152 136 154 156C158 170 160 188 162 206C166 214 169 224 167 236C166 245 161 246 160 238C158 242 154 238 154 230C150 224 152 214 154 207C150 192 145 174 143 160C138 144 133 128 131 110C130 126 124 142 124 156C125 170 132 180 132 198C133 228 123 264 121 290C125 305 125 320 121 338C118 353 116 362 116 372C118 380 126 385 125 389C123 394 108 394 105 390C103 385 106 378 106 372C106 355 102 335 104 316C106 306 104 298 104 290C103 262 101 232 100 208C99 232 97 262 96 290C96 298 94 306 96 316C98 335 94 355 94 372C94 378 97 385 95 390C92 394 77 394 75 389C74 385 82 380 84 372C84 362 82 353 79 338C75 320 75 305 79 290C77 264 67 228 68 198C68 180 75 170 76 156C76 142 70 126 69 110C67 128 62 144 57 160C55 174 50 192 46 207C48 214 50 224 46 230C46 238 42 242 40 238C39 246 34 245 33 236C31 224 34 214 38 206C40 188 42 170 46 156C48 136 50 118 52 100C52 88 57 80 68 77C80 74 88 72 89 66C89 62 89 58 89 52Z"/>
+          </g>
+          <g transform="translate(108 108) scale(0.65) translate(-110 -132)">
+            <path class="coeur" id="coeur" d="M110 147c-11-8-16-14-16-21a8.500 8.500 0 0 1 16-4 8.500 8.500 0 0 1 16 4c0 7-5 13-16 21z"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="mesures">
+        <div class="mesure">
+          <h2>Rythme cardiaque</h2>
+          <p class="valeur"><span id="rythme">72</span> <small>bpm</small></p>
+        </div>
+        <div class="mesure">
+          <h2>Tension</h2>
+          <p class="valeur"><span id="tension">120/80</span> <small>mmHg</small></p>
+        </div>
+      </div>
+
+      <div class="courbe">
+        <h2>Rythme sur la dernière minute</h2>
+        <svg viewBox="0 0 300 80" aria-hidden="true"><polyline id="trace"/></svg>
+        <p id="bornes"></p>
+      </div>
+
+      <button type="button" class="bouton" id="pause">Mettre en pause</button>
+    </main>
+  </div>
+
+  <script>
+    // Valeurs simulées : elles varient de 1 ou 2 toutes les 2 secondes
+    let rythme = 72, haute = 120, basse = 80;
+    let enPause = false;
+
+    // Ajoute ou retire 1 ou 2, sans sortir de l'intervalle
+    function varier(valeur, min, max) {
+      const pas = (Math.random() < 0.5 ? -1 : 1) * (Math.random() < 0.5 ? 1 : 2);
+      const suite = valeur + pas;
+      return suite < min || suite > max ? valeur - pas : suite;
+    }
+
+    // Courbe : 30 valeurs (une toutes les 2 secondes = 1 minute)
+    const historique = [rythme];
+    while (historique.length < 30) historique.unshift(varier(historique[0], 66, 78));
+
+    function dessiner() {
+      const points = historique.map((v, i) => `${i * 300 / 29},${(80 - v) * 5}`);
+      document.getElementById('trace').setAttribute('points', points.join(' '));
+      document.getElementById('bornes').textContent =
+        `Min ${Math.min(...historique)} · Max ${Math.max(...historique)} bpm`;
+    }
+    dessiner();
+
+    // Le cœur bat au rythme affiché (mis à jour entre deux battements)
+    const coeur = document.getElementById('coeur');
+    coeur.style.animationDuration = `${60 / rythme}s`;
+    coeur.addEventListener('animationiteration', () => {
+      coeur.style.animationDuration = `${60 / rythme}s`;
+    });
+
+    setInterval(() => {
+      if (enPause) return;
+      rythme = varier(rythme, 66, 78);
+      haute = varier(haute, 115, 125);
+      basse = varier(basse, 76, 84);
+      document.getElementById('rythme').textContent = rythme;
+      document.getElementById('tension').textContent = `${haute}/${basse}`;
+      historique.push(rythme);
+      historique.shift();
+      dessiner();
+    }, 2000);
+
+    const bouton = document.getElementById('pause');
+    bouton.addEventListener('click', () => {
+      enPause = !enPause;
+      bouton.textContent = enPause ? 'Reprendre' : 'Mettre en pause';
+      document.body.classList.toggle('en-pause', enPause);
+    });
+  </script>
+</body>
+</html>
