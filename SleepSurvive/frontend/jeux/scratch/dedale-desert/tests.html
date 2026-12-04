@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tests automatisés — Dédale emagresal of ze night</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/engine.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="tests/engine.test.js" defer></script>
+  <style>
+    .test-liste {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .test-liste li {
+      padding: 0.85rem 1rem;
+      border: 2px solid var(--encre);
+      font-family: var(--mono);
+      font-size: 0.9rem;
+    }
+    .test-liste li.fail {
+      background: var(--encre);
+      color: var(--fond);
+    }
+    .bilan-tests {
+      padding: 1rem 1.25rem;
+      border: 2px solid var(--encre);
+      background: var(--encre);
+      color: var(--fond);
+      font: 700 1.25rem var(--mono);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header class="entete">
+      <p class="marque">La Nuit de l’Info <span>2026</span></p>
+      <div class="entete-droite">
+        <a class="btn-retour" href="index.html">Retour au jeu</a>
+      </div>
+    </header>
+
+    <h1 class="titre">Suite de tests</h1>
+
+    <main>
+      <p id="test-summary" class="bilan-tests" role="status">Exécution des tests…</p>
+      <ul id="test-list" class="test-liste" style="margin-top: var(--ecart);"></ul>
+    </main>
+
+    <footer class="pied">
+      <span>Dédale emagresal of ze night — Vérification moteur, portes, O₂, BPM, bots &amp; classements</span>
+    </footer>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,798 @@
+/* Dédale emagresal of ze night — Sleep & Survive × Laser Game Evolution
+   Style strict hérité de frontend/style.css : sable (#d9c29a) et noir (#000000) */
+
+:root {
+  --fond: #d9c29a;
+  --encre: #000000;
+  --encre-douce: rgba(0, 0, 0, 0.1);
+  --police: "Hanken Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ecart: clamp(0.625rem, 2vw, 1.25rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--police);
+  line-height: 1.45;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+}
+
+.evitement {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  padding: 0.75rem 1rem;
+  background: var(--encre);
+  color: var(--fond);
+  font-family: var(--mono);
+  z-index: 100;
+}
+
+.evitement:focus {
+  top: 1rem;
+}
+
+.invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Structure principale ---------- */
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ecart);
+  width: 100%;
+  max-width: 1120px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 32px);
+}
+
+/* ---------- En-tête ---------- */
+.entete {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--ecart);
+  border-bottom: 2px solid var(--encre);
+  padding-bottom: var(--ecart);
+}
+
+.entete-gauche {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.marque {
+  font: 700 clamp(0.75rem, 2.5vw, 1.05rem) var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--encre);
+}
+
+.marque-badge {
+  display: inline-block;
+  border: 2px solid var(--encre);
+  padding: 0.2em 0.6em;
+  font: 700 0.75rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.entete-droite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.date {
+  background: var(--encre);
+  color: var(--fond);
+  font: 500 clamp(0.8rem, 2.5vw, 1rem) var(--mono);
+  padding: 0.5em 1.1em;
+}
+
+.btn-retour,
+.btn-icone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.45em 0.9em;
+  background: var(--fond);
+  border: 2px solid var(--encre);
+  color: var(--encre);
+  text-decoration: none;
+  font: 500 0.85rem var(--mono);
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-retour:hover,
+.btn-icone:hover,
+.btn-icone[aria-pressed="true"] {
+  background: var(--encre);
+  color: var(--fond);
+}
+
+/* ---------- Titre & sous-titre ---------- */
+.hero-titre {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 24px;
+}
+
+.titre {
+  font-size: clamp(2rem, min(9vw, 7vh), 3.75rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.expedition-tag {
+  font: 500 0.875rem var(--mono);
+  border: 2px solid var(--encre);
+  padding: 0.45em 0.9em;
+  background: var(--fond);
+}
+
+/* ---------- Barre d'onglets / navigation ---------- */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.tab-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem 1rem;
+  background: var(--fond);
+  border: 2px solid var(--encre);
+  font: 500 0.9rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: box-shadow 0.15s, background 0.15s, color 0.15s;
+}
+
+.tab-btn:hover {
+  box-shadow: inset 0 0 0 3px var(--encre);
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--encre);
+  color: var(--fond);
+}
+
+.tab-num {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+/* ---------- Panneau de configuration / lancement ---------- */
+.config-barre {
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr auto;
+  gap: var(--ecart);
+  align-items: end;
+  padding: 1rem;
+  border: 2px solid var(--encre);
+  background: var(--fond);
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.champ label {
+  font: 700 0.75rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.champ input,
+.champ select {
+  min-height: 2.75rem;
+  padding: 0 12px;
+  background: var(--fond);
+  border: 2px solid var(--encre);
+  font: 500 0.95rem var(--mono);
+}
+
+.champ input::placeholder {
+  color: var(--encre);
+  opacity: 0.6;
+}
+
+.modes-groupe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mode-btn {
+  flex: 1 1 110px;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--fond);
+  border: 2px solid var(--encre);
+  font: 500 0.8rem var(--mono);
+  text-align: left;
+  transition: box-shadow 0.15s;
+}
+
+.mode-btn:hover {
+  box-shadow: inset 0 0 0 2px var(--encre);
+}
+
+.mode-btn[aria-pressed="true"] {
+  background: var(--encre);
+  color: var(--fond);
+}
+
+.mode-btn small {
+  display: block;
+  font-size: 0.68rem;
+  opacity: 0.8;
+}
+
+.actions-principales {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-action {
+  min-height: 2.75rem;
+  padding: 0.6rem 1.3rem;
+  background: var(--encre);
+  color: var(--fond);
+  border: 2px solid var(--encre);
+  font: 700 0.9rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+
+.btn-action:hover {
+  background: var(--fond);
+  color: var(--encre);
+}
+
+.btn-action:active {
+  transform: scale(0.98);
+}
+
+.btn-secondaire {
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--fond);
+  color: var(--encre);
+  border: 2px solid var(--encre);
+  font: 500 0.85rem var(--mono);
+}
+
+.btn-secondaire:hover {
+  box-shadow: inset 0 0 0 3px var(--encre);
+}
+
+/* ---------- Zone de jeu 2D + Télémétrie ---------- */
+.zone-jeu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--ecart);
+  align-items: start;
+}
+
+.arene-bloc {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.arene-entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--encre);
+  background: var(--encre);
+  color: var(--fond);
+  font: 500 0.85rem var(--mono);
+}
+
+.arene-cadre {
+  position: relative;
+  border: 2px solid var(--encre);
+  background: var(--fond);
+  overflow: hidden;
+}
+
+#game-canvas,
+#spectator-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 15;
+  background: var(--fond);
+  cursor: crosshair;
+}
+
+.arene-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 1.5rem;
+  background: rgba(217, 194, 154, 0.92);
+  text-align: center;
+}
+
+.arene-overlay[hidden] {
+  display: none;
+}
+
+.overlay-carte {
+  max-width: 440px;
+  width: 100%;
+  padding: 1.5rem;
+  border: 2px solid var(--encre);
+  background: var(--fond);
+}
+
+.overlay-carte h2 {
+  font-size: 1.75rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.overlay-carte p {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.overlay-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.overlay-stat {
+  border: 2px solid var(--encre);
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.overlay-stat strong {
+  display: block;
+  font-size: 1.15rem;
+}
+
+/* Contrôles tactiles / aide clavier */
+.controles-aide {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--encre);
+  font: 400 0.78rem var(--mono);
+}
+
+/* Contrôles mobiles : Joystick virtuel & Bouton Tirer */
+.mobile-controls {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 2px solid var(--encre);
+  background: var(--fond);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mobile-controls.force-visible {
+  display: flex;
+}
+
+.joystick-bloc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.joystick-base {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border: 2px solid var(--encre);
+  border-radius: 50%;
+  background: var(--fond);
+  touch-action: none;
+  display: grid;
+  place-items: center;
+}
+
+.joystick-cross {
+  position: relative;
+  width: 72%;
+  height: 72%;
+  pointer-events: none;
+}
+
+.joystick-cross::before,
+.joystick-cross::after {
+  content: "";
+  position: absolute;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.joystick-cross::before {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  transform: translateX(-50%);
+}
+
+.joystick-cross::after {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  transform: translateY(-50%);
+}
+
+.joystick-knob {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--encre);
+  border: 2px solid var(--fond);
+  box-shadow: 0 0 0 2px var(--encre);
+  pointer-events: none;
+  transform: translate(0px, 0px);
+}
+
+.joystick-label {
+  font: 700 0.72rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.mobile-fire-btn {
+  min-width: 116px;
+  min-height: 92px;
+  padding: 12px 18px;
+  background: var(--encre);
+  color: var(--fond);
+  border: 2px solid var(--encre);
+  font: 700 1.05rem var(--mono);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  touch-action: none;
+  transition: transform 0.08s, background 0.1s, color 0.1s;
+}
+
+.mobile-fire-btn small {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  opacity: 0.85;
+}
+
+.mobile-fire-btn:active,
+.mobile-fire-btn.actif {
+  background: var(--fond);
+  color: var(--encre);
+  transform: scale(0.96);
+}
+
+/* ---------- Colonne Télémétrie (O2, BPM, Clics, Séquences) ---------- */
+.telemetrie {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tuile-stat {
+  border: 2px solid var(--encre);
+  padding: 14px;
+  background: var(--fond);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tuile-stat.inverse {
+  background: var(--encre);
+  color: var(--fond);
+}
+
+.stat-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 700 0.75rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stat-grand {
+  font: 500 2rem var(--mono);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-grand small {
+  font-size: 0.85rem;
+}
+
+.jauge {
+  width: 100%;
+  height: 14px;
+  border: 2px solid currentColor;
+  background: transparent;
+  overflow: hidden;
+}
+
+.jauge-remplissage {
+  height: 100%;
+  background: currentColor;
+  transition: width 0.2s linear;
+}
+
+.ecg-svg {
+  width: 100%;
+  height: 54px;
+  display: block;
+}
+
+.ecg-svg polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.grille-mini {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.mini-box {
+  border: 2px solid var(--encre);
+  padding: 10px;
+}
+
+.mini-box span {
+  display: block;
+  font: 400 0.7rem var(--mono);
+  text-transform: uppercase;
+}
+
+.mini-box strong {
+  font: 700 1.25rem var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.effets-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 28px;
+}
+
+.effet-badge {
+  padding: 3px 8px;
+  background: var(--encre);
+  color: var(--fond);
+  font: 500 0.72rem var(--mono);
+}
+
+.sequence-piste {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 1rem var(--mono);
+}
+
+.sequence-slot {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--encre);
+  font-size: 1.1rem;
+}
+
+.plan-canvas {
+  width: 100%;
+  aspect-ratio: 21 / 15;
+  border: 2px solid var(--encre);
+  display: block;
+}
+
+.journal {
+  max-height: 150px;
+  overflow-y: auto;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: 400 0.76rem var(--mono);
+}
+
+.journal li {
+  border-left: 3px solid var(--encre);
+  padding-left: 8px;
+}
+
+/* ---------- Classements & Guide & Visiteur ---------- */
+.panneau[hidden] {
+  display: none;
+}
+
+.classement-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: var(--ecart);
+}
+
+.tableau-cadre {
+  border: 2px solid var(--encre);
+  overflow-x: auto;
+}
+
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 0.88rem var(--mono);
+}
+
+.tableau th,
+.tableau td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1.5px solid var(--encre);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tableau thead th {
+  background: var(--encre);
+  color: var(--fond);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.tableau tbody tr:nth-child(even) {
+  background: var(--encre-douce);
+}
+
+.grille-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--ecart);
+}
+
+.carte-guide {
+  border: 2px solid var(--encre);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.carte-guide h3 {
+  font: 700 1rem var(--mono);
+  text-transform: uppercase;
+}
+
+.carte-guide ul {
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+}
+
+.visiteur-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--ecart);
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  margin-top: auto;
+  padding-top: var(--ecart);
+  border-top: 2px solid var(--encre);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.pied a {
+  color: var(--encre);
+  font-family: var(--mono);
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 920px) {
+  .config-barre {
+    grid-template-columns: 1fr;
+  }
+  .zone-jeu,
+  .visiteur-grille {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  .mobile-controls {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .entete {
+    grid-template-columns: 1fr;
+  }
+}

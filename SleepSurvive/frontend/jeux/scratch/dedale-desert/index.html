@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dédale &amp; Survive × Laser Game Evolution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/audio.js" defer></script>
+  <script src="js/engine.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/renderer.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <div class="app">
+    <header class="entete">
+      <div class="entete-gauche">
+        <p class="marque">La Nuit de l’Info <span>2026</span></p>
+        <span class="marque-badge">Laser Game Evolution · Expédition 125 Jours</span>
+      </div>
+      <div class="entete-droite">
+        <button id="btn-audio" class="btn-icone" type="button" aria-pressed="true" title="Activer ou couper le son (M)">
+          Son : ON
+        </button>
+        <a id="link-tests" class="btn-retour" href="tests.html">Tests</a>
+        <a id="link-home" class="btn-retour" href="../index.html">Accueil</a>
+        <time class="date" aria-label="Date du jour"></time>
+      </div>
+    </header>
+
+    <div class="hero-titre">
+      <h1 class="titre">Dédale</h1>
+      <p class="expedition-tag" id="expedition-status">Expédition Désert · 0 / 125 jours · O₂ 100 %</p>
+    </div>
+
+    <nav class="tabs" aria-label="Vues du jeu">
+      <button class="tab-btn" type="button" data-tab="jeu" aria-selected="true">
+        <span>01 · Arène 2D</span>
+        <span class="tab-num">JEU</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="classement" aria-selected="false">
+        <span>02 · Classements</span>
+        <span class="tab-num">TOP</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="visiteur" aria-selected="false">
+        <span>03 · Vue Visiteur</span>
+        <span class="tab-num">LIVE</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="regles" aria-selected="false">
+        <span>04 · Portes &amp; Défi</span>
+        <span class="tab-num">INFO</span>
+      </button>
+    </nav>
+
+    <main id="contenu" tabindex="-1">
+      <!-- ==================== ONGLET 01 : ARENE 2D ==================== -->
+      <section class="panneau" data-panel="jeu">
+        <div class="config-barre">
+          <div class="champ">
+            <label for="input-pseudo">Pseudo d’expédition</label>
+            <input id="input-pseudo" type="text" maxlength="20" value="Nomade-01" placeholder="Votre pseudo">
+          </div>
+
+          <div class="champ">
+            <label>Mode de jeu</label>
+            <div class="modes-groupe" role="group" aria-label="Modes de jeu">
+              <button class="mode-btn" type="button" data-mode="solo" aria-pressed="true">
+                Solo 125J <small>Bots + Chrono</small>
+              </button>
+              <button class="mode-btn" type="button" data-mode="duo" aria-pressed="false">
+                Duo Local <small>2 joueurs / clavier</small>
+              </button>
+              <button class="mode-btn" type="button" data-mode="chaos" aria-pressed="false">
+                Chaos Désert <small>Portes rapides + Bots+</small>
+              </button>
+              <button class="mode-btn" type="button" data-mode="online" aria-pressed="false">
+                En ligne <small>Socket.IO / Multi-onglet</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="actions-principales">
+            <button id="btn-start" class="btn-action" type="button">Lancer l’expédition</button>
+            <button id="btn-pause" class="btn-secondaire" type="button" disabled>Pause</button>
+          </div>
+        </div>
+
+        <div class="zone-jeu" style="margin-top: var(--ecart);">
+          <div class="arene-bloc">
+            <div class="arene-entete">
+              <span id="hud-score">SCORE : 0</span>
+              <span id="hud-timer">CHRONO : 120.0 s</span>
+              <span id="hud-day">JOUR : 1 / 125</span>
+              <span id="hud-mode-label">SOLO</span>
+            </div>
+
+            <div class="arene-cadre">
+              <canvas id="game-canvas" width="840" height="600" aria-label="Labyrinthe 2D de Dédale emagresal of ze night"></canvas>
+
+              <div id="game-overlay" class="arene-overlay">
+                <div class="overlay-carte">
+                  <h2 id="overlay-title">Prêt pour le Dédale ?</h2>
+                  <p id="overlay-desc">
+                    Survivez à l’expédition des 125 jours dans le désert Laser Game Evolution.
+                    Détruisez les murs fissurés, franchissez les portes mutantes, surveillez votre O₂ et votre rythme cardiaque !
+                  </p>
+                  <div id="overlay-stats" class="overlay-stats" hidden></div>
+                  <button id="btn-overlay-play" class="btn-action" type="button">Entrer dans le labyrinthe</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="controles-aide">
+              <span><strong>J1 :</strong> ZQSD / WASD + Clic / Espace (Laser) · <strong>J2 (Duo) :</strong> Flèches + Entrée</span>
+              <button id="btn-toggle-mobile" class="btn-secondaire" type="button" aria-pressed="false" style="min-height: 2rem; padding: 0.25rem 0.7rem; font-size: 0.76rem;">
+                Joystick tactile
+              </button>
+            </div>
+
+            <div id="mobile-controls" class="mobile-controls" aria-label="Contrôles mobiles joystick et tir">
+              <div class="joystick-bloc">
+                <div id="mobile-joystick" class="joystick-base" role="application" aria-label="Joystick de déplacement">
+                  <div class="joystick-cross" aria-hidden="true"></div>
+                  <div id="mobile-joystick-knob" class="joystick-knob" aria-hidden="true"></div>
+                </div>
+                <span class="joystick-label">Déplacer</span>
+              </div>
+              <button id="mobile-fire-btn" class="mobile-fire-btn" type="button" aria-label="Tirer au laser">
+                <span>⚡ TIRER</span>
+                <small>LASER</small>
+              </button>
+            </div>
+          </div>
+
+          <aside class="telemetrie" aria-label="Statistiques vitales et tactiques">
+            <div class="tuile-stat inverse">
+              <div class="stat-tete">
+                <span>O₂ Expédition</span>
+                <span id="o2-state">NOMINAL</span>
+              </div>
+              <div class="stat-grand"><span id="stat-o2">100</span> <small>%</small></div>
+              <div class="jauge" aria-hidden="true">
+                <div id="o2-bar" class="jauge-remplissage" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div class="tuile-stat">
+              <div class="stat-tete">
+                <span>Rythme cardiaque</span>
+                <span id="bpm-bounds">Min 72 · Max 72</span>
+              </div>
+              <div class="stat-grand"><span id="stat-bpm">72</span> <small>bpm</small></div>
+              <svg class="ecg-svg" viewBox="0 0 260 54" aria-hidden="true">
+                <polyline id="bpm-trace" points="0,27 260,27" />
+              </svg>
+            </div>
+
+            <div class="grille-mini">
+              <div class="mini-box">
+                <span>Clics / Tirs</span>
+                <strong id="stat-clicks">0</strong>
+              </div>
+              <div class="mini-box">
+                <span>Portes</span>
+                <strong id="stat-doors">0</strong>
+              </div>
+              <div class="mini-box">
+                <span>Murs cassés</span>
+                <strong id="stat-walls">0</strong>
+              </div>
+              <div class="mini-box">
+                <span>Bots touchés</span>
+                <strong id="stat-bots">0</strong>
+              </div>
+            </div>
+
+            <div class="tuile-stat">
+              <div class="stat-tete">
+                <span>Effets &amp; Accessoires</span>
+                <span id="stat-accuracy">Précision 0 %</span>
+              </div>
+              <div id="active-effects" class="effets-liste">
+                <span class="effet-badge">Laser Standard</span>
+              </div>
+            </div>
+
+            <div class="tuile-stat">
+              <div class="stat-tete">
+                <span>Séquence de portes</span>
+                <span>Combo ×3</span>
+              </div>
+              <div id="door-sequence" class="sequence-piste">
+                <span class="sequence-slot">—</span>
+                <span class="sequence-slot">—</span>
+                <span class="sequence-slot">—</span>
+              </div>
+            </div>
+
+            <div class="tuile-stat">
+              <div class="stat-tete">
+                <span>Plan 2D du Dédale</span>
+                <span id="plan-status">Radar actif</span>
+              </div>
+              <canvas id="plan-canvas" class="plan-canvas" width="210" height="150" aria-label="Mini-plan du labyrinthe"></canvas>
+            </div>
+
+            <div class="tuile-stat">
+              <div class="stat-tete">
+                <span>Journal des événements</span>
+                <span>Temps réel</span>
+              </div>
+              <ul id="event-log" class="journal" aria-live="polite">
+                <li>Prêt à pénétrer dans le dédale du désert.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== ONGLET 02 : CLASSEMENTS ==================== -->
+      <section class="panneau" data-panel="classement" hidden>
+        <div class="classement-filtres" role="group" aria-label="Critères de classement">
+          <button class="mode-btn" type="button" data-sort="score" aria-pressed="true">Score max</button>
+          <button class="mode-btn" type="button" data-sort="doors" aria-pressed="false">Portes franchies</button>
+          <button class="mode-btn" type="button" data-sort="clicks" aria-pressed="false">Nombre de clics</button>
+          <button class="mode-btn" type="button" data-sort="time" aria-pressed="false">Meilleur temps (Sortie)</button>
+          <button class="mode-btn" type="button" data-sort="o2" aria-pressed="false">Survie O₂ &amp; BPM</button>
+          <button id="btn-reset-scores" class="btn-secondaire" type="button">Réinitialiser</button>
+        </div>
+
+        <div class="tableau-cadre">
+          <table class="tableau">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Pseudo</th>
+                <th>Mode</th>
+                <th>Score</th>
+                <th>Portes</th>
+                <th>Clics</th>
+                <th>Jours / 125</th>
+                <th>O₂ / BPM</th>
+                <th>Temps</th>
+                <th>Issue</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== ONGLET 03 : VUE VISITEUR ==================== -->
+      <section class="panneau" data-panel="visiteur" hidden>
+        <div class="config-barre" style="margin-bottom: var(--ecart);">
+          <div class="champ">
+            <label for="input-room">Code de session / Salle visiteur</label>
+            <input id="input-room" type="text" value="DESERT-125" placeholder="DESERT-125">
+          </div>
+          <div class="champ">
+            <label>Flux temps réel</label>
+            <p id="spectator-status" style="font: 500 0.9rem var(--mono); padding: 0.5rem 0;">
+              En attente d’une partie active (BroadcastChannel / Socket.IO)…
+            </p>
+          </div>
+          <div class="actions-principales">
+            <button id="btn-copy-spectate" class="btn-action" type="button">Copier lien visiteur</button>
+          </div>
+        </div>
+
+        <div class="visiteur-grille">
+          <div class="arene-cadre">
+            <canvas id="spectator-canvas" width="840" height="600" aria-label="Vue visiteur en direct"></canvas>
+          </div>
+
+          <aside class="telemetrie">
+            <div class="tuile-stat inverse">
+              <div class="stat-tete">
+                <span>Joueur suivi</span>
+                <span id="spec-mode">—</span>
+              </div>
+              <div class="stat-grand" id="spec-pseudo">En attente</div>
+              <p id="spec-score" style="font: 500 1rem var(--mono);">Score : 0 · Jour 0/125</p>
+            </div>
+            <div class="grille-mini">
+              <div class="mini-box"><span>O₂</span><strong id="spec-o2">— %</strong></div>
+              <div class="mini-box"><span>Rythme</span><strong id="spec-bpm">— bpm</strong></div>
+              <div class="mini-box"><span>Clics</span><strong id="spec-clicks">0</strong></div>
+              <div class="mini-box"><span>Portes</span><strong id="spec-doors">0</strong></div>
+            </div>
+            <div class="tuile-stat">
+              <div class="stat-tete"><span>Derniers événements</span><span>Direct</span></div>
+              <ul id="spec-log" class="journal">
+                <li>Ouvrez l’onglet Jeu ou une autre fenêtre pour suivre la progression en direct.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== ONGLET 04 : REGLES & DEFI ==================== -->
+      <section class="panneau" data-panel="regles" hidden>
+        <div class="grille-guide">
+          <article class="carte-guide">
+            <h3>Défi Laser Game Evolution</h3>
+            <p><strong>Dédale emagresal of ze night</strong> — Thème Gamification, apporté par le hub <em>Lycée Louise Michel - BTS SIO</em>.</p>
+            <ul>
+              <li>Trouvez la sortie du labyrinthe 2D avant l’épuisement du chrono ou de l’O₂.</li>
+              <li>Tirez sur les <strong>murs fissurés</strong> pour ouvrir des raccourcis (+40 pts).</li>
+              <li>Évitez de tirer sur les <strong>murs pleins</strong> (-20 pts et -1,5 s).</li>
+            </ul>
+          </article>
+
+          <article class="carte-guide">
+            <h3>Portes dynamiques &amp; Séquences</h3>
+            <ul>
+              <li>Les portes changent d’effet au fil du temps : bonus, malus, <strong>commandes inversées</strong>, <strong>points inversés</strong>, perte momentanée de commandes, <strong>téléportation</strong>, sons surprenants, tirs spéciaux (Triple, Perforant, Ricochet).</li>
+              <li>Certaines portes affichent <strong>?</strong> et cachent totalement leur nature.</li>
+              <li>Certaines déclenchent un <strong>double effet décalé</strong> dans le temps.</li>
+              <li>Enchaînez <strong>☉ → ☽ → ⏳</strong> (Éclipse 125J) ou <strong>⚡ → ◈ → ☉</strong> (Hyper Laser) ou 3 symboles identiques !</li>
+            </ul>
+          </article>
+
+          <article class="carte-guide">
+            <h3>Expédition Désert 125 Jours</h3>
+            <ul>
+              <li><strong>O₂ :</strong> diminue continuellement dans le désert ; rechargez-vous via les capsules O₂ et les portes Oasis.</li>
+              <li><strong>Rythme cardiaque (BPM) :</strong> réagit aux tirs, aux bots, aux pièges et aux portes mystères avec courbe ECG en direct.</li>
+              <li><strong>Clics &amp; Précision :</strong> chaque clic est mesuré pour le classement multi-critères.</li>
+            </ul>
+          </article>
+
+          <article class="carte-guide">
+            <h3>Multijoueur &amp; Vue Visiteur</h3>
+            <ul>
+              <li><strong>Duo Local :</strong> deux joueurs sur le même clavier (J1 ZQSD+Espace / J2 Flèches+Entrée).</li>
+              <li><strong>En ligne :</strong> support natif Socket.IO (via le serveur inclus dans <code>server/server.js</code>) + synchronisation instantanée entre onglets via <code>BroadcastChannel</code>.</li>
+              <li><a href="https://lasergame-evolution.com/les-centres/" target="_blank" rel="noopener noreferrer">Nos centres partenaires Laser Game Evolution</a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pied">
+      <span>Organisé par <span class="marque">La Nuit de l’Info <span>2026</span></span> · Sleep &amp; Survive × Laser Game Evolution</span>
+      <span><a href="tests.html">Suite de tests automatisés</a></span>
+    </footer>
+  </div>
+</body>
+
+</html>
