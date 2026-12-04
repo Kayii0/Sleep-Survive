@@ -1,12 +1,12 @@
 :root {
-  --bg: #d5b988;
+  --bg: #d9c29a;
   --ink: #000000;
   --surface-soft: rgba(0, 0, 0, 0.06);
   --surface-card: rgba(0, 0, 0, 0.04);
   --border-subtle: rgba(0, 0, 0, 0.16);
   --border-strong: rgba(0, 0, 0, 0.85);
   --ink-muted: rgba(0, 0, 0, 0.68);
-  --bg-muted: rgba(213, 185, 136, 0.78);
+  --bg-muted: rgba(217, 194, 154, 0.78);
 }
 
 *,
@@ -244,7 +244,7 @@ body {
   height: 82px;
   border-radius: 50%;
   border: 2px solid var(--bg);
-  background-color: rgba(213, 185, 136, 0.14);
+  background-color: rgba(217, 194, 154, 0.14);
   color: var(--bg);
   display: grid;
   place-items: center;
@@ -768,3 +768,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 #form-error { border: 1px solid currentColor; padding: 10px; font-weight: 600; }
 button:disabled { opacity: .5; cursor: wait; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* La carte entière ouvre la note, à la souris comme au clavier. */
+.note-item { position: relative; padding: 0; }
+.note-open { display: block; width: 100%; padding: 14px; border: 0; border-radius: 16px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+.note-open:hover { background: var(--surface-soft); }
+.note-open:focus-visible { outline-offset: -4px; }
+.note-title { display: block; padding-right: 42px; font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; }
+.note-item > .star-btn { position: absolute; right: 8px; top: 8px; }
+.note-open-label { display: block; margin-top: 12px; font-size: .875rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
