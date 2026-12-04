@@ -1,106 +1,43 @@
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { DatabaseSync } from "node:sqlite";
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { DatabaseSync } from 'node:sqlite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const DB_PATH = path.join(__dirname, "stock.db");
+export const DB_PATH = path.join(__dirname, 'sleep-survive.db');
 const db = new DatabaseSync(DB_PATH);
 
 db.exec(`
-  CREATE TABLE IF NOT EXISTS stocks (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+  CREATE TABLE IF NOT EXISTS stock (
+    id TEXT PRIMARY KEY NOT NULL,
     name TEXT NOT NULL,
-    description TEXT NOT NULL DEFAULT '',
-    category TEXT NOT NULL DEFAULT 'Plats',
-    price INTEGER NOT NULL DEFAULT 0,
-    quantity INTEGER NOT NULL DEFAULT 0,
-    image_key TEXT NOT NULL DEFAULT 'plate',
-    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    quantite INTEGER NOT NULL DEFAULT 0
+      CHECK (quantite >= 0),
+    duration REAL NOT NULL DEFAULT 1
+      CHECK (duration > 0),
+    total_duration REAL GENERATED ALWAYS AS
+      (quantite * duration) STORED,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
 `);
 
 const INITIAL_ITEMS = [
-  {
-    name: "Pizza de la nuit",
-    description: "Salami, poivrons, mozzarella",
-    category: "Plats",
-    price: 350,
-    quantity: 12,
-    image_key: "pizza"
-  },
-  {
-    name: "Burger de minuit",
-    description: "Bœuf, cheddar, oignons caramélisés",
-    category: "Plats",
-    price: 300,
-    quantity: 8,
-    image_key: "burger"
-  },
-  {
-    name: "Shawarma poulet",
-    description: "Poulet mariné, crudités, sauce blanche",
-    category: "Plats",
-    price: 200,
-    quantity: 15,
-    image_key: "shawarma"
-  },
-  {
-    name: "Frites maison",
-    description: "Croustillantes, sel de mer",
-    category: "Plats",
-    price: 100,
-    quantity: 24,
-    image_key: "fries"
-  },
-  {
-    name: "Salade fraîcheur",
-    description: "Tofu, tomates cerises, crudités",
-    category: "Plats",
-    price: 180,
-    quantity: 6,
-    image_key: "salad"
-  },
-  {
-    name: "Bissap glacé",
-    description: "Fleurs d'hibiscus, menthe fraîche",
-    category: "Boissons",
-    price: 80,
-    quantity: 18,
-    image_key: "drink"
-  },
-  {
-    name: "Café de la nuit",
-    description: "Expresso double, torréfaction intense",
-    category: "Boissons",
-    price: 90,
-    quantity: 3,
-    image_key: "coffee"
-  },
-  {
-    name: "Fondant chocolat",
-    description: "Cœur coulant noir 70%, vanille",
-    category: "Desserts",
-    price: 150,
-    quantity: 5,
-    image_key: "dessert"
-  }
+  { name: 'Pizza de la nuit', quantite: 12, duration: 1.5 },
+  { name: 'Burger de minuit', quantite: 8, duration: 1 },
+  { name: 'Shawarma poulet', quantite: 15, duration: 1 },
+  { name: 'Frites maison', quantite: 24, duration: 0.5 },
+  { name: 'Salade fraîcheur', quantite: 6, duration: 1 },
+  { name: 'Café de la nuit', quantite: 3, duration: 2 }
 ];
 
-const countRow = db.prepare("SELECT COUNT(*) AS count FROM stocks").get();
+const countRow = db.prepare('SELECT COUNT(*) AS count FROM stock').get();
 if (countRow.count === 0) {
   const insertStmt = db.prepare(`
-    INSERT INTO stocks (name, description, category, price, quantity, image_key)
-    VALUES (?, ?, ?, ?, ?, ?)
+    INSERT INTO stock (id, name, quantite, duration)
+    VALUES (?, ?, ?, ?)
   `);
   for (const item of INITIAL_ITEMS) {
-    insertStmt.run(
-      item.name,
-      item.description,
-      item.category,
-      item.price,
-      item.quantity,
-      item.image_key
-    );
+    insertStmt.run(crypto.randomUUID(), item.name, item.quantite, item.duration);
   }
 }
 
@@ -109,33 +46,21 @@ function getSummary() {
     .prepare(`
       SELECT
         COUNT(*) AS totalProducts,
-        COALESCE(SUM(quantity), 0) AS totalUnits,
-        COALESCE(SUM(quantity * price), 0) AS totalValue,
-        COALESCE(SUM(CASE WHEN quantity <= 3 THEN 1 ELSE 0 END), 0) AS lowStockCount
-      FROM stocks
+        COALESCE(SUM(quantite), 0) AS totalUnits,
+        COALESCE(SUM(total_duration), 0) AS totalDuration,
+        COALESCE(SUM(CASE WHEN quantite <= 3 THEN 1 ELSE 0 END), 0) AS lowStockCount
+      FROM stock
     `)
     .get();
 }
 
-export function listStocks({ category, search } = {}) {
-  const conditions = [];
-  const params = [];
-
-  if (category && category !== "Tout") {
-    conditions.push("category = ?");
-    params.push(category);
-  }
-
-  if (search && search.trim() !== "") {
-    conditions.push("(LOWER(name) LIKE ? OR LOWER(description) LIKE ?)");
-    const term = `%${search.trim().toLowerCase()}%`;
-    params.push(term, term);
-  }
-
-  const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
-  const items = db
-    .prepare(`SELECT * FROM stocks ${whereClause} ORDER BY id ASC`)
-    .all(...params);
+export function listStocks({ search } = {}) {
+  const q = String(search || '').trim().toLowerCase();
+  const items = q
+    ? db
+        .prepare('SELECT * FROM stock WHERE LOWER(name) LIKE ? ORDER BY created_at DESC, name ASC')
+        .all(`%${q}%`)
+    : db.prepare('SELECT * FROM stock ORDER BY created_at DESC, name ASC').all();
 
   return {
     items,
@@ -144,67 +69,63 @@ export function listStocks({ category, search } = {}) {
 }
 
 export function getStockById(id) {
-  return db.prepare("SELECT * FROM stocks WHERE id = ?").get(id);
+  return db.prepare('SELECT * FROM stock WHERE id = ?').get(String(id));
 }
 
-export function createStock({ name, description = "", category = "Plats", price = 0, quantity = 0, image_key = "plate" }) {
-  const cleanName = String(name || "").trim();
+export function createStock({ id, name, quantite = 0, duration = 1 }) {
+  const cleanName = String(name || '').trim();
   if (!cleanName) {
-    throw new Error("Le nom du produit est requis.");
+    throw new Error('Le nom du produit est requis.');
   }
 
-  const cleanQty = Math.max(0, Math.floor(Number(quantity) || 0));
-  const cleanPrice = Math.max(0, Math.floor(Number(price) || 0));
-  const cleanCategory = String(category || "Plats").trim() || "Plats";
+  const cleanId = String(id || crypto.randomUUID()).trim();
+  const cleanQty = Math.max(0, Math.floor(Number(quantite) || 0));
+  const cleanDuration = Number(duration) > 0 ? Number(duration) : 1;
 
-  const info = db
-    .prepare(`
-      INSERT INTO stocks (name, description, category, price, quantity, image_key, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
-    `)
-    .run(cleanName, String(description || "").trim(), cleanCategory, cleanPrice, cleanQty, String(image_key || "plate"));
+  db.prepare(`
+    INSERT INTO stock (id, name, quantite, duration)
+    VALUES (?, ?, ?, ?)
+  `).run(cleanId, cleanName, cleanQty, cleanDuration);
 
   return {
-    item: getStockById(Number(info.lastInsertRowid)),
+    item: getStockById(cleanId),
     summary: getSummary()
   };
 }
 
-export function updateStock(id, { quantity, delta, name, description, category, price }) {
-  const existing = getStockById(id);
+export function updateStock(id, { quantite, delta, name, duration }) {
+  const cleanId = String(id || '').trim();
+  const existing = getStockById(cleanId);
   if (!existing) {
     return null;
   }
 
-  let nextQuantity = existing.quantity;
-  if (typeof delta === "number" && Number.isFinite(delta)) {
-    nextQuantity = Math.max(0, existing.quantity + Math.trunc(delta));
-  } else if (quantity !== undefined && quantity !== null && Number.isFinite(Number(quantity))) {
-    nextQuantity = Math.max(0, Math.floor(Number(quantity)));
+  let nextQty = existing.quantite;
+  if (typeof delta === 'number' && Number.isFinite(delta)) {
+    nextQty = Math.max(0, existing.quantite + Math.trunc(delta));
+  } else if (quantite !== undefined && quantite !== null && Number.isFinite(Number(quantite))) {
+    nextQty = Math.max(0, Math.floor(Number(quantite)));
   }
 
   const nextName = name !== undefined ? String(name).trim() || existing.name : existing.name;
-  const nextDesc = description !== undefined ? String(description).trim() : existing.description;
-  const nextCategory = category !== undefined ? String(category).trim() || existing.category : existing.category;
-  const nextPrice =
-    price !== undefined && Number.isFinite(Number(price))
-      ? Math.max(0, Math.floor(Number(price)))
-      : existing.price;
+  const nextDuration =
+    duration !== undefined && Number(duration) > 0 ? Number(duration) : existing.duration;
 
   db.prepare(`
-    UPDATE stocks
-    SET name = ?, description = ?, category = ?, price = ?, quantity = ?, updated_at = datetime('now')
+    UPDATE stock
+    SET name = ?, quantite = ?, duration = ?
     WHERE id = ?
-  `).run(nextName, nextDesc, nextCategory, nextPrice, nextQuantity, id);
+  `).run(nextName, nextQty, nextDuration, cleanId);
 
   return {
-    item: getStockById(id),
+    item: getStockById(cleanId),
     summary: getSummary()
   };
 }
 
 export function deleteStock(id) {
-  const info = db.prepare("DELETE FROM stocks WHERE id = ?").run(id);
+  const cleanId = String(id || '').trim();
+  const info = db.prepare('DELETE FROM stock WHERE id = ?').run(cleanId);
   return {
     deleted: info.changes > 0,
     summary: getSummary()

@@ -52,14 +52,13 @@ app.use((req, res, next) => {
 });
 
 app.get('/api/stock', (req, res) => {
-  const category = req.query.category || 'Tout';
   const search = req.query.q || '';
-  res.json(listStocks({ category, search }));
+  res.json(listStocks({ search }));
 });
 
 app.get('/api/stock/:id', (req, res) => {
-  const id = Number(req.params.id);
-  if (!Number.isInteger(id) || id <= 0) {
+  const id = String(req.params.id || '').trim();
+  if (!id) {
     return res.status(400).json({ error: 'Identifiant produit invalide' });
   }
   const item = getStockById(id);
@@ -79,8 +78,8 @@ app.post('/api/stock', (req, res) => {
 });
 
 function handleUpdateStock(req, res) {
-  const id = Number(req.params.id ?? req.body?.id ?? req.query?.id);
-  if (!Number.isInteger(id) || id <= 0) {
+  const id = String(req.params.id ?? req.body?.id ?? req.query?.id ?? '').trim();
+  if (!id) {
     return res.status(400).json({ error: 'Identifiant produit invalide' });
   }
   const updated = updateStock(id, req.body || {});
@@ -96,8 +95,8 @@ app.put('/api/stock', handleUpdateStock);
 app.put('/api/stock/:id', handleUpdateStock);
 
 function handleDeleteStock(req, res) {
-  const id = Number(req.params.id ?? req.query?.id);
-  if (!Number.isInteger(id) || id <= 0) {
+  const id = String(req.params.id ?? req.query?.id ?? '').trim();
+  if (!id) {
     return res.status(400).json({ error: 'Identifiant produit invalide' });
   }
   const removed = deleteStock(id);
@@ -110,9 +109,9 @@ function handleDeleteStock(req, res) {
 app.delete('/api/stock', handleDeleteStock);
 app.delete('/api/stock/:id', handleDeleteStock);
 
-app.use('/stock', express.static(path.join(__dirname, 'frontend', 'stock')));
-app.use('/frontend/stock', express.static(path.join(__dirname, 'frontend', 'stock')));
-app.use('/meteo', express.static(path.join(__dirname, 'meteo')));
+app.use('/stock', express.static(path.join(__dirname, '..', 'frontend', 'stock')));
+app.use('/frontend/stock', express.static(path.join(__dirname, '..', 'frontend', 'stock')));
+app.use('/meteo', express.static(path.join(__dirname, '..', 'frontend', 'meteo')));
 // ----------------------------------------------
 
 app.listen(PORT, () => console.log(`API sur http://localhost:${PORT}`));

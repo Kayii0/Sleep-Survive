@@ -1,25 +1,17 @@
 const DEFAULT_STOCK_API =
   window.location.protocol === "file:"
-    ? "http://localhost:3000/api/stock"
+    ? "http://localhost:3010/api/stock"
     : "/api/stock";
 
 const STOCK_API_URL =
   new URLSearchParams(window.location.search).get("api") || DEFAULT_STOCK_API;
 
-const CATEGORY_BADGE = {
-  Plats: "PLT",
-  Boissons: "BOI",
-  Desserts: "DES"
-};
-
-let currentCategory = "Tout";
 let currentSearch = "";
 let itemsCache = [];
 let toastTimer = null;
 
 const stockListEl = document.getElementById("stock-list");
 const searchInputEl = document.getElementById("search-input");
-const sectionTitleEl = document.getElementById("section-title");
 const refreshBtnEl = document.getElementById("refresh-btn");
 
 const modalEl = document.getElementById("stock-modal");
@@ -27,10 +19,8 @@ const modalTitleEl = document.getElementById("modal-title");
 const stockFormEl = document.getElementById("stock-form");
 const formIdEl = document.getElementById("form-item-id");
 const formNameEl = document.getElementById("form-name");
-const formDescEl = document.getElementById("form-description");
-const formCatEl = document.getElementById("form-category");
-const formPriceEl = document.getElementById("form-price");
-const formQtyEl = document.getElementById("form-quantity");
+const formQuantiteEl = document.getElementById("form-quantite");
+const formDurationEl = document.getElementById("form-duration");
 const deleteBtnEl = document.getElementById("delete-item-btn");
 const toastEl = document.getElementById("toast");
 
@@ -51,36 +41,41 @@ function showToast(message) {
   }, 2200);
 }
 
+function formatDuration(value) {
+  const num = Number(value) || 0;
+  return Number.isInteger(num) ? `${num}` : num.toFixed(1);
+}
+
 function renderHeroAndDetails(data) {
   const summary = data.summary || {
     totalProducts: 0,
     totalUnits: 0,
-    totalValue: 0,
+    totalDuration: 0,
     lowStockCount: 0
   };
 
   document.getElementById("hero-total-units").textContent = summary.totalUnits;
   document.getElementById("hero-value").textContent =
-    `${summary.totalProducts} produits · ${Number(summary.totalValue).toLocaleString("fr-FR")} MRU`;
+    `${summary.totalProducts} produits · Durée totale : ${formatDuration(summary.totalDuration)} h`;
   document.getElementById("hero-meta").textContent =
-    `Stock faible (<= 3) : ${summary.lowStockCount} · Base SQLite locale`;
+    `Stock faible (<= 3) : ${summary.lowStockCount} · sleep-survive.db`;
 
   const barsEl = document.getElementById("stock-bars");
   const items = data.items || [];
-  const maxQty = Math.max(...items.map((item) => item.quantity), 1);
+  const maxQty = Math.max(...items.map((item) => item.quantite), 1);
 
   barsEl.innerHTML = items.length === 0
     ? `<p class="forecast-sub">Aucun article à afficher.</p>`
     : items
         .map((item) => {
-          const pct = Math.max((item.quantity / maxQty) * 100, item.quantity > 0 ? 6 : 0);
+          const pct = Math.max((item.quantite / maxQty) * 100, item.quantite > 0 ? 6 : 0);
           return `
             <div class="bar-row">
               <span class="bar-day">${escapeHtml(item.name)}</span>
               <div class="bar-track" aria-hidden="true">
                 <div class="bar-fill" style="width: ${pct.toFixed(1)}%;"></div>
               </div>
-              <span class="bar-values">${item.quantity} u.</span>
+              <span class="bar-values">${item.quantite} u.</span>
             </div>
           `;
         })
@@ -90,9 +85,9 @@ function renderHeroAndDetails(data) {
   const detailItems = [
     { label: "Total unités", value: `${summary.totalUnits}` },
     { label: "Références", value: `${summary.totalProducts}` },
-    { label: "Valeur totale", value: `${Number(summary.totalValue).toLocaleString("fr-FR")} MRU` },
+    { label: "Durée totale", value: `${formatDuration(summary.totalDuration)} h` },
     { label: "Alertes (<= 3)", value: `${summary.lowStockCount}` },
-    { label: "Stockage", value: "SQLite (stock.db)" },
+    { label: "Base SQLite", value: "sleep-survive.db (table stock)" },
     { label: "Endpoint API", value: STOCK_API_URL }
   ];
 
@@ -120,26 +115,26 @@ function renderItems(items) {
 
   stockListEl.innerHTML = "";
   for (const item of items) {
-    const isLow = item.quantity <= 3;
-    const badge = CATEGORY_BADGE[item.category] || "STK";
-    const statusLabel = item.quantity === 0 ? "Rupture" : isLow ? "Stock faible" : item.description;
+    const isLow = item.quantite <= 3;
+    const initials = escapeHtml(item.name.slice(0, 2).toUpperCase());
+    const statusLabel = item.quantite === 0 ? "Rupture" : isLow ? "Stock faible" : "En stock";
 
     const li = document.createElement("li");
     li.className = `forecast-item${isLow ? " low-alert" : ""}`;
     li.innerHTML = `
       <div class="forecast-left">
-        <div class="day-circle">${badge}</div>
+        <div class="day-circle">${initials}</div>
         <div class="forecast-text">
-          <button class="item-title-btn" type="button" data-action="edit" data-id="${item.id}" title="Modifier cet article">
+          <button class="item-title-btn" type="button" data-action="edit" data-id="${escapeHtml(item.id)}" title="Modifier cet article">
             ${escapeHtml(item.name)}
           </button>
-          <span class="forecast-sub">${item.price} MRU · ${escapeHtml(statusLabel)}</span>
+          <span class="forecast-sub">${formatDuration(item.duration)}h/u · Total ${formatDuration(item.total_duration)}h · ${statusLabel}</span>
         </div>
       </div>
       <div class="stock-controls">
-        <button class="qty-btn minus" type="button" data-action="dec" data-id="${item.id}" ${item.quantity <= 0 ? "disabled" : ""} aria-label="Retirer 1">−</button>
-        <input class="qty-input" type="number" min="0" value="${item.quantity}" data-id="${item.id}" aria-label="Quantité pour ${escapeHtml(item.name)}" />
-        <button class="qty-btn plus" type="button" data-action="inc" data-id="${item.id}" aria-label="Ajouter 1">+</button>
+        <button class="qty-btn minus" type="button" data-action="dec" data-id="${escapeHtml(item.id)}" ${item.quantite <= 0 ? "disabled" : ""} aria-label="Retirer 1">−</button>
+        <input class="qty-input" type="number" min="0" value="${item.quantite}" data-id="${escapeHtml(item.id)}" aria-label="Quantité pour ${escapeHtml(item.name)}" />
+        <button class="qty-btn plus" type="button" data-action="inc" data-id="${escapeHtml(item.id)}" aria-label="Ajouter 1">+</button>
       </div>
     `;
     stockListEl.appendChild(li);
@@ -149,9 +144,6 @@ function renderItems(items) {
 async function fetchStocks() {
   refreshBtnEl.classList.add("loading");
   const url = new URL(STOCK_API_URL, window.location.origin);
-  if (currentCategory && currentCategory !== "Tout") {
-    url.searchParams.set("category", currentCategory);
-  }
   if (currentSearch.trim() !== "") {
     url.searchParams.set("q", currentSearch.trim());
   }
@@ -180,7 +172,7 @@ async function fetchStocks() {
 
 async function patchStock(id, payload) {
   try {
-    const res = await fetch(`${STOCK_API_URL}/${id}`, {
+    const res = await fetch(`${STOCK_API_URL}/${encodeURIComponent(id)}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
@@ -190,7 +182,7 @@ async function patchStock(id, payload) {
       throw new Error(errData.error || `HTTP ${res.status}`);
     }
     const result = await res.json();
-    showToast(`${result.item.name} : ${result.item.quantity} en stock`);
+    showToast(`${result.item.name} : ${result.item.quantite} en stock`);
     await fetchStocks();
   } catch (err) {
     showToast(`Erreur : ${err.message}`);
@@ -201,23 +193,19 @@ function openCreateModal() {
   formIdEl.value = "";
   modalTitleEl.textContent = "Nouvel article en stock";
   formNameEl.value = "";
-  formDescEl.value = "";
-  formCatEl.value = currentCategory !== "Tout" ? currentCategory : "Plats";
-  formPriceEl.value = "200";
-  formQtyEl.value = "10";
+  formQuantiteEl.value = "10";
+  formDurationEl.value = "1";
   deleteBtnEl.hidden = true;
   modalEl.hidden = false;
   formNameEl.focus();
 }
 
 function openEditModal(item) {
-  formIdEl.value = String(item.id);
+  formIdEl.value = item.id;
   modalTitleEl.textContent = `Modifier : ${item.name}`;
   formNameEl.value = item.name;
-  formDescEl.value = item.description;
-  formCatEl.value = item.category;
-  formPriceEl.value = String(item.price);
-  formQtyEl.value = String(item.quantity);
+  formQuantiteEl.value = String(item.quantite);
+  formDurationEl.value = String(item.duration);
   deleteBtnEl.hidden = false;
   modalEl.hidden = false;
   formNameEl.focus();
@@ -242,7 +230,7 @@ function switchView(targetId) {
 stockListEl.addEventListener("click", (event) => {
   const btn = event.target.closest("[data-action]");
   if (!btn) return;
-  const id = Number(btn.dataset.id);
+  const id = btn.dataset.id;
   const action = btn.dataset.action;
 
   if (action === "inc") {
@@ -258,9 +246,9 @@ stockListEl.addEventListener("click", (event) => {
 stockListEl.addEventListener("change", (event) => {
   const input = event.target.closest(".qty-input");
   if (!input) return;
-  const id = Number(input.dataset.id);
-  const quantity = Math.max(0, Math.floor(Number(input.value) || 0));
-  patchStock(id, { quantity });
+  const id = input.dataset.id;
+  const quantite = Math.max(0, Math.floor(Number(input.value) || 0));
+  patchStock(id, { quantite });
 });
 
 searchInputEl.addEventListener("input", (event) => {
@@ -268,26 +256,9 @@ searchInputEl.addEventListener("input", (event) => {
   fetchStocks();
 });
 
-document.querySelectorAll(".cat-pill").forEach((pill) => {
-  pill.addEventListener("click", () => {
-    currentCategory = pill.dataset.category;
-    document.querySelectorAll(".cat-pill").forEach((el) => {
-      el.classList.toggle("active", el === pill);
-    });
-    sectionTitleEl.textContent =
-      currentCategory === "Tout" ? "Catalogue en stock" : currentCategory;
-    fetchStocks();
-  });
-});
-
 document.getElementById("reset-filters-btn").addEventListener("click", () => {
-  currentCategory = "Tout";
   currentSearch = "";
   searchInputEl.value = "";
-  sectionTitleEl.textContent = "Catalogue en stock";
-  document.querySelectorAll(".cat-pill").forEach((el) => {
-    el.classList.toggle("active", el.dataset.category === "Tout");
-  });
   fetchStocks();
 });
 
@@ -304,17 +275,15 @@ modalEl.addEventListener("click", (event) => {
 
 stockFormEl.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const id = formIdEl.value ? Number(formIdEl.value) : null;
+  const id = formIdEl.value.trim();
   const payload = {
     name: formNameEl.value.trim(),
-    description: formDescEl.value.trim(),
-    category: formCatEl.value,
-    price: Number(formPriceEl.value),
-    quantity: Number(formQtyEl.value)
+    quantite: Number(formQuantiteEl.value),
+    duration: Number(formDurationEl.value)
   };
 
   try {
-    const endpoint = id ? `${STOCK_API_URL}/${id}` : STOCK_API_URL;
+    const endpoint = id ? `${STOCK_API_URL}/${encodeURIComponent(id)}` : STOCK_API_URL;
     const method = id ? "PATCH" : "POST";
     const res = await fetch(endpoint, {
       method,
@@ -334,11 +303,11 @@ stockFormEl.addEventListener("submit", async (event) => {
 });
 
 deleteBtnEl.addEventListener("click", async () => {
-  const id = Number(formIdEl.value);
+  const id = formIdEl.value.trim();
   if (!id) return;
 
   try {
-    const res = await fetch(`${STOCK_API_URL}/${id}`, { method: "DELETE" });
+    const res = await fetch(`${STOCK_API_URL}/${encodeURIComponent(id)}`, { method: "DELETE" });
     if (!res.ok) {
       throw new Error(`HTTP ${res.status}`);
     }

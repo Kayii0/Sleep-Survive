@@ -62,14 +62,6 @@
         </div>
       </section>
 
-      <!-- Filtres catégories -->
-      <div class="cat-pills" role="tablist" aria-label="Filtrer par catégorie">
-        <button class="cat-pill active" data-category="Tout" type="button">Tout</button>
-        <button class="cat-pill" data-category="Plats" type="button">Plats</button>
-        <button class="cat-pill" data-category="Boissons" type="button">Boissons</button>
-        <button class="cat-pill" data-category="Desserts" type="button">Desserts</button>
-      </div>
-
       <!-- En-tête de section -->
       <div class="section-header">
         <h2 id="section-title">Catalogue en stock</h2>
@@ -144,29 +136,15 @@
           <input id="form-name" type="text" required placeholder="Ex : Tacos du chef" />
         </label>
 
-        <label class="field">
-          <span>Ingrédients / description</span>
-          <input id="form-description" type="text" placeholder="Ex : Poulet, sauce fromagère, frites" />
-        </label>
-
         <div class="field-row">
           <label class="field">
-            <span>Catégorie</span>
-            <select id="form-category">
-              <option value="Plats">Plats</option>
-              <option value="Boissons">Boissons</option>
-              <option value="Desserts">Desserts</option>
-            </select>
+            <span>Quantité</span>
+            <input id="form-quantite" type="number" min="0" step="1" required value="10" />
           </label>
 
           <label class="field">
-            <span>Prix (MRU)</span>
-            <input id="form-price" type="number" min="0" step="1" required value="200" />
-          </label>
-
-          <label class="field">
-            <span>Stock</span>
-            <input id="form-quantity" type="number" min="0" step="1" required value="10" />
+            <span>Durée unitaire</span>
+            <input id="form-duration" type="number" min="0.1" step="0.1" required value="1" />
           </label>
         </div>
 
