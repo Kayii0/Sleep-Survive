@@ -1,13 +1,12 @@
-// URL du backend API : utilise /api/weather quand la page est servie par server.js,
-// ou http://localhost:3000/api/weather en ouverture locale.
-// Peut aussi être surchargée via ?api=https://votre-backend/api/weather
-const DEFAULT_BACKEND_URL =
-  window.location.protocol === "file:"
-    ? "http://localhost:3000/api/meteo"
-    : "/api/meteo";
+// ===== Configuration =====
+// URL du backend (surchargeable via ?api=https://votre-backend/api/meteo)
+const DEFAULT_BACKEND_URL = "http://localhost:3010/api/meteo";
 
 const BACKEND_API_URL =
   new URLSearchParams(window.location.search).get("api") || DEFAULT_BACKEND_URL;
+
+// Position de secours (Paris) si la géolocalisation est refusée ou échoue
+const FALLBACK_POSITION = { lat: 48.8566, lon: 2.3522, label: "Paris (par défaut)" };
 
 const WMO_LABELS = {
   0: "Ciel dégagé",
@@ -33,6 +32,42 @@ const WMO_LABELS = {
   99: "Orage violent"
 };
 
+// ===== Géolocalisation =====
+function getPosition() {
+  return new Promise((resolve) => {
+    if (!("geolocation" in navigator)) {
+      resolve({ ...FALLBACK_POSITION, reason: "Géolocalisation non supportée" });
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) =>
+        resolve({
+          lat: pos.coords.latitude,
+          lon: pos.coords.longitude,
+          label: "Ma position"
+        }),
+      (err) => {
+        const reasons = {
+          1: "Autorisation refusée",
+          2: "Position indisponible",
+          3: "Délai dépassé"
+        };
+        resolve({ ...FALLBACK_POSITION, reason: reasons[err.code] || err.message });
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 10 * 60 * 1000 }
+    );
+  });
+}
+
+function buildApiUrl(lat, lon) {
+  const url = new URL(BACKEND_API_URL, window.location.href);
+  url.searchParams.set("lat", lat);
+  url.searchParams.set("lon", lon);
+  return url.toString();
+}
+
+// ===== Icônes & formatage =====
 function getWeatherIconSvg(code) {
   if (code === 0 || code === 1) {
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -76,7 +111,14 @@ function formatHour(isoDateTime) {
   return parts[1] || isoDateTime;
 }
 
-function renderWeather(data, sourceLabel) {
+function formatCoords(lat, lon) {
+  const ns = lat >= 0 ? "N" : "S";
+  const ew = lon >= 0 ? "E" : "O";
+  return `${Math.abs(lat).toFixed(2)}°${ns}, ${Math.abs(lon).toFixed(2)}°${ew}`;
+}
+
+// ===== Rendu =====
+function renderWeather(data, sourceLabel, positionLabel) {
   const { current, current_units, daily, daily_units } = data;
   const tempUnit = current_units?.temperature_2m || "°C";
   const windUnit = current_units?.wind_speed_10m || "km/h";
@@ -86,9 +128,9 @@ function renderWeather(data, sourceLabel) {
 
   // En-tête & barre info
   document.getElementById("header-subtitle").textContent =
-    `Météo · ${data.timezone} (${data.timezone_abbreviation})`;
+    `Météo · ${positionLabel} · ${data.timezone} (${data.timezone_abbreviation})`;
   document.getElementById("location-info").textContent =
-    `${data.latitude.toFixed(2)}°N, ${data.longitude.toFixed(2)}°E · Alt. ${data.elevation} m`;
+    `${formatCoords(data.latitude, data.longitude)} · Alt. ${data.elevation} m`;
   document.getElementById("source-badge").textContent = sourceLabel;
   document.getElementById("tz-badge").textContent = data.timezone_abbreviation;
 
@@ -100,7 +142,7 @@ function renderWeather(data, sourceLabel) {
     `Vent : ${current.wind_speed_10m} ${windUnit} · Relevé : ${formatHour(current.time)}`;
   document.getElementById("current-icon").innerHTML = getWeatherIconSvg(wmoCode);
 
-  // Liste 7 jours
+  // Liste des jours
   const listEl = document.getElementById("forecast-list");
   listEl.innerHTML = "";
 
@@ -152,6 +194,7 @@ function renderWeather(data, sourceLabel) {
   // Vue détails techniques
   const detailsGrid = document.getElementById("details-grid");
   const detailItems = [
+    { label: "Position", value: positionLabel },
     { label: "Température", value: `${current.temperature_2m} ${tempUnit}` },
     { label: "Vent (10 m)", value: `${current.wind_speed_10m} ${windUnit}` },
     { label: "Code WMO", value: `${wmoCode} (${conditionText})` },
@@ -192,6 +235,10 @@ function renderError(message) {
   );
 }
 
+function setStatus(message) {
+  document.getElementById("current-condition").textContent = message;
+}
+
 function switchView(targetId) {
   document.querySelectorAll(".view").forEach((view) => {
     const active = view.id === targetId;
@@ -204,26 +251,39 @@ function switchView(targetId) {
   });
 }
 
+// ===== Chargement =====
 async function loadWeather() {
   const refreshBtn = document.getElementById("refresh-btn");
   refreshBtn.classList.add("loading");
 
   try {
-    const response = await fetch(BACKEND_API_URL, { cache: "no-store" });
+    setStatus("Localisation en cours…");
+    const position = await getPosition();
+
+    setStatus("Chargement de la météo…");
+    const response = await fetch(buildApiUrl(position.lat, position.lon), {
+      cache: "no-store"
+    });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
-    const sourceHeader = response.headers.get("X-Weather-Source");
-    const label = sourceHeader === "fallback" ? "Backend (secours)" : "Backend API";
+
     const data = await response.json();
-    renderWeather(data, label);
+    const sourceHeader = response.headers.get("X-Weather-Source");
+    const baseLabel = sourceHeader === "fallback" ? "Backend (secours)" : "Backend API";
+    const sourceLabel = position.reason
+      ? `${baseLabel} · ${position.reason}`
+      : baseLabel;
+
+    renderWeather(data, sourceLabel, position.label);
   } catch (error) {
-    renderError(`Démarrez le serveur avec "node server.js" (${error.message})`);
+    renderError(`Backend injoignable, lance "npm start" dans backend/ (${error.message})`);
   } finally {
     refreshBtn.classList.remove("loading");
   }
 }
 
+// ===== Événements =====
 document.querySelectorAll(".nav-item").forEach((btn) => {
   btn.addEventListener("click", () => switchView(btn.dataset.target));
 });

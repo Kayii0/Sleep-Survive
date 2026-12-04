@@ -1,8 +1,17 @@
 import express from 'express';
 import cors from 'cors';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  listStocks,
+  getStockById,
+  createStock,
+  updateStock,
+  deleteStock
+} from '../frontend/stock/db.js';
 
 const app = express();
-const PORT = 3000;
+const PORT = 3010;
 
 app.use(cors());
 
@@ -31,5 +40,79 @@ app.get('/api/meteo', async (req, res) => {
     res.status(502).json({ error: 'Service météo indisponible' });
   }
 });
+
+// --- Ajout gestion des stocks (SQLite local) ---
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+app.use((req, res, next) => {
+  if (req.path.endsWith('.db') || req.path.endsWith('/db.js')) {
+    return res.status(404).send('Not Found');
+  }
+  next();
+});
+
+app.get('/api/stock', (req, res) => {
+  const category = req.query.category || 'Tout';
+  const search = req.query.q || '';
+  res.json(listStocks({ category, search }));
+});
+
+app.get('/api/stock/:id', (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ error: 'Identifiant produit invalide' });
+  }
+  const item = getStockById(id);
+  if (!item) {
+    return res.status(404).json({ error: 'Produit introuvable' });
+  }
+  res.json({ item });
+});
+
+app.post('/api/stock', (req, res) => {
+  try {
+    const created = createStock(req.body || {});
+    res.status(201).json(created);
+  } catch (err) {
+    res.status(400).json({ error: err.message || 'Requête invalide' });
+  }
+});
+
+function handleUpdateStock(req, res) {
+  const id = Number(req.params.id ?? req.body?.id ?? req.query?.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ error: 'Identifiant produit invalide' });
+  }
+  const updated = updateStock(id, req.body || {});
+  if (!updated) {
+    return res.status(404).json({ error: 'Produit introuvable' });
+  }
+  res.json(updated);
+}
+
+app.patch('/api/stock', handleUpdateStock);
+app.patch('/api/stock/:id', handleUpdateStock);
+app.put('/api/stock', handleUpdateStock);
+app.put('/api/stock/:id', handleUpdateStock);
+
+function handleDeleteStock(req, res) {
+  const id = Number(req.params.id ?? req.query?.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ error: 'Identifiant produit invalide' });
+  }
+  const removed = deleteStock(id);
+  if (!removed.deleted) {
+    return res.status(404).json({ error: 'Produit introuvable' });
+  }
+  res.json(removed);
+}
+
+app.delete('/api/stock', handleDeleteStock);
+app.delete('/api/stock/:id', handleDeleteStock);
+
+app.use('/stock', express.static(path.join(__dirname, 'frontend', 'stock')));
+app.use('/frontend/stock', express.static(path.join(__dirname, 'frontend', 'stock')));
+app.use('/meteo', express.static(path.join(__dirname, 'meteo')));
+// ----------------------------------------------
 
 app.listen(PORT, () => console.log(`API sur http://localhost:${PORT}`));
