@@ -1,14 +1,22 @@
 /* Sleep & Survive : format vertical, sable et noir */
 
 :root {
-  --fond: #d9c29a; /* sable */
-  --encre: #000000; /* noir */
+  --fond: #d9c29a;
+  /* sable */
+  --encre: #000000;
+  /* noir */
   --police: "Hanken Grotesk", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --ecart: clamp(0.625rem, 3vw, 1.375rem);
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
   background: var(--fond);
@@ -46,8 +54,14 @@ body {
   text-transform: uppercase;
   color: var(--encre);
 }
-.marque span { color: var(--encre); }
-.entete .marque { grid-area: marque; }
+
+.marque span {
+  color: var(--encre);
+}
+
+.entete .marque {
+  grid-area: marque;
+}
 
 .date {
   grid-area: date;
@@ -67,8 +81,18 @@ body {
   background: var(--fond);
   border: 2px solid var(--encre);
 }
-.recherche:focus-within { outline: 3px solid var(--encre); outline-offset: 2px; }
-.recherche svg { width: 24px; height: 24px; flex: none; }
+
+.recherche:focus-within {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+}
+
+.recherche svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
 .recherche input {
   flex: 1;
   min-width: 0;
@@ -78,21 +102,37 @@ body {
   color: var(--encre);
   font: 400 clamp(0.8125rem, 3.4vw, 1.125rem) var(--mono);
 }
-.recherche input::placeholder { color: var(--encre); opacity: 1; }
+
+.recherche input::placeholder {
+  color: var(--encre);
+  opacity: 1;
+}
 
 /* ---------- Titre ---------- */
 .titre {
-  font-size: clamp(2.5rem, min(18vw, 10vh), 9rem);
+  font-size: clamp(2.5rem, min(18vw, 10vh), 5rem);
   font-weight: 400;
   line-height: .98;
   letter-spacing: -.035em;
   padding-block: .08em .12em;
 }
-.titre { overflow-wrap: anywhere; }
-.titre span { display: block; }
+
+.titre {
+  overflow-wrap: anywhere;
+}
+
+.titre span {
+  display: block;
+}
 
 /* ---------- Grille des tuiles ---------- */
-main, main nav { flex: 1; display: flex; flex-direction: column; }
+main,
+main nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
 .grille {
   flex: 1;
   display: grid;
@@ -101,8 +141,14 @@ main, main nav { flex: 1; display: flex; flex-direction: column; }
   gap: var(--ecart);
   list-style: none;
 }
-.grille li { display: grid; }
-.grille li[hidden] { display: none; }
+
+.grille li {
+  display: grid;
+}
+
+.grille li[hidden] {
+  display: none;
+}
 
 .tuile {
   display: flex;
@@ -116,15 +162,26 @@ main, main nav { flex: 1; display: flex; flex-direction: column; }
   text-decoration: none;
   transition: box-shadow .15s, transform .15s;
 }
-.tuile:hover { box-shadow: inset 0 0 0 4px var(--encre); }
-.tuile:active { transform: scale(.98); }
-.tuile:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+
+.tuile:hover {
+  box-shadow: inset 0 0 0 4px var(--encre);
+}
+
+.tuile:active {
+  transform: scale(.98);
+}
+
+.tuile:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+}
 
 .tuile-haut {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
 }
+
 .icone {
   width: clamp(2.75rem, min(12vw, 4.5vh), 5rem);
   height: auto;
@@ -134,10 +191,12 @@ main, main nav { flex: 1; display: flex; flex-direction: column; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
 .numero {
   font: 400 clamp(0.75rem, 3vw, 1.125rem) var(--mono);
   color: var(--encre);
 }
+
 .nom {
   overflow-wrap: anywhere;
   font-size: clamp(1.125rem, min(5.4vw, 2.2vh), 2.375rem);
@@ -152,7 +211,10 @@ main, main nav { flex: 1; display: flex; flex-direction: column; }
   border-color: var(--encre);
   color: var(--fond);
 }
-.tuile[aria-current="page"] .numero { color: var(--fond); }
+
+.tuile[aria-current="page"] .numero {
+  color: var(--fond);
+}
 
 /* ---------- Pied de page ---------- */
 .pied {
@@ -165,7 +227,9 @@ main, main nav { flex: 1; display: flex; flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tuile { transition: none; }
+  .tuile {
+    transition: none;
+  }
 }
 
 /* ---------- Accessibilité ---------- */
@@ -177,6 +241,7 @@ main, main nav { flex: 1; display: flex; flex-direction: column; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
 .evitement {
   position: absolute;
   left: 1rem;
@@ -185,8 +250,13 @@ main, main nav { flex: 1; display: flex; flex-direction: column; }
   background: var(--encre);
   color: var(--fond);
 }
-.evitement:focus { top: 1rem; }
+
+.evitement:focus {
+  top: 1rem;
+}
 
 @media (forced-colors: active) {
-  .tuile[aria-current="page"] { border: 6px double; }
+  .tuile[aria-current="page"] {
+    border: 6px double;
+  }
 }
