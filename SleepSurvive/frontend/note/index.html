@@ -1,165 +1,47 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stocks — La Nuit de l'Info</title>
+  <title>Notes — La Nuit de l'Info</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
 </head>
-
 <body>
   <div class="app-shell">
-    <!-- Barre supérieure -->
     <header class="top-bar">
-      <div class="brand">
-        <div class="brand-badge" aria-hidden="true">L</div>
-        <div class="brand-text">
-          <h1>La Nuit de l'Info</h1>
-          <p id="header-subtitle">Notes · SQLite</p>
-        </div>
-      </div>
-      <button id="refresh-btn" class="circle-btn" type="button" title="Actualiser depuis /api/note"
-        aria-label="Actualiser depuis /api/note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-          stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-          <polyline points="21 3 21 9 15 9" />
-        </svg>
-      </button>
+      <div class="brand"><div class="brand-badge" aria-hidden="true">N</div><div class="brand-text"><h1>La Nuit de l'Info</h1><p>Votre carnet de survie</p></div></div>
+      <button id="refresh-btn" class="circle-btn" type="button" aria-label="Actualiser les notes" title="Actualiser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-7M21 3v6h-6"/></svg></button>
     </header>
-
-    <!-- Pilule de recherche -->
-    <div class="status-pill">
-      <span class="status-dot" aria-hidden="true"></span>
-      <input id="search-input" class="pill-search-input" type="search" placeholder="Rechercher un plat, une boisson..."
-        aria-label="Rechercher un produit en stock" />
-    </div>
-
-    <!-- Vue 1 : Catalogue & édition des stocks -->
-    <main id="view-stock" class="view active">
-      <!-- Carte principale (Hero) -->
-      <section class="hero-card" aria-label="Résumé du stock">
-        <div class="hero-content">
-          <div class="hero-left">
-            <div class="hero-temp">
-              <span id="hero-total-units">--</span><span class="unit">unités</span>
-            </div>
-            <p class="hero-condition" id="hero-value">Chargement SQLite…</p>
-            <p class="hero-meta" id="hero-meta">Connexion à /api/note</p>
-            <button id="open-add-modal-btn" class="hero-pill-btn" type="button">
-              + Ajouter un produit
-            </button>
-          </div>
-          <div class="hero-icon-circle" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path
-                d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-              <path d="m3.3 7 8.7 5 8.7-5" />
-              <path d="M12 22V12" />
-            </svg>
-          </div>
-        </div>
-      </section>
-
-      <!-- En-tête de section -->
-      <div class="section-header">
-        <h2 id="section-title">Catalogue en stock</h2>
-        <button id="reset-filters-btn" class="section-badge badge-btn" type="button">Tout voir</button>
-      </div>
-
-      <!-- Liste des stocks -->
-      <ul class="forecast-list" id="stock-list" aria-live="polite" aria-label="Liste des stocks"></ul>
+    <div class="status-pill"><input id="search-input" class="pill-search-input" type="search" placeholder="Rechercher dans vos notes…" aria-label="Rechercher dans les titres et les contenus" /></div>
+    <main class="view">
+      <section class="hero-card" aria-label="Résumé des notes"><div class="hero-content"><div class="hero-left">
+        <div class="hero-temp"><span id="hero-total">—</span><span class="unit">notes</span></div>
+        <p class="hero-condition" id="hero-value">Votre carnet, toujours à portée de main.</p>
+        <p class="hero-meta" id="hero-meta" role="status">Chargement des notes…</p>
+        <button id="open-add-modal-btn" class="hero-pill-btn" type="button">+ Ajouter une note</button>
+      </div></div></section>
+      <div class="cat-pills" id="category-filters" aria-label="Filtrer par catégorie"></div>
+      <div class="section-header"><h2 id="section-title">Toutes les notes</h2><button id="reset-filters-btn" class="section-badge badge-btn" type="button">Tout voir</button></div>
+      <label class="important-filter"><input id="important-filter" type="checkbox" /> Notes importantes uniquement</label>
+      <ul class="forecast-list" id="notes-list" aria-label="Liste des notes" aria-live="polite"></ul>
     </main>
-
-    <!-- Vue 2 : Niveaux visuels -->
-    <section id="view-levels" class="view" aria-label="Niveaux de stock" hidden>
-      <div class="section-header">
-        <h2>Niveaux de stock</h2>
-        <span class="section-badge">Unités</span>
-      </div>
-      <div class="panel-card" id="stock-bars"></div>
-    </section>
-
-    <!-- Vue 3 : Résumé & paramètres -->
-    <section id="view-summary" class="view" aria-label="Statistiques du stock" hidden>
-      <div class="section-header">
-        <h2>Paramètres &amp; Résumé</h2>
-        <span class="section-badge">SQLite</span>
-      </div>
-      <div class="details-grid" id="details-grid"></div>
-    </section>
-
-    <!-- Vue 4 : Réponse JSON brute -->
-    <section id="view-json" class="view" aria-label="Réponse JSON de l'API stock" hidden>
-      <div class="section-header">
-        <h2>Réponse JSON</h2>
-        <span class="section-badge">/api/stock</span>
-      </div>
-      <pre class="json-box" id="json-output"></pre>
-    </section>
-
-    <!-- Barre de navigation inférieure (4 pastilles) -->
-    <nav class="bottom-nav" aria-label="Navigation principale">
-      <button class="nav-item active" data-target="view-stock" type="button" title="Stocks">
-        <span class="nav-dot" aria-hidden="true"></span>
-        <span class="nav-label">Stocks</span>
-      </button>
-      <button class="nav-item" data-target="view-levels" type="button" title="Niveaux">
-        <span class="nav-dot" aria-hidden="true"></span>
-        <span class="nav-label">Niveaux</span>
-      </button>
-      <button class="nav-item" data-target="view-summary" type="button" title="Résumé">
-        <span class="nav-dot" aria-hidden="true"></span>
-        <span class="nav-label">Résumé</span>
-      </button>
-      <button class="nav-item" data-target="view-json" type="button" title="JSON">
-        <span class="nav-dot" aria-hidden="true"></span>
-        <span class="nav-label">JSON</span>
-      </button>
-    </nav>
   </div>
-
-  <!-- Modale ajout / édition -->
-  <div id="stock-modal" class="modal-backdrop" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-header">
-        <h3 id="modal-title">Nouvel article</h3>
-        <button id="close-modal-btn" class="modal-close" type="button" aria-label="Fermer">&times;</button>
-      </div>
-
-      <form id="stock-form" class="modal-form">
-        <input type="hidden" id="form-item-id" />
-
-        <label class="field">
-          <span>Nom du produit</span>
-          <input id="form-name" type="text" required placeholder="Ex : Tacos du chef" />
-        </label>
-
-        <div class="field-row">
-          <label class="field">
-            <span>Quantité</span>
-            <input id="form-quantite" type="number" min="0" step="1" required value="10" />
-          </label>
-
-          <label class="field">
-            <span>Durée unitaire</span>
-            <input id="form-duration" type="number" min="0.1" step="0.1" required value="1" />
-          </label>
-        </div>
-
-        <div class="modal-actions">
-          <button id="delete-item-btn" class="btn-outline" type="button" hidden>Supprimer</button>
-          <button id="save-item-btn" class="btn-solid" type="submit">Enregistrer</button>
-        </div>
+  <div id="note-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal-header"><h2 id="modal-title">Nouvelle note</h2><button id="close-modal-btn" class="modal-close" type="button" aria-label="Fermer">×</button></div>
+      <form id="note-form" class="modal-form">
+        <input type="hidden" id="form-id" />
+        <label class="field"><span>Titre</span><input id="form-title" type="text" required maxlength="200" placeholder="Ex. : Point d’eau sur le parcours" /></label>
+        <label class="field"><span>Contenu</span><textarea id="form-content" rows="7" maxlength="20000" placeholder="Écrivez votre note ici…"></textarea></label>
+        <label class="field"><span>Catégorie</span><select id="form-category"></select></label>
+        <label class="important-filter"><input id="form-important" type="checkbox" /> Marquer comme importante</label>
+        <p id="form-dates" class="forecast-sub" hidden></p>
+        <p id="form-error" role="alert" hidden></p>
+        <div class="modal-actions"><button id="delete-note-btn" class="btn-outline" type="button" hidden>Supprimer</button><button id="save-note-btn" class="btn-solid" type="submit">Enregistrer</button></div>
       </form>
     </div>
   </div>
-
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-
-  <script src="app.js"></script>
+  <div id="toast" class="toast" role="status" hidden></div>
 </body>
-
 </html>

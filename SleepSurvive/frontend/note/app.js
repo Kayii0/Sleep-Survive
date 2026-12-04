@@ -1,318 +1,156 @@
-const DEFAULT_STOCK_API =
-  window.location.protocol === "file:"
-    ? "http://localhost:3010/api/note"
-    : "/api/note";
-
-const STOCK_API_URL =
-  new URLSearchParams(window.location.search).get("api") || DEFAULT_STOCK_API;
-
-let currentSearch = "";
-let itemsCache = [];
-let toastTimer = null;
-
-const stockListEl = document.getElementById("stock-list");
-const searchInputEl = document.getElementById("search-input");
-const refreshBtnEl = document.getElementById("refresh-btn");
-
-const modalEl = document.getElementById("stock-modal");
-const modalTitleEl = document.getElementById("modal-title");
-const stockFormEl = document.getElementById("stock-form");
-const formIdEl = document.getElementById("form-item-id");
-const formNameEl = document.getElementById("form-name");
-const formQuantiteEl = document.getElementById("form-quantite");
-const formDurationEl = document.getElementById("form-duration");
-const deleteBtnEl = document.getElementById("delete-item-btn");
-const toastEl = document.getElementById("toast");
-
-function escapeHtml(text) {
-  return String(text)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function showToast(message) {
-  toastEl.textContent = message;
-  toastEl.hidden = false;
+const API = new URLSearchParams(location.search).get('api') || (location.protocol === 'file:' ? 'http://localhost:3010/api/note' : '/api/note');
+const CATEGORIES = { general: 'Général', meteo: 'Météo', materiel: 'Matériel', sante: 'Santé', itineraire: 'Itinéraire', observation: 'Observation' };
+const $ = id => document.getElementById(id);
+let notes = [], category = '', requestNumber = 0, controller, toastTimer, previousFocus, busy = false;
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+const formatDate = value => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? 'Date inconnue' : date.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+};
+function toast(message) {
+  $('toast').textContent = message;
+  $('toast').hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toastEl.hidden = true;
-  }, 2200);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3500);
 }
-
-function formatDuration(value) {
-  const num = Number(value) || 0;
-  return Number.isInteger(num) ? `${num}` : num.toFixed(1);
+function filters() {
+  $('category-filters').innerHTML = Object.entries({ '': 'Toutes', ...CATEGORIES }).map(([id, label]) => `<button type="button" class="cat-pill${id === category ? ' active' : ''}" data-category="${id}" aria-pressed="${id === category}">${label}</button>`).join('');
 }
-
-function renderHeroAndDetails(data) {
-  const summary = data.summary || {
-    totalProducts: 0,
-    totalUnits: 0,
-    totalDuration: 0,
-    lowStockCount: 0
-  };
-
-  document.getElementById("hero-total-units").textContent = summary.totalUnits;
-
-  const barsEl = document.getElementById("stock-bars");
-  const items = data.items || [];
-  const maxQty = Math.max(...items.map((item) => item.quantite), 1);
-
-  barsEl.innerHTML = items.length === 0
-    ? `<p class="forecast-sub">Aucun article à afficher.</p>`
-    : items
-      .map((item) => {
-        const pct = Math.max((item.quantite / maxQty) * 100, item.quantite > 0 ? 6 : 0);
-        return `
-            <div class="bar-row">
-              <span class="bar-day">${escapeHtml(item.name)}</span>
-              <div class="bar-track" aria-hidden="true">
-                <div class="bar-fill" style="width: ${pct.toFixed(1)}%;"></div>
-              </div>
-              <span class="bar-values">${item.quantite} u.</span>
-            </div>
-          `;
-      })
-      .join("");
-
-  const detailsGrid = document.getElementById("details-grid");
-  const detailItems = [
-    { label: "Total unités", value: `${summary.totalUnits}` },
-    { label: "Références", value: `${summary.totalProducts}` },
-    { label: "Durée totale", value: `${formatDuration(summary.totalDuration)} h` },
-    { label: "Alertes (<= 3)", value: `${summary.lowStockCount}` },
-    { label: "Base SQLite", value: "sleep-survive.db (table stock)" },
-    { label: "Endpoint API", value: STOCK_API_URL }
-  ];
-
-  detailsGrid.innerHTML = detailItems
-    .map(
-      (entry) => `
-      <div class="detail-card">
-        <span class="detail-label">${entry.label}</span>
-        <span class="detail-value">${escapeHtml(entry.value)}</span>
-      </div>`
-    )
-    .join("");
-
-  document.getElementById("json-output").textContent = JSON.stringify(data, null, 2);
+function render(data) {
+  notes = data.items;
+  $('hero-total').textContent = data.summary.totalNotes;
+  $('hero-value').textContent = `${data.summary.importantCount} importante${data.summary.importantCount === 1 ? '' : 's'} · ${data.summary.categoryCount} catégorie${data.summary.categoryCount === 1 ? '' : 's'}`;
+  $('hero-meta').textContent = 'Vos notes sont enregistrées.';
+  $('section-title').textContent = `${category ? CATEGORIES[category] : 'Toutes les notes'} (${notes.length})`;
+  $('notes-list').innerHTML = notes.length ? notes.map(note => `<li class="forecast-item note-item${note.important ? ' low-alert' : ''}">
+    <div class="note-heading"><button type="button" class="item-title-btn" data-edit="${note.id}">${escapeHtml(note.titre)}</button>
+    <button type="button" class="star-btn" data-important="${note.id}" aria-pressed="${!!note.important}" aria-label="${note.important ? 'Retirer des notes importantes' : 'Marquer comme importante'} : ${escapeHtml(note.titre)}">${note.important ? '★' : '☆'}</button></div>
+    <p class="note-preview">${escapeHtml(note.contenu || 'Aucun contenu.')}</p>
+    <div class="note-meta"><span class="note-category">${escapeHtml(CATEGORIES[note.categorie] || note.categorie)}</span><time datetime="${escapeHtml(note.date_modification)}">${formatDate(note.date_modification)}</time></div>
+  </li>`).join('') : `<li class="empty-state">${$('search-input').value || category || $('important-filter').checked ? 'Aucune note ne correspond à ces filtres.' : 'Votre carnet est vide. Ajoutez votre première note.'}</li>`;
 }
-
-function renderItems(items) {
-  if (items.length === 0) {
-    stockListEl.innerHTML = `
-      <li class="empty-state">
-        Aucun article ne correspond à votre recherche.
-      </li>`;
-    return;
-  }
-
-  stockListEl.innerHTML = "";
-  for (const item of items) {
-    const isLow = item.quantite <= 3;
-    const initials = escapeHtml(item.name.slice(0, 2).toUpperCase());
-    const statusLabel = item.quantite === 0 ? "Rupture" : isLow ? "Stock faible" : "En stock";
-
-    const li = document.createElement("li");
-    li.className = `forecast-item${isLow ? " low-alert" : ""}`;
-    li.innerHTML = `
-      <div class="forecast-left">
-        <div class="day-circle">${initials}</div>
-        <div class="forecast-text">
-          <button class="item-title-btn" type="button" data-action="edit" data-id="${escapeHtml(item.id)}" title="Modifier cet article">
-            ${escapeHtml(item.name)}
-          </button>
-          <span class="forecast-sub">${formatDuration(item.duration)}h/u · Total ${formatDuration(item.total_duration)}h · ${statusLabel}</span>
-        </div>
-      </div>
-      <div class="stock-controls">
-        <button class="qty-btn minus" type="button" data-action="dec" data-id="${escapeHtml(item.id)}" ${item.quantite <= 0 ? "disabled" : ""} aria-label="Retirer 1">−</button>
-        <input class="qty-input" type="number" min="0" value="${item.quantite}" data-id="${escapeHtml(item.id)}" aria-label="Quantité pour ${escapeHtml(item.name)}" />
-        <button class="qty-btn plus" type="button" data-action="inc" data-id="${escapeHtml(item.id)}" aria-label="Ajouter 1">+</button>
-      </div>
-    `;
-    stockListEl.appendChild(li);
-  }
-}
-
-async function fetchStocks() {
-  refreshBtnEl.classList.add("loading");
-  const url = new URL(STOCK_API_URL, window.location.origin);
-  if (currentSearch.trim() !== "") {
-    url.searchParams.set("q", currentSearch.trim());
-  }
-
+async function loadNotes() {
+  const version = ++requestNumber;
+  controller?.abort();
+  controller = new AbortController();
+  $('refresh-btn').classList.add('loading');
+  const url = new URL(API, location.href);
+  url.searchParams.set('q', $('search-input').value.trim());
+  if (category) url.searchParams.set('categorie', category);
+  if ($('important-filter').checked) url.searchParams.set('important', '1');
   try {
-    const res = await fetch(url.toString(), { cache: "no-store" });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
-    }
-    const data = await res.json();
-    itemsCache = data.items || [];
-    renderItems(itemsCache);
-    renderHeroAndDetails(data);
-  } catch (err) {
-    document.getElementById("hero-total-units").textContent = "--";
-    document.getElementById("hero-value").textContent = "Backend inaccessible";
-    document.getElementById("hero-meta").textContent = `Lancez "node server.js" (${err.message})`;
-    stockListEl.innerHTML = `
-      <li class="empty-state">
-        Impossible de joindre <strong>${escapeHtml(STOCK_API_URL)}</strong>.
-      </li>`;
+    const response = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (!Array.isArray(data.items) || !data.summary) throw new Error('Réponse du serveur invalide');
+    if (version === requestNumber) render(data);
+  } catch (error) {
+    if (version !== requestNumber || error.name === 'AbortError') return;
+    notes = [];
+    $('hero-total').textContent = '—';
+    $('hero-value').textContent = 'Notes indisponibles';
+    $('hero-meta').textContent = 'Vérifiez que le serveur est démarré, puis actualisez.';
+    $('notes-list').innerHTML = '<li class="empty-state">Impossible de charger les notes. Réessayez avec le bouton Actualiser.</li>';
   } finally {
-    refreshBtnEl.classList.remove("loading");
+    if (version === requestNumber) $('refresh-btn').classList.remove('loading');
   }
 }
-
-async function patchStock(id, payload) {
-  try {
-    const res = await fetch(`${STOCK_API_URL}/${encodeURIComponent(id)}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) {
-      const errData = await res.json().catch(() => ({}));
-      throw new Error(errData.error || `HTTP ${res.status}`);
-    }
-    const result = await res.json();
-    showToast(`${result.item.name} : ${result.item.quantite} en stock`);
-    await fetchStocks();
-  } catch (err) {
-    showToast(`Erreur : ${err.message}`);
-  }
+async function mutate(method, id, payload) {
+  const response = await fetch(id ? `${API.replace(/\/$/, '').split('?')[0]}/${encodeURIComponent(id)}${API.includes('?') ? '?' + API.split('?').slice(1).join('?') : ''}` : API, {
+    method, headers: { 'Content-Type': 'application/json' }, ...(payload ? { body: JSON.stringify(payload) } : {})
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+  return data;
 }
-
-function openCreateModal() {
-  formIdEl.value = "";
-  modalTitleEl.textContent = "Nouvel article en stock";
-  formNameEl.value = "";
-  formQuantiteEl.value = "10";
-  formDurationEl.value = "1";
-  deleteBtnEl.hidden = true;
-  modalEl.hidden = false;
-  formNameEl.focus();
+function openModal(note) {
+  previousFocus = document.activeElement;
+  $('note-form').reset();
+  $('form-id').value = note?.id ?? '';
+  $('form-title').value = note?.titre ?? '';
+  $('form-content').value = note?.contenu ?? '';
+  $('form-category').value = note?.categorie ?? 'general';
+  $('form-important').checked = !!note?.important;
+  $('modal-title').textContent = note ? 'Modifier la note' : 'Nouvelle note';
+  $('delete-note-btn').hidden = !note;
+  $('form-dates').hidden = !note;
+  if (note) $('form-dates').textContent = `Créée le ${formatDate(note.date_creation)} · Modifiée le ${formatDate(note.date_modification)}`;
+  $('form-error').hidden = true;
+  $('note-modal').hidden = false;
+  document.querySelector('.app-shell').inert = true;
+  $('form-title').focus();
 }
-
-function openEditModal(item) {
-  formIdEl.value = item.id;
-  modalTitleEl.textContent = `Modifier : ${item.name}`;
-  formNameEl.value = item.name;
-  formQuantiteEl.value = String(item.quantite);
-  formDurationEl.value = String(item.duration);
-  deleteBtnEl.hidden = false;
-  modalEl.hidden = false;
-  formNameEl.focus();
-}
-
 function closeModal() {
-  modalEl.hidden = true;
+  if (busy) return;
+  $('note-modal').hidden = true;
+  document.querySelector('.app-shell').inert = false;
+  (previousFocus?.isConnected ? previousFocus : $('open-add-modal-btn')).focus();
 }
-
-function switchView(targetId) {
-  document.querySelectorAll(".view").forEach((view) => {
-    const active = view.id === targetId;
-    view.hidden = !active;
-    view.classList.toggle("active", active);
-  });
-
-  document.querySelectorAll(".nav-item").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.target === targetId);
-  });
-}
-
-stockListEl.addEventListener("click", (event) => {
-  const btn = event.target.closest("[data-action]");
-  if (!btn) return;
-  const id = btn.dataset.id;
-  const action = btn.dataset.action;
-
-  if (action === "inc") {
-    patchStock(id, { delta: 1 });
-  } else if (action === "dec") {
-    patchStock(id, { delta: -1 });
-  } else if (action === "edit") {
-    const item = itemsCache.find((entry) => entry.id === id);
-    if (item) openEditModal(item);
+async function save(method, payload) {
+  if (busy) return;
+  busy = true;
+  $('save-note-btn').disabled = $('delete-note-btn').disabled = true;
+  $('form-error').hidden = true;
+  try {
+    await mutate(method, $('form-id').value, payload);
+    busy = false;
+    closeModal();
+    toast(method === 'DELETE' ? 'Note supprimée.' : 'Note enregistrée.');
+    await loadNotes();
+  } catch (error) {
+    $('form-error').textContent = `Enregistrement impossible : ${error.message}`;
+    $('form-error').hidden = false;
+  } finally {
+    busy = false;
+    $('save-note-btn').disabled = $('delete-note-btn').disabled = false;
   }
+}
+$('form-category').innerHTML = Object.entries(CATEGORIES).map(([id, label]) => `<option value="${id}">${label}</option>`).join('');
+filters();
+$('category-filters').addEventListener('click', event => {
+  const button = event.target.closest('[data-category]');
+  if (!button) return;
+  category = button.dataset.category;
+  filters(); loadNotes();
 });
-
-stockListEl.addEventListener("change", (event) => {
-  const input = event.target.closest(".qty-input");
-  if (!input) return;
-  const id = input.dataset.id;
-  const quantite = Math.max(0, Math.floor(Number(input.value) || 0));
-  patchStock(id, { quantite });
+$('notes-list').addEventListener('click', async event => {
+  const button = event.target.closest('[data-edit], [data-important]');
+  if (!button) return;
+  const note = notes.find(entry => String(entry.id) === (button.dataset.edit || button.dataset.important));
+  if (!note) return;
+  if (button.dataset.edit) return openModal(note);
+  button.disabled = true;
+  try { await mutate('PATCH', note.id, { important: !note.important }); await loadNotes(); }
+  catch (error) { toast(error.message); button.disabled = false; }
 });
-
-searchInputEl.addEventListener("input", (event) => {
-  currentSearch = event.target.value;
-  fetchStocks();
-});
-
-document.getElementById("reset-filters-btn").addEventListener("click", () => {
-  currentSearch = "";
-  searchInputEl.value = "";
-  fetchStocks();
-});
-
-document.querySelectorAll(".nav-item").forEach((btn) => {
-  btn.addEventListener("click", () => switchView(btn.dataset.target));
-});
-
-document.getElementById("refresh-btn").addEventListener("click", fetchStocks);
-document.getElementById("open-add-modal-btn").addEventListener("click", openCreateModal);
-document.getElementById("close-modal-btn").addEventListener("click", closeModal);
-modalEl.addEventListener("click", (event) => {
-  if (event.target === modalEl) closeModal();
-});
-
-stockFormEl.addEventListener("submit", async (event) => {
+$('note-form').addEventListener('submit', event => {
   event.preventDefault();
-  const id = formIdEl.value.trim();
-  const payload = {
-    name: formNameEl.value.trim(),
-    quantite: Number(formQuantiteEl.value),
-    duration: Number(formDurationEl.value)
-  };
-
-  try {
-    const endpoint = id ? `${STOCK_API_URL}/${encodeURIComponent(id)}` : STOCK_API_URL;
-    const method = id ? "PATCH" : "POST";
-    const res = await fetch(endpoint, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) {
-      const errData = await res.json().catch(() => ({}));
-      throw new Error(errData.error || `HTTP ${res.status}`);
-    }
-    closeModal();
-    showToast(id ? "Article mis à jour dans SQLite" : "Article ajouté dans SQLite");
-    await fetchStocks();
-  } catch (err) {
-    showToast(`Erreur : ${err.message}`);
+  const titre = $('form-title').value.trim();
+  if (!titre) { $('form-title').setCustomValidity('Saisissez un titre.'); $('form-title').reportValidity(); return; }
+  save($('form-id').value ? 'PATCH' : 'POST', { titre, contenu: $('form-content').value, categorie: $('form-category').value, important: $('form-important').checked });
+});
+$('form-title').addEventListener('input', () => $('form-title').setCustomValidity(''));
+$('delete-note-btn').addEventListener('click', () => {
+  if (confirm('Supprimer définitivement cette note ?')) save('DELETE');
+});
+$('open-add-modal-btn').addEventListener('click', () => openModal());
+$('close-modal-btn').addEventListener('click', closeModal);
+$('note-modal').addEventListener('click', event => { if (event.target === $('note-modal')) closeModal(); });
+document.addEventListener('keydown', event => {
+  if ($('note-modal').hidden) return;
+  if (event.key === 'Escape') { event.preventDefault(); closeModal(); }
+  if (event.key === 'Tab') {
+    const nodes = [...$('note-modal').querySelectorAll('button, input, textarea, select')].filter(el => !el.hidden && el.type !== 'hidden' && !el.disabled);
+    const first = nodes[0], last = nodes[nodes.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   }
 });
-
-deleteBtnEl.addEventListener("click", async () => {
-  const id = formIdEl.value.trim();
-  if (!id) return;
-
-  try {
-    const res = await fetch(`${STOCK_API_URL}/${encodeURIComponent(id)}`, { method: "DELETE" });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
-    }
-    closeModal();
-    showToast("Article supprimé de SQLite");
-    await fetchStocks();
-  } catch (err) {
-    showToast(`Erreur : ${err.message}`);
-  }
+$('search-input').addEventListener('input', loadNotes);
+$('important-filter').addEventListener('change', loadNotes);
+$('refresh-btn').addEventListener('click', loadNotes);
+$('reset-filters-btn').addEventListener('click', () => {
+  category = ''; $('search-input').value = ''; $('important-filter').checked = false;
+  filters(); loadNotes();
 });
-
-fetchStocks();
+loadNotes();

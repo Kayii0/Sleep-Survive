@@ -744,3 +744,27 @@ body {
     border-radius: 0;
   }
 }
+
+/* Carnet de notes : même palette et mêmes cartes que le reste du site. */
+button, input, textarea, select { font: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.brand-text p, .hero-meta, .pill-search-input, .hero-pill-btn, .cat-pill, .section-badge, .forecast-sub, .field span, .btn-solid, .btn-outline, .toast { font-size: .875rem; }
+.field input, .field select, .field textarea, .item-title-btn { font-size: 1rem; }
+.field textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--bg); color: var(--ink); resize: vertical; min-height: 140px; }
+.field select { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.important-filter { display: flex; gap: 10px; align-items: center; font-size: .875rem; cursor: pointer; }
+.important-filter input { width: 18px; height: 18px; accent-color: var(--ink); }
+.note-item { display: block; }
+.note-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.note-heading .item-title-btn { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+.star-btn { border: none; background: transparent; color: var(--ink); font-size: 1.5rem; cursor: pointer; min-width: 36px; min-height: 36px; flex-shrink: 0; }
+.note-preview { margin: 6px 0 12px; font-size: 1rem; color: var(--ink-muted); white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.note-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: .8125rem; color: var(--ink-muted); }
+.note-category { border: 1px solid var(--border-subtle); border-radius: 999px; padding: 3px 8px; font-size: .875rem; }
+.modal-card { max-height: calc(100dvh - 32px); overflow-y: auto; }
+.modal-header h2 { font-size: 1.1rem; }
+#form-dates { white-space: normal; }
+#form-error { border: 1px solid currentColor; padding: 10px; font-weight: 600; }
+button:disabled { opacity: .5; cursor: wait; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
