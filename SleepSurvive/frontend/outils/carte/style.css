@@ -1,0 +1,20 @@
+/* Palette et typographie communes à la rubrique Outils. */
+main { gap: var(--ecart); }
+.retour { color: var(--encre); font-family: var(--mono); text-underline-offset: .25em; }
+.retour:focus-visible, .bouton:focus-visible { outline: 3px solid var(--encre); outline-offset: 4px; }
+#carte { width: 100%; height: clamp(320px, 52vh, 560px); border: 2px solid var(--encre); background: var(--fond); }
+#carte .maplibregl-canvas { outline-offset: -4px; }
+#carte .maplibregl-ctrl-group, #carte .maplibregl-ctrl-attrib, #carte .maplibregl-ctrl-scale { background: var(--fond); color: var(--encre); border-color: var(--encre); }
+#carte .maplibregl-ctrl-group { border: 1px solid var(--encre); border-radius: 0; box-shadow: none; }
+#carte .maplibregl-ctrl-group button { width: 40px; height: 40px; }
+#carte .maplibregl-ctrl-attrib a { color: var(--encre); }
+#carte .maplibregl-ctrl-attrib { font-size: 12px; }
+.bouton { padding: 1rem; width: 100%; border: 2px solid var(--encre); background: var(--encre); color: var(--fond); font: 500 1rem var(--mono); cursor: pointer; }
+.bouton:hover:not(:disabled) { background: var(--fond); color: var(--encre); }
+.bouton:disabled { opacity: .65; cursor: wait; }
+.coordonnees { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 1rem; border-block: 2px solid var(--encre); }
+.coordonnees div { flex: 1; min-width: 8rem; }
+.coordonnees dt { font-size: .875rem; }
+.coordonnees dd { font: 500 1rem var(--mono); margin-top: .25rem; }
+.position-gps { width: 22px; height: 22px; border: 4px solid var(--fond); background: var(--encre); border-radius: 50%; box-shadow: 0 0 0 2px var(--encre); }
+.aide { margin-bottom: 1rem; }
