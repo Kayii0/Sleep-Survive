@@ -1,0 +1,750 @@
+{
+  "name": "antigravity-plugins-official",
+  "description": "Antigravity plugins marketplace catalog.",
+  "plugins": [
+    {
+      "name": "data-agent-kit-plugin",
+      "displayName": "Data Agent Kit",
+      "version": "1.3.1",
+      "description": "This plugin provides a specialized suite of skills for data engineers and database practitioners working on Google Cloud. It acts as an expert assistant, allowing you to use natural language prompts in your preferred coding agent to architect complex data pipelines, transform data with dbt, write Spark and BigQuery SQL notebooks, and orchestrate end-to-end workflows across GCP's data ecosystem.",
+      "logo": "https://www.gstatic.com/antigravity/plugins/dak/assets/logo.svg?v=057413350267",
+      "suggestedPrompts": [
+        "Create a PySpark notebook to train a distributed Random Forest model on the BigQuery table my_transactions",
+        "Find datasets about customer orders in Knowledge Catalog and show their lineage",
+        "My last Dataflow job failed. Find the root cause in the logs and propose a fix"
+      ],
+      "author": {
+        "name": "Google LLC",
+        "email": "data-agent-kit@google.com"
+      },
+      "homepage": "https://cloud.google.com/products/data-agent-kit",
+      "repository": "https://github.com/GoogleCloudPlatform/data-agent-kit-plugin",
+      "license": "Apache-2.0",
+      "keywords": [
+        "gcp",
+        "data",
+        "bigquery",
+        "dbt",
+        "spark",
+        "spanner",
+        "alloydb",
+        "cloud-sql",
+        "bigtable",
+        "dataflow",
+        "airflow",
+        "notebooks"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/dak/dak.zip?v=60a2f33d77eb",
+        "sha256": "60a2f33d77eb930e012e472b23fedb88beeefab9d669fea9a682aeec937de82c"
+      }
+    },
+    {
+      "name": "gcalendar",
+      "displayName": "Google Calendar",
+      "version": "0.0.9",
+      "description": "Check availability, schedule events, and RSVP.",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/calendar_2026/v2/web/192px.svg",
+      "suggestedPrompts": [
+        "Book 30 minutes with Priya and Sam next week",
+        "What's on my calendar today? Flag any conflicts",
+        "Block focus time before Friday's launch review"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/gcalendar/gcalendar.zip?v=567152f029a3",
+        "sha256": "567152f029a306efada571ca4975581a9e2513934fc717ff3f5eb0d34315cab5"
+      }
+    },
+    {
+      "name": "gdocs",
+      "displayName": "Google Docs",
+      "version": "0.0.10",
+      "description": "Read, draft, and edit docs.",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/docs_2026/v2/web/192px.svg",
+      "suggestedPrompts": [
+        "Summarize this design doc and list the open questions",
+        "Draft a launch announcement in a new doc from my notes",
+        "Reply to the open comments on my doc and resolve them"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/gdocs/gdocs.zip?v=fc28982dd336",
+        "sha256": "fc28982dd3361c1bc8e41505417ee9b28087708b6b9b7b7c90eb1d1aeb6cee89"
+      }
+    },
+    {
+      "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+      "name": "gdrive",
+      "displayName": "Google Drive",
+      "version": "0.0.12",
+      "description": "Search, upload, download, and share files.",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/drive_2026/v2/web/192px.svg",
+      "suggestedPrompts": [
+        "Find last quarter's budget and share it with Alex",
+        "Move this week's design exports into the Launch folder",
+        "Download the Q3 report as a PDF"
+      ],
+      "extensions": {
+        "com.google.antigravity": {
+          "contextProviders": {
+            "drive": {
+              "trigger": "drive",
+              "label": "Google Drive",
+              "iconUri": "https://www.gstatic.com/images/branding/productlogos/drive_2026/v2/web/192px.svg",
+              "command": [
+                "${PLUGIN_ROOT}/skills/gdrive/scripts/gdrive",
+                "context-provider"
+              ],
+              "persistent": true,
+              "debounceMs": 300,
+              "options": [
+                "multi-word"
+              ],
+              "uriPatterns": [
+                "^https://docs\\.google\\.com/(?:corp/)?(?:a/[^/#?]+/)?(?:u/\\d+/)?(?:document|spreadsheets|presentation|forms|drawings|open|uc)(?:[/?#]|$)",
+                "^https://drive\\.google\\.com(?:[/?#]|$)",
+                "^https://(?:colab\\.research\\.google\\.com|colab\\.corp\\.google\\.com)/(?:corp/)?(?:a/[^/#?]+/)?(?:u/\\d+/)?drive/[a-zA-Z0-9_-]+(?:[/?#]|$)"
+              ]
+            }
+          }
+        }
+      },
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/gdrive/gdrive.zip?v=23ba8906e988",
+        "sha256": "23ba8906e98801628f86f09c6a8fe01f911b56c27dc90e0623f8353cf4b1b878"
+      }
+    },
+    {
+      "name": "gmail",
+      "displayName": "Gmail",
+      "version": "0.0.8",
+      "description": "Search, read, draft, and send emails in Gmail.",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/gmail_2020q4/v11/192px.svg",
+      "suggestedPrompts": [
+        "Summarize my unread emails from today",
+        "Draft a reply to the latest thread about launch readiness",
+        "Find emails with attachments from last week"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/gmail/gmail.zip?v=e0777bb3de1a",
+        "sha256": "e0777bb3de1a3824ef3631547a5f4f1591338fe78020f41dc1504c0235d0c668"
+      }
+    },
+    {
+      "name": "gsheets",
+      "displayName": "Google Sheets",
+      "version": "0.0.9",
+      "description": "Read, write, and format spreadsheets.",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/sheets_2026/v2/web/192px.svg",
+      "suggestedPrompts": [
+        "Find the trends and outliers in this sales sheet",
+        "Build a monthly budget tracker with formulas and a chart",
+        "Import this CSV and turn it into a pivot table by region"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/gsheets/gsheets.zip?v=8ea9ad6da415",
+        "sha256": "8ea9ad6da415bd0fc96c76471e5e57013341b8a063a73eadcadf0fee41abfe04"
+      }
+    },
+    {
+      "name": "gslides",
+      "displayName": "Google Slides",
+      "version": "0.0.9",
+      "description": "Read, edit, and export presentations.",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/slides_2026/v2/web/192px.svg",
+      "suggestedPrompts": [
+        "Turn my project notes into a 10-slide pitch deck",
+        "Add a summary slide and speaker notes to my review deck",
+        "Export the final deck as a PDF"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/gslides/gslides.zip?v=ac4f5cd7b22e",
+        "sha256": "ac4f5cd7b22eb07c19d32ccde3e447f5bc25820e08b968735a037daf1789c143"
+      }
+    },
+    {
+      "name": "android-cli-plugin",
+      "displayName": "Android CLI",
+      "version": "1.0.16625370",
+      "description": "Core tools and knowledge required to develop for Android.",
+      "logo": "https://www.gstatic.com/antigravity/plugins/android-cli-plugin/assets/logo.png?v=9d8234ff50a7",
+      "suggestedPrompts": [
+        "Create a new Android project called MyFirstApp using the empty-activity template",
+        "Run my app on a Samsung Galaxy Ultra device.",
+        "Test my app and make sure that it's ready to publish to Google Play."
+      ],
+      "author": {
+        "name": "Android Developer Tools Team"
+      },
+      "license": "Apache-2.0",
+      "keywords": [
+        "android",
+        "mobile",
+        "device",
+        "sdk",
+        "emulator",
+        "studio",
+        "cli",
+        "journeys"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/android-cli-plugin/android-cli-plugin.zip?v=5b18e7197820",
+        "sha256": "5b18e7197820e50cd681a27833148c6f089731d07e08f35663de997c40b2ea1e"
+      }
+    },
+    {
+      "name": "chrome-devtools-plugin",
+      "displayName": "Chrome DevTools",
+      "version": "1.10.1",
+      "description": "Reliable automation, in-depth debugging, and performance analysis in Chrome using Chrome DevTools and Puppeteer",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/chrome/v7/192px.svg",
+      "author": {
+        "name": "Chrome DevTools Team",
+        "email": "devtools-dev@chromium.org"
+      },
+      "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "license": "Apache-2.0",
+      "keywords": [
+        "chrome",
+        "devtools",
+        "mcp",
+        "puppeteer",
+        "debugging",
+        "automation",
+        "performance",
+        "lighthouse"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/chrome-devtools-plugin/chrome-devtools-plugin.zip?v=562716fee105",
+        "sha256": "562716fee105e411533e2ef4134714a2eb30a7f8adf5907a2aca7e1c5b0c5ec9"
+      }
+    },
+    {
+      "name": "firebase",
+      "displayName": "Firebase",
+      "version": "1.0.3-agy.d2375b50",
+      "description": "Prototype, build & run modern apps that users love with Firebase's backend, AI, and operational infrastructure.",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/firebase/v9/192px.svg",
+      "suggestedPrompts": [
+        "Set up Firebase in my app and connect it to a Firebase project",
+        "Add Firebase Authentication with Google sign-in to my app",
+        "Write and audit Firestore security rules for my data model",
+        "Add a Gemini-powered feature to my app with Firebase AI Logic",
+        "Deploy my web app with Firebase App Hosting"
+      ],
+      "author": {
+        "name": "Firebase",
+        "url": "https://firebase.google.com"
+      },
+      "keywords": [
+        "firebase",
+        "firestore",
+        "authentication",
+        "hosting",
+        "ai",
+        "backend",
+        "app development"
+      ],
+      "homepage": "https://firebase.google.com",
+      "repository": "https://github.com/firebase/agent-skills",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/firebase/firebase.zip?v=bc7a144d0bbe",
+        "sha256": "bc7a144d0bbe164e010822d6659e194caa3ceef3f428419652eaa15d3df92ba1"
+      }
+    },
+    {
+      "name": "google-antigravity-sdk",
+      "displayName": "Google Antigravity SDK",
+      "version": "0.0.9",
+      "description": "Using the Google Antigravity Python SDK to build AI agents",
+      "logo": "https://www.gstatic.com/antigravity/logos/antigravity-icon__full-color.png",
+      "author": {
+        "name": "Google"
+      },
+      "license": "Apache-2.0",
+      "keywords": [
+        "antigravity",
+        "sdk",
+        "agents",
+        "gemini"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/google-antigravity-sdk/google-antigravity-sdk.zip?v=fe4811336cca",
+        "sha256": "fe4811336ccaa92eb980c2a536a1274ec97ac2036c4168f1461c64f4f75407c6"
+      }
+    },
+    {
+      "name": "google-developer-knowledge",
+      "displayName": "Google Developer Knowledge",
+      "version": "1.0.5",
+      "description": "Search and retrieve official documentation across Google Cloud, Gemini, Android, Firebase, Flutter, and Web. Requires Google Cloud credentials (ADC) or an API key.",
+      "author": {
+        "name": "Google LLC",
+        "url": "https://developers.google.com/knowledge"
+      },
+      "homepage": "https://developers.google.com/knowledge",
+      "license": "Apache-2.0",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/google_developers/v8/192px.svg",
+      "keywords": [
+        "google",
+        "developer-knowledge",
+        "documentation",
+        "docs",
+        "search",
+        "mcp",
+        "api",
+        "reference",
+        "grounding",
+        "google-cloud",
+        "android",
+        "firebase"
+      ],
+      "suggestedPrompts": [
+        "Look up the exact gcloud CLI command and IAM roles needed to deploy a Cloud Run service with Secret Manager",
+        "Search official Google documentation for how to implement structured outputs with the Gemini API",
+        "Compare Cloud Run, GKE Autopilot, and App Engine based on official Google Cloud architecture guides"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/google-developer-knowledge/google-developer-knowledge.zip?v=35bae32e8d39",
+        "sha256": "35bae32e8d397e7dcbb6d560060902251c34500dbb19ca2c500dc15268b5b523"
+      }
+    },
+    {
+      "name": "google_maps_platform",
+      "displayName": "Google Maps Platform",
+      "version": "1.0.0",
+      "description": "Integration skill and tools for Google Maps Platform APIs",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/maps_2025/v1/web-96dp/logo_maps_2025_color_2x_web_96dp.png",
+      "author": {
+        "name": "Google Maps Platform"
+      },
+      "license": "Apache-2.0",
+      "keywords": [
+        "maps",
+        "places",
+        "routes"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/google_maps_platform/google_maps_platform.zip?v=ce0113a1ad42",
+        "sha256": "ce0113a1ad42275c80c9390400162dff3efb1713496925f3d4d8426b8f1edfb7"
+      }
+    },
+    {
+      "name": "gemini-api",
+      "displayName": "Gemini API",
+      "version": "2.9.0",
+      "description": "Build applications and shell workflows with the Gemini Interactions API, Decisions API, Live API, Genie 4 interactive worlds, and Gemini API CLI, including text, image, video, speech, and music generation, managed agents, and real-time multimodal streaming.",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/gemini_2026/v1/web-96dp/logo_gemini_2026_color_2x_web_96dp.png",
+      "suggestedPrompts": [
+        "Build a stateful multi-turn chat script using the Interactions API and the latest models",
+        "Create a real-time voice agent using the Gemini Live API and non-blocking function calling",
+        "Migrate my project from client.models.generate_content to the Interactions API"
+      ],
+      "author": {
+        "name": "Google"
+      },
+      "homepage": "https://aistudio.google.com/docs",
+      "repository": "https://github.com/google-gemini/gemini-skills",
+      "license": "Apache-2.0",
+      "keywords": [
+        "gemini",
+        "interactions-api",
+        "decisions-api",
+        "live-api",
+        "omni-flash",
+        "cli",
+        "tts",
+        "agents",
+        "multimodal",
+        "streaming",
+        "genie-4"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/gemini-api/gemini-api.zip?v=5c122dd0cb85",
+        "sha256": "5c122dd0cb85af7cca15f1683b031047e648fa77848d23e72318ddf7e2b56af7"
+      }
+    },
+    {
+      "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+      "name": "google-cloud-developer",
+      "displayName": "Google Cloud Developer",
+      "version": "1.1.21-agy.983e4f7f",
+      "description": "Google Cloud guidance for coding agents: first-project onboarding, authentication and credential selection, and safety-critical validation for gcloud CLI commands. Includes the Google Developer Knowledge MCP server for grounded, up-to-date Google Cloud documentation.",
+      "logo": "https://www.gstatic.com/antigravity/plugins/google-cloud-developer/assets/logo.svg?v=a32f73299138",
+      "author": {
+        "name": "Google LLC",
+        "url": "https://cloud.google.com"
+      },
+      "homepage": "https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer",
+      "repository": "https://github.com/google/skills",
+      "license": "Apache-2.0",
+      "keywords": [
+        "google-cloud",
+        "gcloud",
+        "authentication",
+        "onboarding"
+      ],
+      "suggestedPrompts": [
+        "Help me set up a new Google Cloud project, link billing, and configure local authentication.",
+        "Configure Application Default Credentials (ADC) and IAM permissions for my local development environment.",
+        "Search official Google Cloud documentation using Developer Knowledge and validate my gcloud CLI commands."
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/google-cloud-developer/google-cloud-developer.zip?v=e2216e8cce85",
+        "sha256": "e2216e8cce85ae862a29d757bc7d43892303b02750efbdc06542de2dfc4d7f5f"
+      }
+    },
+    {
+      "name": "google-health-developer",
+      "displayName": "Google Health Developer",
+      "version": "1.0.0",
+      "description": "Search and retrieve official Google Health API documentation on developers.google.com/health through the Google Health Developer MCP server.",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/google_developers/v8/192px.svg",
+      "author": {
+        "name": "Google LLC",
+        "url": "https://developers.google.com/health"
+      },
+      "homepage": "https://developers.google.com/health/mcp",
+      "license": "Apache-2.0",
+      "keywords": [
+        "google-health",
+        "health",
+        "wearables",
+        "fitness",
+        "mcp",
+        "documentation",
+        "api"
+      ],
+      "suggestedPrompts": [
+        "Which OAuth scopes does the Google Health API use, and which data types map to each scope?",
+        "Show me how to fetch daily sleep stages and heart rate metrics using the Google Health REST API",
+        "How do I set up webhook subscriptions in the Google Health API to receive updates when new sleep or workout data arrives?"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/google-health-developer/google-health-developer.zip?v=e43a94f23604",
+        "sha256": "e43a94f2360472ccf4662ea8b51f126d1170a6876dc8385c2f3f8a4005846043"
+      }
+    },
+    {
+      "name": "google-home-developer",
+      "displayName": "Google Home Developer",
+      "version": "1.0.1",
+      "description": "Search official Google Home, Matter, and OpenThread documentation and query Cloud-to-cloud user feedback integration diagnostics through the Google Home Developer MCP server.",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/google_home/v6/192px.svg",
+      "author": {
+        "name": "Google LLC",
+        "url": "https://developers.home.google.com"
+      },
+      "homepage": "https://developers.home.google.com/mcp/developer",
+      "license": "Apache-2.0",
+      "keywords": [
+        "google-home",
+        "smart-home",
+        "matter",
+        "openthread",
+        "thread",
+        "cloud-to-cloud",
+        "mcp",
+        "documentation"
+      ],
+      "suggestedPrompts": [
+        "How do I commission a Matter device and read its OnOff trait using the Google Home APIs on Android?",
+        "Show me how to implement action.devices.SYNC and action.devices.EXECUTE for a Cloud-to-cloud light device",
+        "How do I configure an OpenThread Border Router and form a Thread 1.4 network?"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/google-home-developer/google-home-developer.zip?v=8df0e0149eab",
+        "sha256": "8df0e0149eabaf53c244ab8cb2bf4293e0ec666f411d2742c17b57fab043fb46"
+      }
+    },
+    {
+      "name": "modern-web-guidance-plugin",
+      "displayName": "Modern Web Guidance",
+      "description": "Keep your coding agent up to date with the latest web best practices.",
+      "logo": "https://www.gstatic.com/antigravity/plugins/modern-web-guidance-plugin/assets/logo.svg?v=60a9c11e4177",
+      "suggestedPrompts": [
+        "Audit this project for modern web best practices and modernization opportunities",
+        "What is the recommended modern way to implement responsive dialogs and popovers?",
+        "Build a Chrome Extension with a side panel using Manifest V3 best practices"
+      ],
+      "author": {
+        "name": "Google Chrome",
+        "url": "https://developer.chrome.com"
+      },
+      "homepage": "https://developer.chrome.com/docs/modern-web-guidance",
+      "repository": "https://github.com/GoogleChrome/modern-web-guidance",
+      "license": "Apache-2.0",
+      "keywords": [
+        "web",
+        "html",
+        "css",
+        "javascript",
+        "chrome-extensions",
+        "best-practices"
+      ],
+      "version": "1.0.3",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/modern-web-guidance-plugin/modern-web-guidance-plugin.zip?v=6e0a0c799a8a",
+        "sha256": "6e0a0c799a8a6acef1660dac8d5e1ba04d2372b96c5c7ca26f55f94100dcef6d"
+      }
+    },
+    {
+      "description": "Tools to work with molecules, their properties, and the data associated with them.",
+      "displayName": "Chemistry",
+      "logo": "https://www.gstatic.com/antigravity/plugins/chemistry/logo.svg?v=b3fb5602d196",
+      "name": "chemistry",
+      "suggestedPrompts": [
+        "Launch an interactive viewer compare these 8 approved COX-1/COX-2 NSAIDs and analgesics: Aspirin, Ibuprofen, Naproxen, Celecoxib, Rofecoxib, Etoricoxib, Diclofenac, and Indomethacin.",
+        "Show me the two-step mechanism for the synthesis of aspirin from salicylic acid and acetic anhydride.",
+        "Can you show me the resonance structures of pyrrole?"
+      ],
+      "version": "1.0.3",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/chemistry/chemistry.zip?v=f37d970b6724",
+        "sha256": "f37d970b672404fe3add62d273105179ad908bc6b725c5110a4653b1c53f2385"
+      }
+    },
+    {
+      "description": "AlphaGenome and major genetics databases to analyze DNA variants, gene regulation, and links between genes and disease.",
+      "displayName": "Genomics",
+      "logo": "https://www.gstatic.com/antigravity/plugins/genomics/logo.svg?v=9ae2de2a345a",
+      "name": "genomics",
+      "suggestedPrompts": [
+        "Rank rs1421085, rs9939609 and rs17817449 at the FTO obesity locus by AlphaGenome AVI score.",
+        "Which tissues does rs1421085 affect gene expression in? Check GTEx eQTLs.",
+        "Predict how chr11:5226929:C>T affects splicing using AlphaGenome Atlas AVI."
+      ],
+      "version": "1.0.2",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/genomics/genomics.zip?v=921f54e7bc0d",
+        "sha256": "921f54e7bc0d031351fd7736cf76480df760d6bbe1311d84275856725d3847d2"
+      }
+    },
+    {
+      "description": "Collection of tools for tandem mass spectrometry (MS/MS) analysis, including spectrum preprocessing, GNPS and MoNA spectral library search, SIRIUS formula prediction, and MetFrag and MAGMa fragment annotation.",
+      "displayName": "Mass Spectrometry",
+      "logo": "https://www.gstatic.com/antigravity/plugins/mass-spectrometry/logo.svg?v=f0113363e54c",
+      "name": "mass-spectrometry",
+      "suggestedPrompts": [
+        "Analyze the Q-TOF tandem mass spectrum in spectrum.json (precursor m/z 395.1387, [M-H]-) end-to-end and summarize the chemical evidence for the top candidate.",
+        "Predict the top candidate molecular formulas and fragment-peak formulas for the Q-TOF MS2 spectrum in spectrum.json (precursor m/z 395.1387, [M-H]-) using SIRIUS.",
+        "Search the GNPS reference libraries for experimental MS2 matches (including mass-shifted analogs) to spectrum.json (precursor m/z 395.1387, [M-H]-) within a 0.01 Da tolerance."
+      ],
+      "version": "1.0.2",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/mass-spectrometry/mass-spectrometry.zip?v=2420166477d4",
+        "sha256": "2420166477d4dcb9b3d87095a6898d3318f24637da315ea2a4c2fbf9ba3558d6"
+      }
+    },
+    {
+      "description": "Antigravity for science highlights, and an overview of the main science plugins.",
+      "displayName": "Science Overview",
+      "logo": "https://www.gstatic.com/antigravity/buildWithGoogle/science/logo.svg",
+      "name": "science-overview",
+      "version": "1.0.0",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/science-overview/science-overview.zip?v=f9c7c3a395b4",
+        "sha256": "f9c7c3a395b48bc1d7b2b19a2c2cfa082e8aab1c2896ea4ca6ee6f49d854f0bc"
+      }
+    },
+    {
+      "description": "Search, synthesize, and review scientific literature, clinical trials, and preprints.",
+      "displayName": "Scientific Literature",
+      "logo": "https://www.gstatic.com/antigravity/plugins/scientific-literature/logo.svg?v=07d34cd208d4",
+      "name": "scientific-literature",
+      "suggestedPrompts": [
+        "Write a literature review on earthquake mechanics and show me the sources of the papers which evidence the content in this review.",
+        "Query PubMed database for papers on using plants to clean heavy metals from soil.",
+        "Find preprints from the past month on asteroid deflection and planetary defense."
+      ],
+      "version": "1.1.0",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/scientific-literature/scientific-literature.zip?v=148f2ed07b69",
+        "sha256": "148f2ed07b69205b0cad544a3e7241e62e8661b72bb9e54e34a439bf884410b3"
+      }
+    },
+    {
+      "description": "Tools to analyze protein sequence, structure, function, interactions, and pathways.",
+      "displayName": "Structural Biology",
+      "logo": "https://www.gstatic.com/antigravity/plugins/structural-biology/logo.svg?v=95a6d448d76c",
+      "name": "structural-biology",
+      "suggestedPrompts": [
+        "Fetch the AlphaFold structure of tardigrade Dsup (UniProt P0DOW4), open it in 3D, and explain what its confidence profile reveals about protecting DNA.",
+        "Find the top 5 interaction partners of human CLOCK in STRING and explain how they work together to keep 24-hour time.",
+        "Visualize the engineered plastic-eating enzyme FAST-PETase (PDB 7SH6) in 3D and annotate its active site and key thermostability mutations."
+      ],
+      "version": "1.0.3",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/structural-biology/structural-biology.zip?v=129a1de8a36b",
+        "sha256": "129a1de8a36b292dfbf7497dda89d0df2b9cff5a78e29142f20d342d9c2418f3"
+      }
+    },
+    {
+      "name": "egm",
+      "displayName": "Elephant-Goldfish Model",
+      "version": "0.1.1",
+      "description": "Develop ideas with context and review documents with fresh eyes.",
+      "author": {
+        "name": "Google"
+      },
+      "homepage": "https://egm.dev",
+      "repository": "https://github.com/google/elephant-goldfish-model",
+      "license": "Apache-2.0",
+      "logo": "https://www.gstatic.com/antigravity/plugins/egm/assets/icon.svg?v=224dfd77640e",
+      "extensions": {
+        "com.openai": {
+          "requires_local_executor": true,
+          "interface": {
+            "displayName": "Elephant-Goldfish Model",
+            "shortDescription": "Develop ideas and review plans",
+            "longDescription": "Develop an idea, improve a plan, or review a document with independent AI reviewers. Reviewers start without the earlier conversation to help spot missing context, unclear reasoning, and hidden assumptions. Use it to challenge proposals and project plans. For software work, draft design documents, document a codebase, and check whether code matches a design. You decide which changes to make. Reviews require a local executor and isolated subagents. Cloud support remains partial. Not an officially supported Google product.",
+            "developerName": "Google",
+            "brandColor": "#1B6EF3",
+            "category": "Productivity",
+            "capabilities": [
+              "Develop ideas",
+              "Review plans and documents",
+              "Check software against designs"
+            ],
+            "defaultPrompt": [
+              "Help me turn this idea into a clear plan.",
+              "Review this proposal for gaps and unclear assumptions.",
+              "Review this software design before we build it."
+            ],
+            "websiteURL": "https://egm.dev",
+            "supportURL": "https://github.com/google/elephant-goldfish-model/issues",
+            "privacyPolicyURL": "https://policies.google.com/privacy",
+            "termsOfServiceURL": "https://github.com/google/elephant-goldfish-model/blob/main/LICENSE",
+            "composerIcon": "./assets/icon.svg",
+            "logo": "./assets/icon.svg"
+          }
+        }
+      },
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/egm/egm.zip?v=f9858ec7e8ec",
+        "sha256": "f9858ec7e8ec8c421ea565353333fd29ebc4c6f239f3a945f20c29ab48cf94f7"
+      }
+    },
+    {
+      "name": "flutter",
+      "displayName": "Dart and Flutter",
+      "version": "1.0.7",
+      "description": "Official plugin for Dart and Flutter that installs Flutter/Dart Skills, Rules, Custom Agents, and Dart MCP server for building natively compiled, visually stunning applications for mobile, web, desktop, and embedded devices from a single codebase",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/flutter/v6/192px.svg",
+      "suggestedPrompts": [
+        "Build a responsive Flutter layout that adapts across mobile, tablet, and desktop form factors",
+        "Write a widget test using WidgetTester to verify UI rendering and user interactions",
+        "Audit my app for accessibility",
+        "Diagnose and fix layout overflows or constraint issues in this Flutter widget"
+      ],
+      "author": {
+        "name": "Flutter Team",
+        "url": "https://flutter.dev"
+      },
+      "keywords": [
+        "dart",
+        "flutter",
+        "mobile",
+        "web",
+        "desktop",
+        "app development",
+        "ui"
+      ],
+      "homepage": "https://flutter.dev",
+      "repository": "https://github.com/flutter/agent-plugins",
+      "license": "BSD-3-Clause",
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/flutter/flutter.zip?v=a0c30eb60a2c",
+        "sha256": "a0c30eb60a2cb8029b63240a88d9b553b9fb4f509658c5241d1a5bf6ae61ebb1"
+      }
+    },
+    {
+      "name": "looker",
+      "displayName": "Looker",
+      "version": "1.0.0",
+      "description": "Connect to your managed Looker MCP server to explore data, run saved Looks, build dashboards, and validate LookML.",
+      "author": {
+        "name": "Google LLC",
+        "url": "https://cloud.google.com/looker"
+      },
+      "homepage": "https://cloud.google.com/looker/docs",
+      "repository": "https://github.com/looker-open-source/looker-skills",
+      "license": "Apache-2.0",
+      "logo": "https://www.gstatic.com/antigravity/plugins/looker/assets/logo.svg?v=dd9ffd6d5c61",
+      "suggestedPrompts": [
+        "List available Looker models and explores in my instance",
+        "Run a query against an explore and summarize the top trends",
+        "Check the health of my Looker instance and dashboards"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/looker/looker.zip?v=64f87285de2e",
+        "sha256": "64f87285de2e40a670e0a9444156249a6921c271c888ac1ce111e25f01a341a1"
+      }
+    },
+    {
+      "name": "robotics",
+      "displayName": "Robotics",
+      "version": "0.1.13",
+      "category": "research",
+      "logo": "https://www.gstatic.com/antigravity/plugins/robotics/assets/logo.svg?v=247c28138ebf",
+      "description": "Robotics skills for any robot: 3D perception, collision-free motion planning, visual servoing, robot bring-up, sim2real, agent iteration, MuJoCo simulation, SimReady 3D asset authoring and physics auditing, and a live MuJoCo Studio 3D web sidecar.",
+      "keywords": [
+        "robotics",
+        "mujoco",
+        "sim2real",
+        "manipulation",
+        "simulation"
+      ],
+      "suggestedPrompts": [
+        "Localize the target object in 3D from RGB-only cameras",
+        "Plan a collision-free joint trajectory in MuJoCo",
+        "Run closed-loop eye-in-hand visual servoing",
+        "Run the Sim-to-Real Gauntlet and compare paired CRN controller candidates",
+        "Use mujoco-playground with motion-planning, rgb-object-localization, and visual-servoing to pick a block on YAM or SO-101 in sim and zero-shot to real",
+        "Use mujoco-playground-rl to create and train a quadruped joystick locomotion RL task on a new MuJoCo Menagerie robot",
+        "Launch a live MuJoCo Studio simulation in this workspace",
+        "Create a SimReady MuJoCo asset in Blender from a product URL or reference photo",
+        "Audit an existing MuJoCo model.xml with the 10-scenario physics suite and fix any defects"
+      ],
+      "source": {
+        "type": "archive",
+        "url": "https://www.gstatic.com/antigravity/plugins/robotics/robotics.zip?v=f12cc9cb87b5",
+        "sha256": "f12cc9cb87b5ccdddc45a14d1f2c2283b4b78811e33ca95d7b678278d7847d47"
+      }
+    }
+  ],
+  "extensions": {
+    "com.google.antigravity": {
+      "renames": {
+        "data-agent-kit-plugin": "dak"
+      }
+    }
+  }
+}
